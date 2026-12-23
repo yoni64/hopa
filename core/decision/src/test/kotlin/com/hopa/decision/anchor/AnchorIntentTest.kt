@@ -15,6 +15,7 @@ class AnchorIntentTest {
     private val agoda = apps.getValue("agoda")
     private val instagram = apps.getValue("instagram")
     private val whatsapp = apps.getValue("whatsapp")
+    private val camera = apps.getValue("camera")
     private val now = LocalDate.of(2026, 11, 29)
 
     private fun intent(app: AnchorApp, prompt: String, mode: String? = null): AnchorIntent? {
@@ -98,6 +99,15 @@ class AnchorIntentTest {
     fun `agoda has no documented mission deep link`() {
         assertNull(intent(agoda, "List my hotel reservations"))
         assertNull(intent(agoda, "List available hotels in Tel Aviv from 12/10/2026 to 12/12/2026"))
+    }
+
+    @Test
+    fun `camera standard intents stay on the ui anchor`() {
+        // STILL_IMAGE_CAMERA lands the same photo home, MIUI 4.3 ignores
+        // VIDEO_CAMERA's mode switch, and IMAGE_CAPTURE/VIDEO_CAPTURE end on
+        // OneShotCamera's review screen outside the graph (external_api.md §10).
+        assertNull(intent(camera, "Take one photo"))
+        assertNull(intent(camera, "Take 30 seconds video"))
     }
 
     @Test
