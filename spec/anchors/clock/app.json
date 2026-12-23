@@ -1,0 +1,108 @@
+{
+  "name": "Clock",
+  "package": "com.android.deskclock",
+  "home_state": "s1",
+  "home_states": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s10",
+    "s11",
+    "s12",
+    "s13"
+  ],
+  "strip_app_prefix": [
+    "open clock and",
+    "open clock to",
+    "open the clock app and",
+    "open the clock app to",
+    "launch clock and",
+    "launch clock to",
+    "launch the clock app and",
+    "launch the clock app to"
+  ],
+  "strip_app_suffix": [
+    "on clock",
+    "in clock",
+    "on the clock app",
+    "in the clock app",
+    "on the clock"
+  ],
+  "missions": [
+    {
+      "kind": "timer_entry",
+      "pattern": "^(?:please\\s+)?(?:create|set|add|enter|make)\\s+(?:a\\s+|the\\s+)?timer\\s+(?:with|for)\\s+(?P<hours>(?:[01]?[0-9]|2[0-3]))\\s*hours?\\s*,?\\s+(?P<minutes>[0-5]?[0-9])\\s*minutes?\\s*,?\\s+(?:and\\s+)?(?P<seconds>[0-5]?[0-9])\\s*seconds?[,.]?\\s+(?:and\\s+)?(?:do\\s+not|don'?t|dont)\\s+start\\s+(?:the\\s+|it\\s+)?timer\\.?$",
+      "fields": {
+        "hours": "text",
+        "minutes": "text",
+        "seconds": "text"
+      },
+      "engine_task": "create timer"
+    },
+    {
+      "kind": "timer_entry",
+      "pattern": "^(?:please\\s+)?(?:create|set|add|enter|make)\\s+(?:a\\s+|the\\s+)?timer\\s+(?:with|for)\\s+(?P<hours>(?:[01]?[0-9]|2[0-3]))\\s*hours?\\s*,?\\s+(?P<minutes>[0-5]?[0-9])\\s*minutes?\\s*,?\\s+(?:and\\s+)?(?P<seconds>[0-5]?[0-9])\\s*seconds?\\s+(?:without\\s+starting(?:\\s+(?:it|the\\s+timer|timer))?|but\\s+(?:do\\s+not|don'?t|dont)\\s+start\\s+(?:the\\s+|it\\s+)?timer)\\.?$",
+      "fields": {
+        "hours": "text",
+        "minutes": "text",
+        "seconds": "text"
+      },
+      "engine_task": "create timer"
+    },
+    {
+      "kind": "stopwatch_run",
+      "pattern": "^(?:please\\s+)?(?:run|start|begin)\\s+(?:the\\s+)?stop\\s*watch\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "run stopwatch"
+    },
+    {
+      "kind": "stopwatch_pause",
+      "pattern": "^(?:please\\s+)?(?:pause|hold)\\s+(?:the\\s+)?stop\\s*watch\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "pause stopwatch"
+    }
+  ],
+  "mask_vars": [
+    "hours",
+    "minutes",
+    "seconds"
+  ],
+  "label_cues": {
+    "timer_entry": [
+      "timer",
+      "create",
+      "set",
+      "enter"
+    ],
+    "stopwatch_run": [
+      "run",
+      "start",
+      "stopwatch"
+    ],
+    "stopwatch_pause": [
+      "pause",
+      "stopwatch"
+    ]
+  },
+  "kind_terminals": {
+    "timer_entry": [
+      "s13"
+    ],
+    "stopwatch_run": [
+      "s4"
+    ],
+    "stopwatch_pause": [
+      "s5"
+    ]
+  },
+  "finish_states": [
+    "s13",
+    "s4",
+    "s5"
+  ],
+  "out_of_scope_vars": {},
+  "error_texts": [],
+  "evidence_prefix": "clock"
+}

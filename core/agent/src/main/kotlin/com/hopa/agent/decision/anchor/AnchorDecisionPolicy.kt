@@ -21,6 +21,7 @@ import com.hopa.decision.anchor.ParsedMission
 import com.hopa.decision.anchor.ScreenMatcher
 import com.hopa.decision.anchor.Selector
 import java.time.LocalDate
+import kotlin.math.abs
 
 /**
  * The decision anchors in the graph slot of the ladder (ADR-0037): the
@@ -1145,8 +1146,58 @@ class AnchorDecisionPolicy(
                 }
                 Action(kind = "ui.swipe", x = x, y = y, toX = toX, toY = toY)
             }
+            "set_number" -> setNumber(tr, nodes)
             else -> null
         }
+    }
+
+    /**
+     * One gesture toward the number a wheel (`set_number`) should show: [tr.find]
+     * resolves the wheel node (its text or description starts with the current
+     * number), [tr.text] is the target (templates filled from the mission), and
+     * [AnchorTransition.range] makes the wheel cyclic. A short drag moves one
+     * row; a fast 300 ms accessibility flick covers many rows, so the step asks
+     * for a calibrated number of rows before the loop converges with a final
+     * one-row correction. The graph's self-transition keeps calling this until
+     * the screen matches the target state.
+     */
+    private fun setNumber(tr: AnchorTransition, nodes: List<FlatNode>): Action? {
+        val find = tr.find ?: return null
+        val hit = ScreenMatcher.resolve(find, nodes, variables).first ?: return null
+        val shown = hit.node.description.ifBlank { hit.node.text }
+        val current = Regex("\\d+").find(shown)?.value?.toIntOrNull() ?: return null
+        val target = ScreenMatcher.fill(tr.text.orEmpty(), variables).trim().toIntOrNull() ?: return null
+        var delta = target - current
+        tr.range?.takeIf { it > 0 }?.let { range ->
+            if (target !in 0 until range) return null
+            delta = ((delta % range) + range) % range
+            if (delta > range / 2) delta -= range
+        }
+        if (delta == 0) return null
+        val bounds = hit.node.bounds ?: return null
+        if (bounds.size < 4) return null
+        val height = bounds[3] - bounds[1]
+        val rowHeight = maxOf(1, height / 5)
+        val screenBottom = nodes.mapNotNull { flat ->
+            flat.node.bounds?.takeIf { it.size >= 4 }?.get(3)
+        }.maxOrNull() ?: bounds[3]
+        val inset = minOf(rowHeight / 4, maxOf(1, height / 10))
+        val increasing = delta > 0
+        val startY = if (increasing) bounds[3] - inset else bounds[1] + inset
+        val available = if (increasing) startY else screenBottom - 1 - startY
+        if (available < rowHeight) return null
+        val rows = abs(delta)
+        val distance = if (rows <= 4) {
+            rowHeight
+        } else {
+            // The accessibility swipe lasts 300 ms; on this wheel that flicks
+            // about one row per rowHeight/3 pixels. Cap the flick at the screen.
+            val wanted = maxOf(6, rows - 1) * maxOf(1, rowHeight / 3)
+            minOf(available, wanted).takeIf { it >= rowHeight } ?: rowHeight
+        }
+        val endY = if (increasing) startY - distance else startY + distance
+        val x = (bounds[0] + bounds[2]) / 2
+        return Action(kind = "ui.swipe", x = x, y = startY, toX = x, toY = endY)
     }
 
     private fun expect(tr: AnchorTransition) {

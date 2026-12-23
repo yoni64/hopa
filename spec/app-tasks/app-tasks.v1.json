@@ -1128,6 +1128,74 @@
       ]
     },
     {
+      "id": "clock",
+      "name": "Clock",
+      "package": "com.android.deskclock",
+      "anchor": "clock",
+      "tasks": [
+        {
+          "id": "timer_entry",
+          "description": "Enter a timer duration (hours, minutes and seconds) without starting the timer.",
+          "params": {
+            "hours": {
+              "type": "text",
+              "required": true,
+              "description": "Timer hours (0-23).",
+              "example": "2"
+            },
+            "minutes": {
+              "type": "text",
+              "required": true,
+              "description": "Timer minutes (0-59).",
+              "example": "30"
+            },
+            "seconds": {
+              "type": "text",
+              "required": true,
+              "description": "Timer seconds (0-59).",
+              "example": "45"
+            }
+          },
+          "anchor": {
+            "kind": "timer_entry",
+            "mission": "Create a timer with {hours} hours, {minutes} minutes, and {seconds} seconds. Do not start the timer."
+          }
+        },
+        {
+          "id": "stopwatch_run",
+          "description": "Run (start) the stopwatch.",
+          "anchor": {
+            "kind": "stopwatch_run",
+            "mission": "Run the stopwatch."
+          }
+        },
+        {
+          "id": "stopwatch_pause",
+          "description": "Pause the stopwatch.",
+          "anchor": {
+            "kind": "stopwatch_pause",
+            "mission": "Pause the stopwatch."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
       "id": "gemini",
       "name": "Gemini",
       "package": "com.google.android.apps.bard",

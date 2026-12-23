@@ -1,0 +1,330 @@
+{
+  "name": "Clock - next-state cases",
+  "provenance": "Case inputs follow the Clock mission templates in app.json: 'Create a timer with ${hours} hours, ${minutes} minutes, and ${seconds} seconds. Do not start the timer.' (timer_entry), 'Run the stopwatch.' (stopwatch_run), and 'Pause the stopwatch.' (stopwatch_pause). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and state, never on the concrete timer values. The timer picker sub-states s10/s11/s12/s13 distinguish which wheels still differ from the requested values; the rules self-transition through the wheel swipes until s13 (timer not started). Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-timer-entry-open-timer-tab",
+      "task": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "kind": "timer_entry",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s3",
+        "s10",
+        "finish"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c02-timer-entry-hour-wheel",
+      "task": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "kind": "timer_entry",
+      "question": "",
+      "calls": [
+        "s1",
+        "s10"
+      ],
+      "options": [
+        "s10",
+        "s1",
+        "s2",
+        "s3",
+        "finish"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c03-timer-entry-minute-wheel",
+      "task": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "kind": "timer_entry",
+      "question": "",
+      "calls": [
+        "s10",
+        "s11"
+      ],
+      "options": [
+        "s11",
+        "finish"
+      ],
+      "expected": "s11"
+    },
+    {
+      "id": "c04-timer-entry-second-wheel",
+      "task": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "kind": "timer_entry",
+      "question": "",
+      "calls": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "options": [
+        "s12",
+        "finish"
+      ],
+      "expected": "s12"
+    },
+    {
+      "id": "c05-timer-entry-duration-ready",
+      "task": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "kind": "timer_entry",
+      "question": "",
+      "calls": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c06-timer-entry-from-stopwatch-tab",
+      "task": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "kind": "timer_entry",
+      "question": "",
+      "calls": [
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c07-run-stopwatch-open-tab",
+      "task": "Run the stopwatch.",
+      "kind": "stopwatch_run",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s3",
+        "s10",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c08-run-stopwatch-start",
+      "task": "Run the stopwatch.",
+      "kind": "stopwatch_run",
+      "question": "",
+      "calls": [
+        "s1",
+        "s3"
+      ],
+      "options": [
+        "s4",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c09-run-stopwatch-running",
+      "task": "Run the stopwatch.",
+      "kind": "stopwatch_run",
+      "question": "",
+      "calls": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c10-run-stopwatch-from-paused",
+      "task": "Run the stopwatch.",
+      "kind": "stopwatch_run",
+      "question": "",
+      "calls": [
+        "s5"
+      ],
+      "options": [
+        "s4",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c11-run-stopwatch-from-timer-tab",
+      "task": "Run the stopwatch.",
+      "kind": "stopwatch_run",
+      "question": "",
+      "calls": [
+        "s10"
+      ],
+      "options": [
+        "s10",
+        "s1",
+        "s2",
+        "s3",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c12-pause-stopwatch-open-tab",
+      "task": "Pause the stopwatch.",
+      "kind": "stopwatch_pause",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s3",
+        "s10",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c13-pause-stopwatch-pause",
+      "task": "Pause the stopwatch.",
+      "kind": "stopwatch_pause",
+      "question": "",
+      "calls": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c14-pause-stopwatch-paused",
+      "task": "Pause the stopwatch.",
+      "kind": "stopwatch_pause",
+      "question": "",
+      "calls": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "s4",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c15-pause-stopwatch-from-idle",
+      "task": "Pause the stopwatch.",
+      "kind": "stopwatch_pause",
+      "question": "",
+      "calls": [
+        "s3"
+      ],
+      "options": [
+        "s4",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c16-pause-stopwatch-from-timer-tab",
+      "task": "Pause the stopwatch.",
+      "kind": "stopwatch_pause",
+      "question": "",
+      "calls": [
+        "s10"
+      ],
+      "options": [
+        "s10",
+        "s1",
+        "s2",
+        "s3",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c17-unknown-kind-on-alarm-abstains",
+      "task": "Set an alarm for 7:30",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s3",
+        "s10",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c18-unknown-kind-on-stopwatch-abstains",
+      "task": "Reset the stopwatch",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s5"
+      ],
+      "options": [
+        "s4",
+        "s1",
+        "s2",
+        "s10",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c19-unknown-kind-on-timer-abstains",
+      "task": "Cancel the timer",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s10"
+      ],
+      "options": [
+        "s10",
+        "s1",
+        "s2",
+        "s3",
+        "finish"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}

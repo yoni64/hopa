@@ -207,6 +207,7 @@ object AnchorLoader {
             move = (obj["move"] as? JsonObject)?.let { move(it) },
             waitMs = if (waitTemplate == null) rawWait?.intOrNull ?: 0 else 0,
             waitMsTemplate = waitTemplate,
+            range = (obj["range"] as? JsonPrimitive)?.intOrNull,
             proofState = obj["proof"]?.text()?.takeIf { it.isNotBlank() },
         )
     }

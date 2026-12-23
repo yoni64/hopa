@@ -319,6 +319,103 @@
       ]
     },
     {
+      "id": "clock",
+      "name": "Clock",
+      "package": "com.android.deskclock",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "stopwatch_pause",
+          "description": "Pause the stopwatch.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Pause the stopwatch."
+          ],
+          "examples": [
+            "Pause the stopwatch.",
+            "Pause the stopwatch on the clock app"
+          ]
+        },
+        {
+          "kind": "stopwatch_run",
+          "description": "Run (start) the stopwatch.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Run the stopwatch."
+          ],
+          "examples": [
+            "Run the stopwatch.",
+            "Start the stopwatch."
+          ]
+        },
+        {
+          "kind": "timer_entry",
+          "description": "Enter a timer duration (hours, minutes and seconds) without starting the timer.",
+          "fields": {
+            "hours": "text",
+            "minutes": "text",
+            "seconds": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a timer with {hours} hours, {minutes} minutes, and {seconds} seconds. Do not start the timer."
+          ],
+          "examples": [
+            "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+            "Create a timer with 1 hour, 5 minutes, and 30 seconds. Do not start the timer."
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "timer_entry",
+          "description": "Enter a timer duration (hours, minutes and seconds) without starting the timer.",
+          "params": {
+            "hours": {
+              "type": "text",
+              "required": true,
+              "description": "Timer hours (0-23).",
+              "values": [],
+              "default": "",
+              "example": "2"
+            },
+            "minutes": {
+              "type": "text",
+              "required": true,
+              "description": "Timer minutes (0-59).",
+              "values": [],
+              "default": "",
+              "example": "30"
+            },
+            "seconds": {
+              "type": "text",
+              "required": true,
+              "description": "Timer seconds (0-59).",
+              "values": [],
+              "default": "",
+              "example": "45"
+            }
+          }
+        },
+        {
+          "id": "stopwatch_run",
+          "description": "Run (start) the stopwatch.",
+          "params": {}
+        },
+        {
+          "id": "stopwatch_pause",
+          "description": "Pause the stopwatch.",
+          "params": {}
+        }
+      ]
+    },
+    {
       "id": "files",
       "name": "Files",
       "package": "com.google.android.documentsui",

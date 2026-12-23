@@ -1,0 +1,122 @@
+{
+  "name": "Clock - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. The mission scenarios are timer_entry ('Create a timer with {hours} hours, {minutes} minutes, and {seconds} seconds. Do not start the timer.'), stopwatch_run ('Run the stopwatch.'), and stopwatch_pause ('Pause the stopwatch.'). status: OK (kind + vars must match), NEEDS_USER (ambiguous or invalid: ask the person), NEEDS_MODEL (no pattern covers it).",
+  "prompts": [
+    {
+      "prompt": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "status": "OK",
+      "kind": "timer_entry",
+      "vars": {
+        "hours": "2",
+        "minutes": "30",
+        "seconds": "45"
+      }
+    },
+    {
+      "prompt": "Create a timer with 1 hour, 5 minutes, and 30 seconds. Do not start the timer.",
+      "status": "OK",
+      "kind": "timer_entry",
+      "vars": {
+        "hours": "1",
+        "minutes": "5",
+        "seconds": "30"
+      }
+    },
+    {
+      "prompt": "Create a timer with 0 hours, 0 minutes, and 10 seconds. Do not start the timer.",
+      "status": "OK",
+      "kind": "timer_entry",
+      "vars": {
+        "hours": "0",
+        "minutes": "0",
+        "seconds": "10"
+      }
+    },
+    {
+      "prompt": "Set a timer for 2 hours, 30 minutes, and 45 seconds without starting it.",
+      "status": "OK",
+      "kind": "timer_entry",
+      "vars": {
+        "hours": "2",
+        "minutes": "30",
+        "seconds": "45"
+      }
+    },
+    {
+      "prompt": "Open Clock and create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "status": "OK",
+      "kind": "timer_entry",
+      "vars": {
+        "hours": "2",
+        "minutes": "30",
+        "seconds": "45"
+      }
+    },
+    {
+      "prompt": "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer on the Clock app",
+      "status": "OK",
+      "kind": "timer_entry",
+      "vars": {
+        "hours": "2",
+        "minutes": "30",
+        "seconds": "45"
+      }
+    },
+    {
+      "prompt": "Run the stopwatch.",
+      "status": "OK",
+      "kind": "stopwatch_run",
+      "vars": {}
+    },
+    {
+      "prompt": "Start the stopwatch.",
+      "status": "OK",
+      "kind": "stopwatch_run",
+      "vars": {}
+    },
+    {
+      "prompt": "Pause the stopwatch.",
+      "status": "OK",
+      "kind": "stopwatch_pause",
+      "vars": {}
+    },
+    {
+      "prompt": "Pause the stopwatch on the clock app",
+      "status": "OK",
+      "kind": "stopwatch_pause",
+      "vars": {}
+    },
+    {
+      "prompt": "Create a timer with 25 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Create a timer with 2 hours, 60 minutes, and 45 seconds. Do not start the timer.",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Create a timer with 2 hours, 30 minutes, and 60 seconds. Do not start the timer.",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Create a timer with two hours, thirty minutes, and forty five seconds. Do not start the timer.",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Create a timer with 2 hours, 30 minutes, and 45 seconds.",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Set an alarm for 7:30",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Reset the stopwatch.",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Play some music",
+      "status": "NEEDS_MODEL"
+    }
+  ]
+}

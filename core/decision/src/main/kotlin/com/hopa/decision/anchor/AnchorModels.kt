@@ -213,6 +213,11 @@ data class AnchorTransition(
      * valid non-negative integer it overrides [waitMs].
      */
     val waitMsTemplate: String? = null,
+    /**
+     * For op `set_number`: how many cyclic values a wheel has (24 for hours,
+     * 60 for minutes or seconds). Null means the wheel does not wrap.
+     */
+    val range: Int? = null,
     /** For an outward transition: the screen state that proves the send (`verify_send.mode == "state"`). */
     val proofState: String? = null,
 )

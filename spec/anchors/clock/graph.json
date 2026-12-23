@@ -1,0 +1,816 @@
+{
+  "meta": {
+    "app": "Clock",
+    "package": "com.android.deskclock",
+    "device": "Xiaomi M2102J20SG (device 6d982a5, Android 12 / API 31)",
+    "screen": "1080x2400",
+    "sdk": "31",
+    "app_version": "15.25.0",
+    "states": "9",
+    "transitions": "24",
+    "task": "Enter a timer duration without starting it, run the stopwatch, or pause the running stopwatch in the MIUI Clock app",
+    "note": "Captured from live uiautomator dumps/screenshots of com.android.deskclock 15.25.0 on the connected test device (1080x2400). Cold launch opens the Alarm tab (s1); the bottom navigation bar switches Alarm/Clock/Stopwatch/Timer. The Stopwatch tab has an idle Start button (s3), a running state with Lap/Pause buttons (s4), and a paused state with Reset/Continue buttons (s5). The Timer tab is a three-wheel NumberPicker (hour 00-23H, minute 00-59M, second 00-59S, Start timer button). Android ACTION_SET_TIMER with EXTRA_SKIP_UI=false was probed and starts the timer on this MIUI build, so the timer task stays on the UI anchor: s10/s11/s12/s13 split the picker by which wheels already equal the mission values, and the set_number transition swipes one wheel toward its target without ever pressing Start timer. The picker's last viewed value persists across launches, so any starting value works; the state conditions and self-transitions converge on the exact requested duration. The Clock tab updates its seconds display continuously, which makes uiautomator wait-for-idle flaky there, but its stable ids still identify it and the mission flows use the other tabs.",
+    "generated_from": "live uiautomator dumps, dumpsys activity top view hierarchy, and screenshots of com.android.deskclock",
+    "templating": "${hours}, ${minutes}, ${seconds} are the parsed timer values; they are used in the target Wheel conditions (including zero-padded forms) and as the set_number targets",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Alarm tab (home: Alarm list, bedtime banner, bottom navigation)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Alarm",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "alarm_scroll_view"
+          },
+          {
+            "kind": "has_id",
+            "value": "miuix_bottom_navigation_bar"
+          },
+          {
+            "kind": "none_id",
+            "value": "time_picker"
+          },
+          {
+            "kind": "none_id",
+            "value": "elapsed_time"
+          },
+          {
+            "kind": "none_id",
+            "value": "clock_scroll_view_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "android:id/list",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/alarm_nested_scroll_view",
+          "com.android.deskclock:id/alarm_scroll_layout",
+          "com.android.deskclock:id/alarm_scroll_view",
+          "com.android.deskclock:id/alarm_title",
+          "com.android.deskclock:id/bedtime_banner_close",
+          "com.android.deskclock:id/bedtime_banner_desc",
+          "com.android.deskclock:id/bedtime_card",
+          "com.android.deskclock:id/clock_onoff",
+          "com.android.deskclock:id/days_of_week",
+          "com.android.deskclock:id/end_btn2",
+          "com.android.deskclock:id/list_bottom_view",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/time_display",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Clock')",
+          "target": "Clock tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Clock",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s3",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Stopwatch')",
+          "target": "Stopwatch tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Stopwatch",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s10",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Timer')",
+          "target": "Timer tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Timer",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "cold launch opens Alarm (s1)",
+        "bottom navigation rows expose content descriptions Alarm, Clock, Stopwatch, Timer"
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Clock tab (world clock: local time, no clocks added)",
+      "final": false,
+      "identify": {
+        "priority": 55,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Clock",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "clock_scroll_view_layout"
+          },
+          {
+            "kind": "has_id",
+            "value": "local_time"
+          },
+          {
+            "kind": "none_id",
+            "value": "time_picker"
+          },
+          {
+            "kind": "none_id",
+            "value": "elapsed_time"
+          },
+          {
+            "kind": "none_id",
+            "value": "alarm_scroll_view"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/am_pm",
+          "com.android.deskclock:id/clock_scroll_view_layout",
+          "com.android.deskclock:id/date_display_with_year",
+          "com.android.deskclock:id/local_time",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/second_time",
+          "com.android.deskclock:id/time_display",
+          "com.android.deskclock:id/time_text_desc",
+          "com.android.deskclock:id/time_total_desc",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Alarm')",
+          "target": "Alarm tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Alarm",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s3",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Stopwatch')",
+          "target": "Stopwatch tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Stopwatch",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s10",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Timer')",
+          "target": "Timer tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Timer",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "local time keeps updating every second, so uiautomator dumps can time out waiting for idle; the stable clock ids identify the tab",
+        "the + button opens the world-clock city picker (not used by these missions)"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "Stopwatch idle (00:00.00, Start button)",
+      "final": false,
+      "identify": {
+        "priority": 78,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Stopwatch",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "elapsed_time"
+          },
+          {
+            "kind": "desc",
+            "value": "Start",
+            "id": "center_btn"
+          },
+          {
+            "kind": "none_id",
+            "value": "start_btn"
+          },
+          {
+            "kind": "none_id",
+            "value": "end_btn"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/center_btn",
+          "com.android.deskclock:id/elapsed_time",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/place_holder",
+          "com.android.deskclock:id/time",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(resource-id='center_btn')",
+          "target": "Start stopwatch button",
+          "find": {
+            "by": "resource-id",
+            "value": "com.android.deskclock:id/center_btn",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Alarm')",
+          "target": "Alarm tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Alarm",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Clock')",
+          "target": "Clock tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Clock",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s10",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Timer')",
+          "target": "Timer tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Timer",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "elapsed time shows 00:00.00 with content description 0",
+        "Start swaps the single center button for the running Lap/Pause pair"
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "Stopwatch running (elapsed time advancing, Lap and Pause buttons)",
+      "final": false,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Stopwatch",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "elapsed_time"
+          },
+          {
+            "kind": "desc",
+            "value": "Pause",
+            "id": "end_btn"
+          },
+          {
+            "kind": "desc",
+            "value": "Lap",
+            "id": "start_btn"
+          },
+          {
+            "kind": "none_id",
+            "value": "center_btn"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/elapsed_time",
+          "com.android.deskclock:id/end_btn",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/place_holder",
+          "com.android.deskclock:id/start_btn",
+          "com.android.deskclock:id/time",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s5",
+          "op": "click",
+          "action": "ui.click(resource-id='end_btn')",
+          "target": "Pause stopwatch button",
+          "find": {
+            "by": "resource-id",
+            "value": "com.android.deskclock:id/end_btn",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Alarm')",
+          "target": "Alarm tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Alarm",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Clock')",
+          "target": "Clock tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Clock",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s10",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Timer')",
+          "target": "Timer tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Timer",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "buttons are Lap (start_btn, flag icon) and Pause (end_btn, pause icon); the time updates continuously",
+        "the left button adds a lap (not used by these missions)"
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "Stopwatch paused (elapsed time frozen, Reset and Continue buttons)",
+      "final": false,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Stopwatch",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "elapsed_time"
+          },
+          {
+            "kind": "desc",
+            "value": "Continue",
+            "id": "end_btn"
+          },
+          {
+            "kind": "desc",
+            "value": "Reset",
+            "id": "start_btn"
+          },
+          {
+            "kind": "none_id",
+            "value": "center_btn"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/elapsed_time",
+          "com.android.deskclock:id/end_btn",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/place_holder",
+          "com.android.deskclock:id/start_btn",
+          "com.android.deskclock:id/time",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(resource-id='end_btn')",
+          "target": "Continue stopwatch button",
+          "find": {
+            "by": "resource-id",
+            "value": "com.android.deskclock:id/end_btn",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Alarm')",
+          "target": "Alarm tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Alarm",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Clock')",
+          "target": "Clock tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Clock",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s10",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Timer')",
+          "target": "Timer tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Timer",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "paused state shows Reset (start_btn) and Continue (end_btn)",
+        "Reset returns to the idle Start screen (s3)"
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "Timer picker (hour wheel not at the requested value yet)",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Timer",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "time_picker"
+          },
+          {
+            "kind": "has_id",
+            "value": "hour"
+          },
+          {
+            "kind": "has_id",
+            "value": "minute"
+          },
+          {
+            "kind": "has_id",
+            "value": "second"
+          },
+          {
+            "kind": "desc",
+            "value": "Start timer",
+            "id": "center_btn"
+          },
+          {
+            "kind": "none_desc",
+            "value": [
+              "${hours}H",
+              "0${hours}H"
+            ],
+            "id": "hour"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/center_btn",
+          "com.android.deskclock:id/hour",
+          "com.android.deskclock:id/minute",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/second",
+          "com.android.deskclock:id/time_picker",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s10",
+          "op": "set_number",
+          "action": "ui.swipe(hour wheel toward ${hours})",
+          "target": "Hour wheel (${hours}H)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.android.deskclock:id/hour",
+            "match": "exact"
+          },
+          "text": "${hours}",
+          "range": 24
+        },
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Alarm')",
+          "target": "Alarm tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Alarm",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Clock')",
+          "target": "Clock tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Clock",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s3",
+          "op": "click",
+          "action": "ui.click(bottom navigation desc='Stopwatch')",
+          "target": "Stopwatch tab in the bottom navigation bar",
+          "find": {
+            "by": "desc",
+            "value": "Stopwatch",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "the timer picker retains its last viewed hour/minute/second across launches",
+        "the three wheels show 5 rows each (row height = view height / 5) and change only by vertical drag",
+        "captured picker values 00H/05M/00S, 02H/30M/45S, 03H/30M/45S, and 00H/03M/00S"
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "Timer picker (hour matches, minute wheel not at the requested value)",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Timer",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "time_picker"
+          },
+          {
+            "kind": "desc",
+            "value": [
+              "${hours}H",
+              "0${hours}H"
+            ],
+            "id": "hour"
+          },
+          {
+            "kind": "none_desc",
+            "value": [
+              "${minutes}M",
+              "0${minutes}M"
+            ],
+            "id": "minute"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/center_btn",
+          "com.android.deskclock:id/hour",
+          "com.android.deskclock:id/minute",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/second",
+          "com.android.deskclock:id/time_picker",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s11",
+          "op": "set_number",
+          "action": "ui.swipe(minute wheel toward ${minutes})",
+          "target": "Minute wheel (${minutes}M)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.android.deskclock:id/minute",
+            "match": "exact"
+          },
+          "text": "${minutes}",
+          "range": 60
+        }
+      ],
+      "explored": [
+        "hour matches the mission value; the minute wheel still differs"
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "Timer picker (hour and minute match, second wheel not at the requested value)",
+      "final": false,
+      "identify": {
+        "priority": 74,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Timer",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "time_picker"
+          },
+          {
+            "kind": "desc",
+            "value": [
+              "${hours}H",
+              "0${hours}H"
+            ],
+            "id": "hour"
+          },
+          {
+            "kind": "desc",
+            "value": [
+              "${minutes}M",
+              "0${minutes}M"
+            ],
+            "id": "minute"
+          },
+          {
+            "kind": "none_desc",
+            "value": [
+              "${seconds}S",
+              "0${seconds}S"
+            ],
+            "id": "second"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/center_btn",
+          "com.android.deskclock:id/hour",
+          "com.android.deskclock:id/minute",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/second",
+          "com.android.deskclock:id/time_picker",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s12",
+          "op": "set_number",
+          "action": "ui.swipe(second wheel toward ${seconds})",
+          "target": "Second wheel (${seconds}S)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.android.deskclock:id/second",
+            "match": "exact"
+          },
+          "text": "${seconds}",
+          "range": 60
+        }
+      ],
+      "explored": [
+        "hour and minute match the mission values; the second wheel still differs"
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "Timer picker showing the requested duration (timer not started)",
+      "final": true,
+      "identify": {
+        "priority": 76,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Timer",
+            "id": "action_bar_title_expand"
+          },
+          {
+            "kind": "has_id",
+            "value": "time_picker"
+          },
+          {
+            "kind": "desc",
+            "value": "Start timer",
+            "id": "center_btn"
+          },
+          {
+            "kind": "desc",
+            "value": [
+              "${hours}H",
+              "0${hours}H"
+            ],
+            "id": "hour"
+          },
+          {
+            "kind": "desc",
+            "value": [
+              "${minutes}M",
+              "0${minutes}M"
+            ],
+            "id": "minute"
+          },
+          {
+            "kind": "desc",
+            "value": [
+              "${seconds}S",
+              "0${seconds}S"
+            ],
+            "id": "second"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.android.deskclock:id/action_bar_title_expand",
+          "com.android.deskclock:id/center_btn",
+          "com.android.deskclock:id/hour",
+          "com.android.deskclock:id/minute",
+          "com.android.deskclock:id/miuix_bottom_navigation_bar",
+          "com.android.deskclock:id/miuix_navigation_bar_item_label_view",
+          "com.android.deskclock:id/second",
+          "com.android.deskclock:id/time_picker",
+          "com.android.deskclock:id/viewpager"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Start timer was not tapped; the picker shows the requested duration and the timer is not running"
+      ]
+    }
+  ]
+}
