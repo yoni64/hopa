@@ -1,0 +1,1506 @@
+{
+  "meta": {
+    "app": "Pro Expense",
+    "package": "com.arduia.expense",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2179",
+    "sdk": "31",
+    "app_version": "1.0.0-beta08",
+    "states": "18",
+    "transitions": "30",
+    "task": "Add an expense from a pipe/comma payload, delete or view an expense by name, open the add form or expense logs, view the latest expense, sort expenses by date, or open statistics",
+    "note": "Captured from live uiautomator dumps of Pro Expense 1.0.0-beta08 (com.arduia.expense) on the connected test device (1080x2179). Home (s1) has the totals card, weekly graph, Recent list and the MORE button to Expense Logs; the FAB opens Expense Entry. Expense Entry has name/amount/category chips/note and SAVE; saving pops back to Home (s_saved shares Home's landmarks with the same priority and is selected by the tracked plan after SAVE). The category strip scrolls horizontally: Food/Income/Housing/Social/Entertainment are visible first, one swipe reveals Entertainment/Transportation/Clothes/Health Care, two swipes reveal Health Care/Education/Donation/Others. Expense Logs lists rows with a clickable view_bg overlay and a tv_name TextView; tapping a row opens the Expense Detail bottom sheet (s_detail). Delete in the detail sheet opens a separate 'Delete Items' confirmation sheet; CONFIRM is the destructive action and is approval-gated with a fixed done answer. The Filter sheet sorts by date (ASC/DESC checked state) and APPLY FILTER returns to the logs list; the drawer opens Statistics. Delete and Add never executed without a person's approval (the confirm sheet was opened and dismissed with Back without deleting).",
+    "generated_from": "live uiautomator dumps of com.arduia.expense",
+    "templating": "${name}, ${amount}, ${category}, ${note} are the parsed add_expense payload fields; ${expense} is the view/delete target matched by exact, case-insensitive exact, prefix, suffix or unique substring; ${order} is ASC or DESC for sort_expenses.",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Home (totals card, weekly graph, Recent list, MORE button, add FAB)",
+      "final": false,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ml_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ln_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/layout_in_out"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/layout_recent_lists"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_more_logs"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/fb_main_add"
+          },
+          {
+            "kind": "text",
+            "value": "Home"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.arduia.expense:id/ml_expense"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_home",
+          "com.arduia.expense:id/btn_more_logs",
+          "com.arduia.expense:id/expense_graph",
+          "com.arduia.expense:id/fb_main_add",
+          "com.arduia.expense:id/layout_expense_graph",
+          "com.arduia.expense:id/layout_in_out",
+          "com.arduia.expense:id/layout_recent_lists",
+          "com.arduia.expense:id/ln_home",
+          "com.arduia.expense:id/ml_home",
+          "com.arduia.expense:id/rv_recent_lists",
+          "com.arduia.expense:id/toolbar"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_logs",
+          "op": "click",
+          "action": "ui.click(MORE)",
+          "target": "MORE button under Recent (opens Expense Logs)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/btn_more_logs",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_entry_blank",
+          "op": "click",
+          "action": "ui.click(add FAB)",
+          "target": "add floating action button (opens Expense Entry)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/fb_main_add",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_drawer",
+          "op": "click",
+          "action": "ui.click(top-left navigation button)",
+          "target": "navigation drawer button in the top app bar",
+          "find": {
+            "by": "class",
+            "value": "android.widget.ImageButton",
+            "match": "exact",
+            "max_y": 400
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(first recent expense row)",
+          "target": "first (latest) expense row in the Recent list",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/cd_expense",
+            "match": "exact",
+            "child_index": 0
+          }
+        }
+      ],
+      "explored": [
+        "Home shows totals and the latest expenses; tapping a recent row opens its Expense Detail bottom sheet",
+        "MORE opens Expense Logs; the FAB opens Expense Entry; the top-left button opens the navigation drawer"
+      ]
+    },
+    {
+      "id": "s_saved",
+      "label": "Home after saving the new expense (tracked result of SAVE)",
+      "final": true,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ml_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ln_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/layout_in_out"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/layout_recent_lists"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_more_logs"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/fb_main_add"
+          },
+          {
+            "kind": "text",
+            "value": "Home"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.arduia.expense:id/ml_expense"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_home",
+          "com.arduia.expense:id/btn_more_logs",
+          "com.arduia.expense:id/expense_graph",
+          "com.arduia.expense:id/fb_main_add",
+          "com.arduia.expense:id/layout_expense_graph",
+          "com.arduia.expense:id/layout_in_out",
+          "com.arduia.expense:id/layout_recent_lists",
+          "com.arduia.expense:id/ln_home",
+          "com.arduia.expense:id/ml_home",
+          "com.arduia.expense:id/rv_recent_lists",
+          "com.arduia.expense:id/toolbar"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "SAVE pops Expense Entry back to Home; the tracked plan selects this terminal state after the Save action"
+      ]
+    },
+    {
+      "id": "s_entry_blank",
+      "label": "Expense Entry, blank add form (Name/Amount/Note hints, default Food category, SAVE)",
+      "final": true,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_category"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "Expense Entry"
+          },
+          {
+            "kind": "text",
+            "value": "Name",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "Amount",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "Note",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "text",
+            "value": "SAVE",
+            "id": "com.arduia.expense:id/btn_save"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/edl_amount",
+          "com.arduia.expense:id/edl_description",
+          "com.arduia.expense:id/edl_name",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/ln_entry",
+          "com.arduia.expense:id/rv_category",
+          "com.arduia.expense:id/sv_entry",
+          "com.arduia.expense:id/toolbar"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_entry_name",
+          "op": "set_text",
+          "action": "ui.type(name)",
+          "target": "name field of the new expense form",
+          "text": "${name}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/edt_name",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Expense Entry opens with name focused, the Food category selected and SAVE at the bottom",
+        "The amount field filters to digits with up to two decimals; the $ symbol is not typed"
+      ]
+    },
+    {
+      "id": "s_entry_name",
+      "label": "Expense Entry with the requested name typed, amount and note still blank",
+      "final": false,
+      "identify": {
+        "priority": 84,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "${name}",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "Amount",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "Note",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "text",
+            "value": "SAVE",
+            "id": "com.arduia.expense:id/btn_save"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/rv_category"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_entry_amount",
+          "op": "set_text",
+          "action": "ui.type(amount)",
+          "target": "amount field of the new expense form",
+          "text": "${amount}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/edt_amount",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_entry_amount",
+      "label": "Expense Entry with name and amount typed, note still blank",
+      "final": false,
+      "identify": {
+        "priority": 86,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "${name}",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "${amount}",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "Note",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "text",
+            "value": "SAVE",
+            "id": "com.arduia.expense:id/btn_save"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/rv_category"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_entry_filled",
+          "op": "set_text",
+          "action": "ui.type(note)",
+          "target": "note field of the new expense form",
+          "text": "${note}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/edt_note",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_entry_filled",
+      "label": "Expense Entry with name, amount and note typed (category visibility resolved by a narrower state)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_category"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "${name}",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "${amount}",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "${note}",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "text",
+            "value": "SAVE",
+            "id": "com.arduia.expense:id/btn_save"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/rv_category"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "The category strip only exposes visible chips in the accessibility tree, so the ready states narrow this state by whether the requested category is on screen"
+      ]
+    },
+    {
+      "id": "s_entry_ready_offscreen",
+      "label": "Expense Entry filled; requested category chip is off-screen in the horizontally scrolling strip",
+      "final": false,
+      "identify": {
+        "priority": 88,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_category"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "${name}",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "${amount}",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "${note}",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "none_text",
+            "value": "${category}",
+            "id": "com.arduia.expense:id/tv_name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/cd_category",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/rv_category"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_entry_ready_offscreen",
+          "op": "swipe",
+          "action": "ui.swipe(category strip left)",
+          "target": "category strip: swipe left to reveal later categories",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/rv_category",
+            "match": "exact"
+          },
+          "move": {
+            "from": [
+              950,
+              825
+            ],
+            "to": [
+              150,
+              825
+            ],
+            "duration_ms": 400
+          }
+        }
+      ],
+      "explored": [
+        "A left swipe reveals the next category chips; the state stays here while the requested chip is still off-screen"
+      ]
+    },
+    {
+      "id": "s_entry_ready_visible",
+      "label": "Expense Entry filled; requested category chip visible and ready to tap",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_category"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "${name}",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "${amount}",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "${note}",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "text",
+            "value": "${category}",
+            "id": "com.arduia.expense:id/tv_name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/cd_category",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/rv_category"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_entry_selected",
+          "op": "click",
+          "action": "ui.click(category '${category}')",
+          "target": "category chip '${category}' in the category strip",
+          "find": {
+            "by": "text",
+            "value": "${category}",
+            "match": "exact",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_entry_selected",
+      "label": "Expense Entry filled with the requested category selected (tracked result of the category tap)",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/abl_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_category"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_save"
+          },
+          {
+            "kind": "text",
+            "value": "${name}",
+            "id": "com.arduia.expense:id/edt_name"
+          },
+          {
+            "kind": "text",
+            "value": "${amount}",
+            "id": "com.arduia.expense:id/edt_amount"
+          },
+          {
+            "kind": "text",
+            "value": "${note}",
+            "id": "com.arduia.expense:id/edt_note"
+          },
+          {
+            "kind": "text",
+            "value": "${category}",
+            "id": "com.arduia.expense:id/tv_name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/abl_entry",
+          "com.arduia.expense:id/btn_save",
+          "com.arduia.expense:id/cd_category",
+          "com.arduia.expense:id/edt_amount",
+          "com.arduia.expense:id/edt_name",
+          "com.arduia.expense:id/edt_note",
+          "com.arduia.expense:id/rv_category"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_saved",
+          "op": "click",
+          "action": "ui.click(SAVE)",
+          "target": "SAVE button of the new expense form",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/btn_save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "SAVE pops Expense Entry back to the previous screen (Home when opened from the add FAB)"
+      ]
+    },
+    {
+      "id": "s_logs",
+      "label": "Expense Logs list (filter button, date range + sorting subtitle, expense rows)",
+      "final": true,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ml_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tb_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/filter"
+          },
+          {
+            "kind": "text",
+            "value": "Expense Logs"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/app_bar",
+          "com.arduia.expense:id/filter",
+          "com.arduia.expense:id/ml_expense",
+          "com.arduia.expense:id/rv_expense",
+          "com.arduia.expense:id/tb_expense"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "press",
+          "action": "ui.back()",
+          "key": "BACK",
+          "target": "system Back (returns from Expense Logs to Home)"
+        },
+        {
+          "to": "s_drawer",
+          "op": "click",
+          "action": "ui.click(top-left navigation button)",
+          "target": "navigation drawer button in the top app bar",
+          "find": {
+            "by": "class",
+            "value": "android.widget.ImageButton",
+            "match": "exact",
+            "max_y": 400
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(first expense row)",
+          "target": "first expense row in the Expense Logs list",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/view_bg",
+            "match": "exact",
+            "child_index": 0
+          }
+        },
+        {
+          "to": "s_filter_ready",
+          "op": "click",
+          "action": "ui.click(Filter)",
+          "target": "Filter button in the Expense Logs toolbar",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/filter",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_logs_target",
+          "op": "swipe",
+          "action": "ui.swipe(expense list up)",
+          "target": "Expense Logs list: scroll down to reveal more expense rows",
+          "move": {
+            "from": [
+              540,
+              1800
+            ],
+            "to": [
+              540,
+              600
+            ],
+            "duration_ms": 400
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row '${expense}')",
+          "target": "expense row whose name is exactly '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "exact",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row '${expense}', case-insensitive)",
+          "target": "expense row whose name matches '${expense}' ignoring case",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "iexact",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row starting '${expense}')",
+          "target": "expense row whose name starts with '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "prefix",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row ending '${expense}')",
+          "target": "expense row whose name ends with '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "endswith",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row containing '${expense}')",
+          "target": "expense row whose name contains '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "icontains",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "Filter opens a bottom sheet with From/To dates, DESC/ASC date order and APPLY FILTER",
+        "Rows expose a clickable view_bg sibling before the tv_name TextView; tapping the name opens Expense Detail"
+      ]
+    },
+    {
+      "id": "s_logs_sorted",
+      "label": "Expense Logs after APPLY FILTER (tracked result of the filter sheet apply)",
+      "final": true,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ml_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tb_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/filter"
+          },
+          {
+            "kind": "text",
+            "value": "Expense Logs"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/app_bar",
+          "com.arduia.expense:id/filter",
+          "com.arduia.expense:id/ml_expense",
+          "com.arduia.expense:id/rv_expense",
+          "com.arduia.expense:id/tb_expense"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "APPLY FILTER returns to the same Expense Logs screen with the date-order subtitle updated; the tracked plan selects this terminal state"
+      ]
+    },
+    {
+      "id": "s_logs_target",
+      "label": "Expense Logs with an expense row matching '${expense}' visible",
+      "final": false,
+      "identify": {
+        "priority": 86,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ml_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tb_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/rv_expense"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/filter"
+          },
+          {
+            "kind": "text",
+            "value": "Expense Logs"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${expense}",
+            "id": "com.arduia.expense:id/tv_name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/app_bar",
+          "com.arduia.expense:id/filter",
+          "com.arduia.expense:id/ml_expense",
+          "com.arduia.expense:id/rv_expense",
+          "com.arduia.expense:id/tb_expense"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row '${expense}')",
+          "target": "expense row whose name is exactly '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "exact",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row '${expense}', case-insensitive)",
+          "target": "expense row whose name matches '${expense}' ignoring case",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "iexact",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row starting '${expense}')",
+          "target": "expense row whose name starts with '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "prefix",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row ending '${expense}')",
+          "target": "expense row whose name ends with '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "endswith",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_detail",
+          "op": "click",
+          "action": "ui.click(expense row containing '${expense}')",
+          "target": "expense row whose name contains '${expense}'",
+          "find": {
+            "by": "text",
+            "value": "${expense}",
+            "match": "icontains",
+            "within_ids": [
+              "com.arduia.expense:id/tv_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_detail",
+      "label": "Expense Detail bottom sheet (name, amount, date, Edit/Delete icons, OKAY)",
+      "final": true,
+      "identify": {
+        "priority": 100,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/design_bottom_sheet"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_expense_detail"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_edit"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_delete"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/cd_info"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_name_value"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_amount_value"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_okay"
+          },
+          {
+            "kind": "text",
+            "value": "Expense Detail",
+            "id": "com.arduia.expense:id/tv_expense_detail"
+          },
+          {
+            "kind": "text",
+            "value": "OKAY",
+            "id": "com.arduia.expense:id/btn_okay"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/btn_delete",
+          "com.arduia.expense:id/btn_edit",
+          "com.arduia.expense:id/btn_okay",
+          "com.arduia.expense:id/cd_info",
+          "com.arduia.expense:id/cv_category",
+          "com.arduia.expense:id/design_bottom_sheet",
+          "com.arduia.expense:id/tv_amount_value",
+          "com.arduia.expense:id/tv_expense_detail",
+          "com.arduia.expense:id/tv_name_value"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_delete_confirm",
+          "op": "click",
+          "action": "ui.click(Delete icon)",
+          "target": "Delete icon in the Expense Detail sheet (opens the Delete Items confirmation sheet; nothing is deleted yet)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/btn_delete",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "OKAY dismisses the detail sheet; Edit opens the update form; Delete opens the Delete Items confirmation sheet without deleting yet"
+      ]
+    },
+    {
+      "id": "s_delete_confirm",
+      "label": "Delete Items confirmation sheet ('item will be deleted!', CONFIRM)",
+      "final": false,
+      "identify": {
+        "priority": 110,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/design_bottom_sheet"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_delete_item"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/imv_drop_close"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_confirm"
+          },
+          {
+            "kind": "text",
+            "value": "Delete Items",
+            "id": "com.arduia.expense:id/tv_delete_item"
+          },
+          {
+            "kind": "text",
+            "value": "will be deleted!",
+            "id": "com.arduia.expense:id/tv_delete_description"
+          },
+          {
+            "kind": "text",
+            "value": "CONFIRM",
+            "id": "com.arduia.expense:id/btn_confirm"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/btn_confirm",
+          "com.arduia.expense:id/cv_description_bg",
+          "com.arduia.expense:id/design_bottom_sheet",
+          "com.arduia.expense:id/imv_drop_close",
+          "com.arduia.expense:id/tv_delete_description",
+          "com.arduia.expense:id/tv_delete_item"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_logs",
+          "op": "click",
+          "action": "ui.click(CONFIRM)",
+          "target": "CONFIRM button of the Delete Items sheet (deletes the selected expense permanently)",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/btn_confirm",
+            "match": "exact"
+          },
+          "approval": true,
+          "then": "Done: deleted the expense."
+        }
+      ],
+      "explored": [
+        "The close icon and system Back dismiss the Delete Items sheet without deleting",
+        "CONFIRM deletes the selected expense and returns to the list; it is approval-gated so the anchor never taps it silently"
+      ]
+    },
+    {
+      "id": "s_drawer",
+      "label": "Navigation drawer open (Pro Expense, Home, Expense Logs, Statistics, Backup, Feedback, About, Settings)",
+      "final": false,
+      "identify": {
+        "priority": 95,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/nv_main"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/design_navigation_view"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/dest_home"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/dest_expense_logs"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/dest_statistics"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_app_name"
+          },
+          {
+            "kind": "text",
+            "value": "Pro Expense",
+            "id": "com.arduia.expense:id/tv_app_name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/btn_close",
+          "com.arduia.expense:id/dest_about",
+          "com.arduia.expense:id/dest_backup",
+          "com.arduia.expense:id/dest_expense_logs",
+          "com.arduia.expense:id/dest_feedback",
+          "com.arduia.expense:id/dest_home",
+          "com.arduia.expense:id/dest_settings",
+          "com.arduia.expense:id/dest_statistics",
+          "com.arduia.expense:id/design_navigation_view",
+          "com.arduia.expense:id/nv_main",
+          "com.arduia.expense:id/tv_app_name"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_stats",
+          "op": "click",
+          "action": "ui.click(drawer item 'Statistics')",
+          "target": "Statistics item in the navigation drawer",
+          "find": {
+            "by": "text",
+            "value": "Statistics",
+            "match": "exact",
+            "class": "android.widget.CheckedTextView",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "Drawer lists Home, Expense Logs, Statistics, Backup, Feedback, About and Settings",
+        "Tapping Statistics opens the statistics screen with the Category Statistics card"
+      ]
+    },
+    {
+      "id": "s_stats",
+      "label": "Statistics screen (Category Statistics card with category rows)",
+      "final": true,
+      "identify": {
+        "priority": 95,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/ab_statistic"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tb_statistic"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/nsv_statistic"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/cv_statistic"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_category_statistics"
+          },
+          {
+            "kind": "text",
+            "value": "Statistics"
+          },
+          {
+            "kind": "text",
+            "value": "Category Statistics",
+            "id": "com.arduia.expense:id/tv_category_statistics"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/ab_statistic",
+          "com.arduia.expense:id/cv_statistic",
+          "com.arduia.expense:id/lnl_category",
+          "com.arduia.expense:id/nsv_statistic",
+          "com.arduia.expense:id/rv_category_statistics",
+          "com.arduia.expense:id/tb_statistic",
+          "com.arduia.expense:id/tv_category_statistics"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Statistics shows the Category Statistics card; the account has Food at 100% for the selected date"
+      ]
+    },
+    {
+      "id": "s_filter_ready",
+      "label": "Filter sheet with the requested date order (${order}) already selected",
+      "final": false,
+      "identify": {
+        "priority": 94,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/design_bottom_sheet"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_filter"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/cv_start_date"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/cv_end_date"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tg_date_order"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_date_order_asc"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_date_order_desc"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_apply_filter"
+          },
+          {
+            "kind": "text",
+            "value": "Filter",
+            "id": "com.arduia.expense:id/tv_filter"
+          },
+          {
+            "kind": "checked_text",
+            "value": "${order}"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/btn_apply_filter",
+          "com.arduia.expense:id/btn_date_order_asc",
+          "com.arduia.expense:id/btn_date_order_desc",
+          "com.arduia.expense:id/cv_end_date",
+          "com.arduia.expense:id/cv_start_date",
+          "com.arduia.expense:id/design_bottom_sheet",
+          "com.arduia.expense:id/tg_date_order",
+          "com.arduia.expense:id/tv_filter"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_logs_sorted",
+          "op": "click",
+          "action": "ui.click(APPLY FILTER)",
+          "target": "APPLY FILTER button of the filter sheet",
+          "find": {
+            "by": "resource-id",
+            "value": "com.arduia.expense:id/btn_apply_filter",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_filter_pending",
+      "label": "Filter sheet with the requested date order (${order}) not selected yet",
+      "final": false,
+      "identify": {
+        "priority": 93,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/design_bottom_sheet"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tv_filter"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/cv_start_date"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/cv_end_date"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/tg_date_order"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_date_order_asc"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_date_order_desc"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.arduia.expense:id/btn_apply_filter"
+          },
+          {
+            "kind": "text",
+            "value": "Filter",
+            "id": "com.arduia.expense:id/tv_filter"
+          },
+          {
+            "kind": "unchecked_text",
+            "value": "${order}"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.arduia.expense:id/btn_apply_filter",
+          "com.arduia.expense:id/btn_date_order_asc",
+          "com.arduia.expense:id/btn_date_order_desc",
+          "com.arduia.expense:id/cv_end_date",
+          "com.arduia.expense:id/cv_start_date",
+          "com.arduia.expense:id/design_bottom_sheet",
+          "com.arduia.expense:id/tg_date_order",
+          "com.arduia.expense:id/tv_filter"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_filter_ready",
+          "op": "click",
+          "action": "ui.click(date order '${order}')",
+          "target": "date order button '${order}' in the filter sheet",
+          "find": {
+            "by": "text",
+            "value": "${order}",
+            "match": "exact",
+            "class": "android.widget.CompoundButton"
+          }
+        }
+      ],
+      "explored": []
+    }
+  ]
+}

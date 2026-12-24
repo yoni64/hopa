@@ -108,6 +108,7 @@ object ScreenMatcher {
             val v = field(f.node)
             when (find.match) {
                 "exact" -> v == value
+                "iexact" -> v.equals(value, ignoreCase = true)
                 "prefix" -> v.startsWith(value)
                 "endswith" -> v.endsWith(value)
                 "icontains" -> value.isNotEmpty() && v.lowercase().contains(value.lowercase())

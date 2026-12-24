@@ -1980,6 +1980,163 @@
           }
         }
       ]
+    },
+    {
+      "id": "pro_expense",
+      "name": "Pro Expense",
+      "package": "com.arduia.expense",
+      "anchor": "pro_expense",
+      "tasks": [
+        {
+          "id": "add_expense",
+          "description": "Add an expense with a name, dollar amount, category and note.",
+          "params": {
+            "name": {
+              "type": "text",
+              "required": true,
+              "description": "Expense name.",
+              "example": "Restaurant Meal"
+            },
+            "amount_dollars": {
+              "type": "text",
+              "required": true,
+              "description": "Amount in dollars as written, e.g. $24.5.",
+              "example": "$24.5"
+            },
+            "category_name": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "Food",
+                "Income",
+                "Housing",
+                "Social",
+                "Entertainment",
+                "Transportation",
+                "Clothes",
+                "Health Care",
+                "Education",
+                "Donation",
+                "Others"
+              ],
+              "default": "Food",
+              "description": "Expense category as shown in Pro Expense.",
+              "example": "Food"
+            },
+            "note": {
+              "type": "text",
+              "required": true,
+              "description": "Expense note.",
+              "example": "Paid by card"
+            }
+          },
+          "anchor": {
+            "kind": "add_expense",
+            "mission": "Add the following expenses expense: name|amount_dollars|category_name|note {name}|{amount_dollars}|{category_name}|{note}"
+          }
+        },
+        {
+          "id": "delete_expense",
+          "description": "Delete an expense by its name (deletion asks for approval).",
+          "params": {
+            "expense": {
+              "type": "text",
+              "required": true,
+              "description": "Expense name to delete (exact, case-insensitive or unique partial match).",
+              "example": "Restaurant"
+            }
+          },
+          "anchor": {
+            "kind": "delete_expense",
+            "mission": "Delete the following expense from Pro Expense: {expense}."
+          }
+        },
+        {
+          "id": "view_expense",
+          "description": "Show an expense's details by name.",
+          "params": {
+            "expense": {
+              "type": "text",
+              "required": true,
+              "description": "Expense name to show (exact, case-insensitive or unique partial match).",
+              "example": "Meal"
+            }
+          },
+          "anchor": {
+            "kind": "view_expense",
+            "mission": "Show the following expense: {expense}."
+          }
+        },
+        {
+          "id": "open_add_expense",
+          "description": "Open Pro Expense's add-expense form.",
+          "anchor": {
+            "kind": "open_add_expense",
+            "mission": "Open the add expense screen."
+          }
+        },
+        {
+          "id": "open_expense_logs",
+          "description": "Open the Expense Logs list.",
+          "anchor": {
+            "kind": "open_expense_logs",
+            "mission": "Show my expense logs."
+          }
+        },
+        {
+          "id": "view_latest_expense",
+          "description": "Show the most recent expense's details.",
+          "anchor": {
+            "kind": "view_latest_expense",
+            "mission": "Show my latest expense."
+          }
+        },
+        {
+          "id": "sort_expenses",
+          "description": "Sort the expense logs by date ascending or descending.",
+          "params": {
+            "order": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "ascending",
+                "descending"
+              ],
+              "default": "ascending",
+              "description": "Sort order for the expense logs by date.",
+              "example": "ascending"
+            }
+          },
+          "anchor": {
+            "kind": "sort_expenses",
+            "mission": "Sort expenses by date {order}."
+          }
+        },
+        {
+          "id": "open_statistics",
+          "description": "Open Pro Expense statistics.",
+          "anchor": {
+            "kind": "open_statistics",
+            "mission": "Show expense statistics."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
     }
   ]
 }

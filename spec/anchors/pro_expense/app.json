@@ -1,0 +1,234 @@
+{
+  "name": "Pro Expense",
+  "package": "com.arduia.expense",
+  "home_state": "s1",
+  "home_states": [
+    "s1"
+  ],
+  "strip_app_prefix": [
+    "open pro expense and",
+    "open pro expense to",
+    "open the pro expense app and",
+    "open the pro expense app to",
+    "launch pro expense and",
+    "launch pro expense to",
+    "launch the pro expense app and",
+    "launch the pro expense app to",
+    "open pro expense",
+    "open the pro expense app",
+    "launch pro expense",
+    "launch the pro expense app"
+  ],
+  "strip_app_suffix": [
+    "on pro expense",
+    "in pro expense",
+    "on the pro expense app",
+    "in the pro expense app"
+  ],
+  "missions": [
+    {
+      "kind": "add_expense",
+      "pattern": "^(?:please\\s+)?add\\s+the\\s+following\\s+expenses?(?:\\s+expense)?(?:\\s+(?:to|in|on|from)\\s+(?:the\\s+)?pro\\s*expense(?:\\s+app)?)?\\s*:?\\s*name\\s*\\|\\s*amount(?:_dollars)?\\s*\\|\\s*category_name\\s*\\|\\s*note\\s+(?P<name>[^|]+?)\\s*\\|\\s*\\$?\\s*(?P<amount>[0-9]+(?:\\.[0-9]{1,2})?)\\s*\\|\\s*(?P<category>[A-Za-z][A-Za-z ]*?)\\s*\\|\\s*(?P<note>[^|]+?)\\s*[.!]?$",
+      "fields": {
+        "name": "text",
+        "amount": "text",
+        "category": "text",
+        "note": "text"
+      },
+      "choices": {
+        "category": {
+          "food": "Food",
+          "income": "Income",
+          "housing": "Housing",
+          "social": "Social",
+          "entertainment": "Entertainment",
+          "transportation": "Transportation",
+          "clothes": "Clothes",
+          "health care": "Health Care",
+          "healthcare": "Health Care",
+          "education": "Education",
+          "donation": "Donation",
+          "others": "Others",
+          "other": "Others"
+        }
+      },
+      "engine_task": "add expense"
+    },
+    {
+      "kind": "add_expense",
+      "pattern": "^(?:please\\s+)?add\\s+the\\s+following\\s+expenses?(?:\\s+expense)?(?:\\s+(?:to|in|on|from)\\s+(?:the\\s+)?pro\\s*expense(?:\\s+app)?)?\\s*:?\\s*name\\s*,\\s*amount(?:_dollars)?\\s*,\\s*category_name\\s*,\\s*note\\s+(?P<name>[^,]+?)\\s*,\\s*\\$?\\s*(?P<amount>[0-9]+(?:\\.[0-9]{1,2})?)\\s*,\\s*(?P<category>[A-Za-z][A-Za-z ]*?)\\s*,\\s*(?P<note>[^,]+?)\\s*[.!]?$",
+      "fields": {
+        "name": "text",
+        "amount": "text",
+        "category": "text",
+        "note": "text"
+      },
+      "choices": {
+        "category": {
+          "food": "Food",
+          "income": "Income",
+          "housing": "Housing",
+          "social": "Social",
+          "entertainment": "Entertainment",
+          "transportation": "Transportation",
+          "clothes": "Clothes",
+          "health care": "Health Care",
+          "healthcare": "Health Care",
+          "education": "Education",
+          "donation": "Donation",
+          "others": "Others",
+          "other": "Others"
+        }
+      },
+      "engine_task": "add expense"
+    },
+    {
+      "kind": "delete_expense",
+      "pattern": "^(?:please\\s+)?delete\\s+the\\s+following\\s+expenses?(?:\\s+(?:from|in|on)\\s+(?:the\\s+)?pro\\s*expense(?:\\s+app)?)?\\s*:\\s*(?P<expense>.+?)\\s*[.!]?$",
+      "fields": {
+        "expense": "text"
+      },
+      "engine_task": "delete expense"
+    },
+    {
+      "kind": "view_expense",
+      "pattern": "^(?:please\\s+)?show\\s+(?:me\\s+)?the\\s+following\\s+expenses?(?:\\s+(?:from|in|on)\\s+(?:the\\s+)?pro\\s*expense(?:\\s+app)?)?\\s*:\\s*(?P<expense>.+?)\\s*[.!]?$",
+      "fields": {
+        "expense": "text"
+      },
+      "engine_task": "view expense"
+    },
+    {
+      "kind": "open_add_expense",
+      "pattern": "^(?:please\\s+)?(?:open|go\\s+to|show)\\s+(?:the\\s+)?(?:add|new)\\s+expense(?:\\s+(?:screen|form|entry))?\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "open add expense screen"
+    },
+    {
+      "kind": "open_add_expense",
+      "pattern": "^(?:please\\s+)?(?:open|go\\s+to|show)\\s+(?:the\\s+)?expense\\s+entry(?:\\s+(?:screen|form))?\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "open add expense screen"
+    },
+    {
+      "kind": "open_expense_logs",
+      "pattern": "^(?:please\\s+)?(?:(?:open|show|view|go\\s+to|list)\\s+)?(?:me\\s+)?(?:my\\s+|the\\s+)?expense\\s+logs?(?:\\s+(?:screen|list))?\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "open expense logs"
+    },
+    {
+      "kind": "open_expense_logs",
+      "pattern": "^(?:please\\s+)?(?:list|show)\\s+(?:me\\s+)?(?:my\\s+|all\\s+(?:of\\s+)?my\\s+)?expenses\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "open expense logs"
+    },
+    {
+      "kind": "view_latest_expense",
+      "pattern": "^(?:please\\s+)?(?:show|view|open)\\s+(?:me\\s+)?(?:the\\s+|my\\s+)?(?:latest|most\\s+recent|newest|last|recent)\\s+expense(?:\\s+(?:detail|details))?\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "view latest expense"
+    },
+    {
+      "kind": "sort_expenses",
+      "pattern": "^(?:please\\s+)?sort\\s+(?:my\\s+|the\\s+)?expenses?(?:\\s+logs?)?(?:\\s+by\\s+date)?\\s+(?P<order>ascending|descending|asc|desc|oldest\\s+first|newest\\s+first)\\s*[.!]?$",
+      "fields": {
+        "order": "text"
+      },
+      "choices": {
+        "order": {
+          "ascending": "ASC",
+          "oldest first": "ASC",
+          "oldest": "ASC",
+          "asc": "ASC",
+          "descending": "DESC",
+          "newest first": "DESC",
+          "newest": "DESC",
+          "desc": "DESC"
+        }
+      },
+      "engine_task": "sort expenses"
+    },
+    {
+      "kind": "open_statistics",
+      "pattern": "^(?:please\\s+)?(?:(?:open|show|view|go\\s+to)\\s+)?(?:the\\s+|my\\s+)?(?:expense\\s+)?statistics(?:\\s+(?:screen|page))?\\s*[.!]?$",
+      "fields": {},
+      "engine_task": "open expense statistics"
+    }
+  ],
+  "mask_vars": [
+    "expense",
+    "name",
+    "amount",
+    "category",
+    "note",
+    "order"
+  ],
+  "label_cues": {
+    "add_expense": [
+      "add",
+      "expense"
+    ],
+    "delete_expense": [
+      "delete"
+    ],
+    "view_expense": [
+      "show",
+      "view"
+    ],
+    "open_add_expense": [
+      "add",
+      "new"
+    ],
+    "open_expense_logs": [
+      "logs"
+    ],
+    "view_latest_expense": [
+      "latest",
+      "recent"
+    ],
+    "sort_expenses": [
+      "sort"
+    ],
+    "open_statistics": [
+      "statistics"
+    ]
+  },
+  "kind_terminals": {
+    "add_expense": [
+      "s_saved"
+    ],
+    "delete_expense": [],
+    "view_expense": [
+      "s_detail"
+    ],
+    "view_latest_expense": [
+      "s_detail"
+    ],
+    "open_add_expense": [
+      "s_entry_blank"
+    ],
+    "open_expense_logs": [
+      "s_logs"
+    ],
+    "open_statistics": [
+      "s_stats"
+    ],
+    "sort_expenses": [
+      "s_logs_sorted"
+    ]
+  },
+  "requires_typed": {
+    "add_expense": "s_entry_selected"
+  },
+  "finish_states": [
+    "s_saved",
+    "s_entry_blank",
+    "s_logs",
+    "s_logs_sorted",
+    "s_detail",
+    "s_stats"
+  ],
+  "out_of_scope_vars": {},
+  "error_texts": [],
+  "evidence_prefix": "pro"
+}
