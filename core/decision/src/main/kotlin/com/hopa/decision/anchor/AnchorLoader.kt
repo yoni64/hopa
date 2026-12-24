@@ -209,6 +209,11 @@ object AnchorLoader {
             waitMsTemplate = waitTemplate,
             range = (obj["range"] as? JsonPrimitive)?.intOrNull,
             proofState = obj["proof"]?.text()?.takeIf { it.isNotBlank() },
+            mode = obj["mode"]?.text()?.takeIf { it.isNotBlank() },
+            capture = (obj["capture"] as? JsonObject)?.mapValues { (name, value) ->
+                selector(value as? JsonObject)
+                    ?: error("anchor data: bad capture selector for '$name'")
+            }.orEmpty(),
         )
     }
 

@@ -1,0 +1,166 @@
+{
+  "name": "Joplin - next-state rules",
+  "provenance": "Hand-written from the live Joplin 3.7.15 state graph on device class Xiaomi M2102J20SG (Android 12, 1080x2179). Rules key on the parsed mission kind and the current screen/progress state, never on free-form prompt text or the note title/content values. add_note: notes list -> Add new sheet -> New note -> type title -> focus body -> type content -> Stop editing (saved viewer s8, final). add_todo: notes list -> Add new sheet -> New to-do -> type title -> focus body -> type content -> Stop editing (saved viewer s8, final). delete_note: notes list -> note row -> Actions -> Delete (approval-gated; moves the note to Trash and answers via 'then'). Probabilities are ILLUSTRATIVE: assigned by hand from the graph transition structure, not estimated from a held-out evaluation. 'finish' is the synthetic 'goal reached, stay' state.",
+  "rules": [
+    {
+      "id": "r01-home-open-add-sheet",
+      "decision": "s2",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note",
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.95,
+      "description": "Notes list, add-note or add-todo mission -> tap the Add new button"
+    },
+    {
+      "id": "r02-note-pick-new-note",
+      "decision": "s3",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.95,
+      "description": "Add new action sheet, add-note mission -> tap New note"
+    },
+    {
+      "id": "r03-todo-pick-new-todo",
+      "decision": "s4",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.95,
+      "description": "Add new action sheet, add-todo mission -> tap New to-do"
+    },
+    {
+      "id": "r04-note-type-title",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3",
+      "probability": 0.96,
+      "description": "Blank new-note editor -> type the requested title into the title field"
+    },
+    {
+      "id": "r05-todo-type-title",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4",
+      "probability": 0.96,
+      "description": "Blank new to-do editor -> type the requested title into the title field"
+    },
+    {
+      "id": "r06-focus-body",
+      "decision": "s6",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note",
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s5",
+      "probability": 0.95,
+      "description": "Title entered -> tap the body area so the editor turns it into a focused EditText"
+    },
+    {
+      "id": "r07-type-content",
+      "decision": "s7",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note",
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s6",
+      "probability": 0.96,
+      "description": "Focused empty body field -> type the requested content"
+    },
+    {
+      "id": "r08-stop-editing",
+      "decision": "s8",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note",
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7",
+      "probability": 0.96,
+      "description": "Title and content entered -> tap Stop editing to persist the note and show the viewer"
+    },
+    {
+      "id": "r09-note-saved-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_note"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.98,
+      "description": "Saved note viewer shows the requested title after the content was entered -> goal reached"
+    },
+    {
+      "id": "r10-todo-saved-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_todo"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.98,
+      "description": "Saved to-do viewer shows the requested title after the content was entered -> goal reached"
+    },
+    {
+      "id": "r11-delete-open-note",
+      "decision": "s8",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_note"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.95,
+      "description": "Notes list, delete-note mission -> tap the note row titled with the requested name to open its viewer"
+    },
+    {
+      "id": "r12-delete-open-actions",
+      "decision": "s9",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_note"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.95,
+      "description": "Note viewer for the delete mission -> tap Actions to open the note menu"
+    },
+    {
+      "id": "r13-delete-tap-delete",
+      "decision": "s1",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_note"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s9",
+      "probability": 0.96,
+      "description": "Note Actions menu open -> choose Delete (approval-gated; moves the note to Trash and ends with the done answer)"
+    }
+  ]
+}

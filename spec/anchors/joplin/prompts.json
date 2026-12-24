@@ -1,0 +1,123 @@
+{
+  "name": "Joplin - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. The mission scenarios are add_note ('Add note titel:{title} content:{content}' and the alternate 'Add note title {title}: {content}' shape), add_todo ('add todo {title} content {content}') and delete_note ('Delete note named {title}', also accepting the shorter 'Delete note {title}'). status: OK (kind + vars must match), NEEDS_USER (invalid value: ask the person), NEEDS_MODEL (no pattern covers it).",
+  "prompts": [
+    {
+      "prompt": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "status": "OK",
+      "kind": "add_note",
+      "vars": {
+        "title": "Sandwitch",
+        "content": "Add chocolate to sandwitch"
+      }
+    },
+    {
+      "prompt": "Add note title:Sandwitch content:Add chocolate to sandwitch",
+      "status": "OK",
+      "kind": "add_note",
+      "vars": {
+        "title": "Sandwitch",
+        "content": "Add chocolate to sandwitch"
+      }
+    },
+    {
+      "prompt": "Add note title `Sandwitch`: Add chocolate to sandwitch",
+      "status": "OK",
+      "kind": "add_note",
+      "vars": {
+        "title": "Sandwitch",
+        "content": "Add chocolate to sandwitch"
+      }
+    },
+    {
+      "prompt": "Open Joplin and add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "status": "OK",
+      "kind": "add_note",
+      "vars": {
+        "title": "Sandwitch",
+        "content": "Add chocolate to sandwitch"
+      }
+    },
+    {
+      "prompt": "add todo trash content remove the trash",
+      "status": "OK",
+      "kind": "add_todo",
+      "vars": {
+        "title": "trash",
+        "content": "remove the trash"
+      }
+    },
+    {
+      "prompt": "add todo `trash` content `remove the trash`",
+      "status": "OK",
+      "kind": "add_todo",
+      "vars": {
+        "title": "trash",
+        "content": "remove the trash"
+      }
+    },
+    {
+      "prompt": "Add todo call mom content pick up groceries on Joplin",
+      "status": "OK",
+      "kind": "add_todo",
+      "vars": {
+        "title": "call mom",
+        "content": "pick up groceries"
+      }
+    },
+    {
+      "prompt": "Delete note trash",
+      "status": "OK",
+      "kind": "delete_note",
+      "vars": {
+        "title": "trash"
+      }
+    },
+    {
+      "prompt": "Delete note named trash",
+      "status": "OK",
+      "kind": "delete_note",
+      "vars": {
+        "title": "trash"
+      }
+    },
+    {
+      "prompt": "Open Joplin and delete note named trash.",
+      "status": "OK",
+      "kind": "delete_note",
+      "vars": {
+        "title": "trash"
+      }
+    },
+    {
+      "prompt": "Add note title:Sandwitch content:Add 100% chocolate",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add note Sandwitch",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add todo trash",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete all notes",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Play some music on Joplin",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "name": "Broccoli - next-state cases",
+  "provenance": "Case inputs follow the Broccoli mission templates in app.json (single add_recipe pipe row and single delete_recipe title). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress state, never on the concrete recipe text, so any valid values behave identically. The DELETE confirmation is approval-gated. Multi-recipe add, multi-title delete and ingredient-constraint delete are intentionally uncovered and abstain. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-add-s1-to-s2",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s20"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c02-add-s2-to-s3",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s3"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c03-add-s3-to-s4",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "finish",
+        "s4"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c04-add-s4-to-s5",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "finish",
+        "s5"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c05-add-s5-to-s6",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "finish",
+        "s6"
+      ],
+      "expected": "s6"
+    },
+    {
+      "id": "c06-add-s6-to-s7",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "options": [
+        "finish",
+        "s7"
+      ],
+      "expected": "s7"
+    },
+    {
+      "id": "c07-add-s7-to-s8",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "finish",
+        "s8"
+      ],
+      "expected": "s8"
+    },
+    {
+      "id": "c08-add-s8-to-s9",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "options": [
+        "finish",
+        "s9"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c09-add-s9-to-s10",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "options": [
+        "finish",
+        "s10"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c10-add-s10-to-s11",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "options": [
+        "finish",
+        "s11"
+      ],
+      "expected": "s11"
+    },
+    {
+      "id": "c11-add-s11-to-s12",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "options": [
+        "finish",
+        "s12"
+      ],
+      "expected": "s12"
+    },
+    {
+      "id": "c12-add-s12-to-s13",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "options": [
+        "finish",
+        "s13"
+      ],
+      "expected": "s13"
+    },
+    {
+      "id": "c13-add-s13-to-s14",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "options": [
+        "finish",
+        "s14"
+      ],
+      "expected": "s14"
+    },
+    {
+      "id": "c14-add-s14-to-s15",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "options": [
+        "finish",
+        "s15"
+      ],
+      "expected": "s15"
+    },
+    {
+      "id": "c15-add-s15-to-s16",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "options": [
+        "finish",
+        "s16"
+      ],
+      "expected": "s16"
+    },
+    {
+      "id": "c16-add-saved-finish",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "options": [
+        "finish",
+        "s17"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c17-delete-s1-to-s20",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s20"
+      ],
+      "expected": "s20"
+    },
+    {
+      "id": "c18-delete-s20-to-s21",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20"
+      ],
+      "options": [
+        "finish",
+        "s21"
+      ],
+      "expected": "s21"
+    },
+    {
+      "id": "c19-delete-s21-to-s16",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20",
+        "s21"
+      ],
+      "options": [
+        "finish",
+        "s16"
+      ],
+      "expected": "s16"
+    },
+    {
+      "id": "c20-delete-s16-to-s17",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20",
+        "s21",
+        "s16"
+      ],
+      "options": [
+        "finish",
+        "s17"
+      ],
+      "expected": "s17"
+    },
+    {
+      "id": "c21-delete-s17-to-s18",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20",
+        "s21",
+        "s16",
+        "s17"
+      ],
+      "options": [
+        "finish",
+        "s18"
+      ],
+      "expected": "s18"
+    },
+    {
+      "id": "c22-delete-s18-to-s19",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20",
+        "s21",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "options": [
+        "finish",
+        "s19"
+      ],
+      "expected": "s19"
+    },
+    {
+      "id": "c23-delete-done-finish",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20",
+        "s21",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c24-unsupported-constraint-abstains",
+      "task": "Delete the recipes that use garlic in the directions.",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s20",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c25-delete-on-form-abstains",
+      "task": "Delete the following recipes : Spicy Tuna Wraps.",
+      "kind": "delete_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "s3",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c26-add-on-deleted-search-abstains",
+      "task": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions Spicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "kind": "add_recipe",
+      "question": "",
+      "calls": [
+        "s1",
+        "s20",
+        "s21",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}

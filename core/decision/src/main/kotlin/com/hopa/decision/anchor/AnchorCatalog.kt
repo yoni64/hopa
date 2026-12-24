@@ -11,8 +11,8 @@ import com.hopa.decision.graph.GraphTarget
  */
 object AnchorCatalog {
     val APPS = listOf(
-        "maps", "gmail", "calendar", "agoda", "instagram", "whatsapp", "files", "camera", "clock",
-        "gemini",
+        "maps", "gmail", "calendar", "agoda", "broccoli", "joplin", "markor", "instagram", "whatsapp", "files",
+        "camera", "clock", "contacts", "gemini", "osmand", "messages",
     )
 
     fun load(names: List<String> = APPS): List<AnchorApp> = names.mapNotNull { name ->

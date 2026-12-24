@@ -110,6 +110,122 @@
       "tasks": []
     },
     {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "package": "com.flauschcode.broccoli",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_recipe",
+          "description": "Add one recipe with its title, description, servings, preparation time, ingredients and directions.",
+          "fields": {
+            "title": "text",
+            "description": "text",
+            "servings": "text",
+            "preptime": "text",
+            "ingredients": "text",
+            "directions": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add the following recipes: title|description|servings|preparationTime|ingredients|directions {title}|{description}|{servings}|{preptime}|{ingredients}|{directions}"
+          ],
+          "examples": [
+            "Add the following recipes: title|description|servings|preparationTime|ingredients|directions\nTomato Soup|Simple soup.|4 servings|30 mins|tomatoes, salt|Boil tomatoes and season.",
+            "Add the following recipe: Tomato Soup|Simple soup.|4 servings|30 mins|tomatoes, salt|Boil and serve."
+          ]
+        },
+        {
+          "kind": "delete_recipe",
+          "description": "Delete one recipe by its title (deletion asks for approval).",
+          "fields": {
+            "title": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Delete the following recipes : {title}."
+          ],
+          "examples": [
+            "Delete the following recipes : Spicy Tuna Wraps.",
+            "Delete the following recipes from Broccoli app: Avocado Toast with Egg."
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "add_recipe",
+          "description": "Add one recipe with its title, description, servings, preparation time, ingredients and directions.",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Recipe title.",
+              "values": [],
+              "default": "",
+              "example": "Spicy Tuna Wraps"
+            },
+            "description": {
+              "type": "text",
+              "required": true,
+              "description": "Short recipe description.",
+              "values": [],
+              "default": "",
+              "example": "A quick and easy meal, perfect for busy weekdays."
+            },
+            "servings": {
+              "type": "text",
+              "required": true,
+              "description": "Serving count as displayed.",
+              "values": [],
+              "default": "",
+              "example": "2 servings"
+            },
+            "preptime": {
+              "type": "text",
+              "required": true,
+              "description": "Preparation time as displayed.",
+              "values": [],
+              "default": "",
+              "example": "20 mins"
+            },
+            "ingredients": {
+              "type": "text",
+              "required": true,
+              "description": "Ingredients text as displayed.",
+              "values": [],
+              "default": "",
+              "example": "see directions"
+            },
+            "directions": {
+              "type": "text",
+              "required": true,
+              "description": "Directions text as displayed.",
+              "values": [],
+              "default": "",
+              "example": "Mix canned tuna with mayo and sriracha."
+            }
+          }
+        },
+        {
+          "id": "delete_recipe",
+          "description": "Delete one recipe by its title (deletion asks for approval).",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Exact recipe title to delete.",
+              "values": [],
+              "default": "",
+              "example": "Spicy Tuna Wraps"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "calendar",
       "name": "Google Calendar",
       "package": "com.google.android.calendar",
@@ -412,6 +528,133 @@
           "id": "stopwatch_pause",
           "description": "Pause the stopwatch.",
           "params": {}
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "package": "com.google.android.contacts",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_contact",
+          "description": "Create a new contact with a name and phone number (saving asks for approval).",
+          "fields": {
+            "name": "text",
+            "number": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a new contact for {name}. Their number is {number}."
+          ],
+          "examples": [
+            "Create a new contact for Alice Johnson. Their number is +14155550123.",
+            "Open Contacts and create a new contact for Dana Lee. Their number is 555-123-4567."
+          ]
+        },
+        {
+          "kind": "new_contact_draft",
+          "description": "Open the new contact screen and fill first name, last name, phone and phone label without saving.",
+          "fields": {
+            "first": "text",
+            "last": "text",
+            "phone": "text",
+            "phoneLabel": "text"
+          },
+          "choices": {
+            "phoneLabel": [
+              "home",
+              "home fax",
+              "main",
+              "mobile",
+              "other",
+              "pager",
+              "work",
+              "work fax"
+            ]
+          },
+          "defaults": {},
+          "templates": [
+            "Go to the new contact screen and enter the following details: First Name: {first}, Last Name: {last}, Phone: {phone}, Phone Label: {phoneLabel}. Do NOT hit save."
+          ],
+          "examples": [
+            "Go to the new contact screen and enter the following details: First Name: Alice, Last Name: Johnson, Phone: 555-123-4567, Phone Label: Home. Do NOT hit save.",
+            "Open Contacts and go to the new contact screen and enter the following details: First Name: Dana, Last Name: Lee, Phone: +14155550123, Phone Label: Work. Do NOT hit save."
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "add_contact",
+          "description": "Create a new contact with a name and phone number (saving asks for approval).",
+          "params": {
+            "name": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name.",
+              "values": [],
+              "default": "",
+              "example": "Alice Johnson"
+            },
+            "number": {
+              "type": "text",
+              "required": true,
+              "description": "Phone number as written, with optional +country code.",
+              "values": [],
+              "default": "",
+              "example": "+14155550123"
+            }
+          }
+        },
+        {
+          "id": "new_contact_draft",
+          "description": "Open the new contact screen and fill first name, last name, phone and phone label without saving.",
+          "params": {
+            "first": {
+              "type": "text",
+              "required": true,
+              "description": "First name.",
+              "values": [],
+              "default": "",
+              "example": "Alice"
+            },
+            "last": {
+              "type": "text",
+              "required": true,
+              "description": "Last name.",
+              "values": [],
+              "default": "",
+              "example": "Johnson"
+            },
+            "phone": {
+              "type": "text",
+              "required": true,
+              "description": "Phone number as written, with optional separators or +country code.",
+              "values": [],
+              "default": "",
+              "example": "555-123-4567"
+            },
+            "phone_label": {
+              "type": "enum",
+              "required": true,
+              "description": "Phone number label.",
+              "values": [
+                "Mobile",
+                "Home",
+                "Work",
+                "Main",
+                "Work Fax",
+                "Home Fax",
+                "Pager",
+                "Other"
+              ],
+              "default": "Mobile",
+              "example": "Home"
+            }
+          }
         }
       ]
     },
@@ -1319,6 +1562,125 @@
       ]
     },
     {
+      "id": "joplin",
+      "name": "Joplin",
+      "package": "net.cozic.joplin",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_note",
+          "description": "Create a new note with a title and body content.",
+          "fields": {
+            "title": "text",
+            "content": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add note titel:{title} content:{content}"
+          ],
+          "examples": [
+            "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+            "Add note title:Sandwitch content:Add chocolate to sandwitch"
+          ]
+        },
+        {
+          "kind": "add_todo",
+          "description": "Create a new to-do note with a title and body content.",
+          "fields": {
+            "title": "text",
+            "content": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "add todo {title} content {content}"
+          ],
+          "examples": [
+            "add todo trash content remove the trash",
+            "add todo `trash` content `remove the trash`"
+          ]
+        },
+        {
+          "kind": "delete_note",
+          "description": "Delete a note by its title (deletion asks for approval).",
+          "fields": {
+            "title": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Delete note named {title}"
+          ],
+          "examples": [
+            "Delete note trash",
+            "Delete note named trash"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "add_note",
+          "description": "Create a new note with a title and body content.",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Note title.",
+              "values": [],
+              "default": "",
+              "example": "Sandwitch"
+            },
+            "content": {
+              "type": "text",
+              "required": true,
+              "description": "Note body content.",
+              "values": [],
+              "default": "",
+              "example": "Add chocolate to sandwitch"
+            }
+          }
+        },
+        {
+          "id": "add_todo",
+          "description": "Create a new to-do note with a title and body content.",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "To-do title.",
+              "values": [],
+              "default": "",
+              "example": "trash"
+            },
+            "content": {
+              "type": "text",
+              "required": true,
+              "description": "To-do body content.",
+              "values": [],
+              "default": "",
+              "example": "remove the trash"
+            }
+          }
+        },
+        {
+          "id": "delete_note",
+          "description": "Delete a note by its title (deletion asks for approval).",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Exact note title to delete.",
+              "values": [],
+              "default": "",
+              "example": "trash"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "maps",
       "name": "Google Maps",
       "package": "com.google.android.apps.maps",
@@ -1399,6 +1761,736 @@
               "values": [],
               "default": "",
               "example": "coffee near me"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "markor",
+      "name": "Markor",
+      "package": "net.gsantner.markor",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_note_header",
+          "description": "Insert text at the start of an existing Markor note.",
+          "fields": {
+            "filename": "text",
+            "header": "text"
+          },
+          "choices": {},
+          "defaults": {
+            "ext": "md"
+          },
+          "templates": [
+            "Update the note {filename} insert {header} at start"
+          ],
+          "examples": [
+            "Update  the note book.md  insert 'James Bond`",
+            "Update the note book.md insert 'James Bond` at start"
+          ]
+        },
+        {
+          "kind": "change_content",
+          "description": "Replace the content of a Markor note.",
+          "fields": {
+            "filename": "text",
+            "content": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Update the content of {filename} to \"{content}\""
+          ],
+          "examples": [
+            "Update the content of films.md to \"Huld\""
+          ]
+        },
+        {
+          "kind": "create_folder",
+          "description": "Create a new folder in Markor.",
+          "fields": {
+            "folder": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a new folder {folder}"
+          ],
+          "examples": [
+            "Create a new folder folder_20261020_143000",
+            "Create a new folder in Markor named folder_20261020_143000."
+          ]
+        },
+        {
+          "kind": "create_note",
+          "description": "Create a new Markor note with a filename and content.",
+          "fields": {
+            "filename": "text",
+            "content": "text"
+          },
+          "choices": {},
+          "defaults": {
+            "ext": "md"
+          },
+          "templates": [
+            "Create new note {filename} with content {content}"
+          ],
+          "examples": [
+            "Create Note film.md with content `Harri Poter`",
+            "Create new note film.md with content Harri Poter"
+          ]
+        },
+        {
+          "kind": "delete_all_notes",
+          "description": "Delete all notes in Markor (asks for approval).",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Delete all notes in Markor."
+          ],
+          "examples": [
+            "Delete all notes",
+            "Delete all notes in Markor."
+          ]
+        },
+        {
+          "kind": "delete_newest_note",
+          "description": "Delete the newest note in Markor (asks for approval).",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Delete the newest note"
+          ],
+          "examples": [
+            "Delete the newest note",
+            "Delete the newest note in Markor."
+          ]
+        },
+        {
+          "kind": "delete_note",
+          "description": "Delete a Markor note by name (asks for approval).",
+          "fields": {
+            "filename": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Delete the note named {filename}."
+          ],
+          "examples": [
+            "Delete the note named film.md",
+            "Delete the note named film.md."
+          ]
+        },
+        {
+          "kind": "edit_bottom",
+          "description": "Add text to the bottom of an existing Markor note.",
+          "fields": {
+            "filename": "text",
+            "footer": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Edit {filename} add to the bottom of the note \"{footer}\""
+          ],
+          "examples": [
+            "Edit films.md add to the bottom of the note \"this is the bottom\""
+          ]
+        },
+        {
+          "kind": "edit_top",
+          "description": "Add text to the top of an existing Markor note.",
+          "fields": {
+            "filename": "text",
+            "header": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Edit {filename} add to the top of the note \"{header}\""
+          ],
+          "examples": [
+            "Edit films.md add to the top of the note \"this is the top\"",
+            "Edit films.md in Markor. Add to the top of the note Don't forget to water the plants while I'm away."
+          ]
+        },
+        {
+          "kind": "merge_notes",
+          "description": "Merge two Markor notes into a new note with a newline between their contents.",
+          "fields": {
+            "file1": "text",
+            "file2": "text",
+            "filename": "text"
+          },
+          "choices": {},
+          "defaults": {
+            "ext": "md"
+          },
+          "templates": [
+            "Merge the contents of {file1} with {file2} to a new Markor note named {filename}"
+          ],
+          "examples": [
+            "Merge the contents of films.md with  books.md to a new note named books_films.md",
+            "Merge the contents of books.md with films.md to a new Markor note named books_films.md"
+          ]
+        },
+        {
+          "kind": "move_note",
+          "description": "Move a Markor note from one folder to another.",
+          "fields": {
+            "filename": "text",
+            "source": "text",
+            "destination": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Move the note {filename} from {source} to {destination}."
+          ],
+          "examples": [
+            "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+            "In Markor, move the note calm_river_final.md from DailyNotes to WorkProjects."
+          ]
+        },
+        {
+          "kind": "rename_note",
+          "description": "Rename a Markor note.",
+          "fields": {
+            "oldname": "text",
+            "newname": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Rename {oldname} to {newname}"
+          ],
+          "examples": [
+            "Rename film.md to films.md"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "create_note",
+          "description": "Create a new Markor note with a filename and content.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "values": [],
+              "default": "",
+              "example": "film.md"
+            },
+            "content": {
+              "type": "text",
+              "required": true,
+              "description": "Note content.",
+              "values": [],
+              "default": "",
+              "example": "Harri Poter"
+            }
+          }
+        },
+        {
+          "id": "add_note_header",
+          "description": "Insert text at the start of an existing Markor note.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "values": [],
+              "default": "",
+              "example": "book.md"
+            },
+            "header": {
+              "type": "text",
+              "required": true,
+              "description": "Text to insert at the start.",
+              "values": [],
+              "default": "",
+              "example": "James Bond"
+            }
+          }
+        },
+        {
+          "id": "rename_note",
+          "description": "Rename a Markor note.",
+          "params": {
+            "old_name": {
+              "type": "text",
+              "required": true,
+              "description": "Current note file name.",
+              "values": [],
+              "default": "",
+              "example": "film.md"
+            },
+            "new_name": {
+              "type": "text",
+              "required": true,
+              "description": "New note file name.",
+              "values": [],
+              "default": "",
+              "example": "films.md"
+            }
+          }
+        },
+        {
+          "id": "change_content",
+          "description": "Replace the content of a Markor note.",
+          "params": {
+            "original_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name.",
+              "values": [],
+              "default": "",
+              "example": "films.md"
+            },
+            "updated_content": {
+              "type": "text",
+              "required": true,
+              "description": "New note content.",
+              "values": [],
+              "default": "",
+              "example": "Huld"
+            }
+          }
+        },
+        {
+          "id": "create_folder",
+          "description": "Create a new folder in Markor.",
+          "params": {
+            "folder_name": {
+              "type": "text",
+              "required": true,
+              "description": "New folder name.",
+              "values": [],
+              "default": "",
+              "example": "folder_20261020_143000"
+            }
+          }
+        },
+        {
+          "id": "delete_newest_note",
+          "description": "Delete the newest note in Markor (asks for approval).",
+          "params": {}
+        },
+        {
+          "id": "delete_all_notes",
+          "description": "Delete all notes in Markor (asks for approval).",
+          "params": {}
+        },
+        {
+          "id": "delete_note",
+          "description": "Delete a Markor note by name (asks for approval).",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name to delete.",
+              "values": [],
+              "default": "",
+              "example": "film.md"
+            }
+          }
+        },
+        {
+          "id": "edit_top",
+          "description": "Add text to the top of an existing Markor note.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "values": [],
+              "default": "",
+              "example": "films.md"
+            },
+            "header": {
+              "type": "text",
+              "required": true,
+              "description": "Text to add at the top.",
+              "values": [],
+              "default": "",
+              "example": "this is the top"
+            }
+          }
+        },
+        {
+          "id": "edit_bottom",
+          "description": "Add text to the bottom of an existing Markor note.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "values": [],
+              "default": "",
+              "example": "films.md"
+            },
+            "footer": {
+              "type": "text",
+              "required": true,
+              "description": "Text to add at the bottom.",
+              "values": [],
+              "default": "",
+              "example": "this is the bottom"
+            }
+          }
+        },
+        {
+          "id": "merge_notes",
+          "description": "Merge two Markor notes into a new note with a newline between their contents.",
+          "params": {
+            "file1_name": {
+              "type": "text",
+              "required": true,
+              "description": "First source note file name.",
+              "values": [],
+              "default": "",
+              "example": "films.md"
+            },
+            "file2_name": {
+              "type": "text",
+              "required": true,
+              "description": "Second source note file name.",
+              "values": [],
+              "default": "",
+              "example": "books.md"
+            },
+            "new_file_name": {
+              "type": "text",
+              "required": true,
+              "description": "New merged note file name.",
+              "values": [],
+              "default": "",
+              "example": "books_films.md"
+            }
+          }
+        },
+        {
+          "id": "move_note",
+          "description": "Move a Markor note from one folder to another.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "values": [],
+              "default": "",
+              "example": "calm_river_final.md"
+            },
+            "source_folder": {
+              "type": "text",
+              "required": true,
+              "description": "Folder that currently contains the note.",
+              "values": [],
+              "default": "",
+              "example": "DailyNotes"
+            },
+            "destination_folder": {
+              "type": "text",
+              "required": true,
+              "description": "Folder to move the note into.",
+              "values": [],
+              "default": "",
+              "example": "WorkProjects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "name": "Google Messages",
+      "package": "com.google.android.apps.messaging",
+      "sends": true,
+      "values": [
+        "last_message"
+      ],
+      "missions": [
+        {
+          "kind": "draft_message",
+          "description": "Open a conversation and type a text message without sending it.",
+          "fields": {
+            "number": "text",
+            "message": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Draft a text message to {number} saying: {message}"
+          ],
+          "examples": [
+            "Draft a text message to Alice saying: On my way",
+            "Draft a text message to +14155550100 saying: Hello there"
+          ]
+        },
+        {
+          "kind": "new_chat",
+          "description": "Open the New chat screen in Google Messages.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Start a new chat"
+          ],
+          "examples": [
+            "Start a new chat in Google Messages"
+          ]
+        },
+        {
+          "kind": "open_conversation",
+          "description": "Open the Google Messages conversation with a contact or phone number.",
+          "fields": {
+            "contact": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Open the conversation with {contact}"
+          ],
+          "examples": [
+            "Open the conversation with Alice",
+            "Open the chat with +14155550100"
+          ]
+        },
+        {
+          "kind": "read_last_message",
+          "description": "Open the conversation and read its newest message; the message text is returned as last_message.",
+          "fields": {
+            "contact": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Get the last message received from {contact}"
+          ],
+          "examples": [
+            "Get the last message recieved from Yoni",
+            "Get the last message received from +14155550100 in Google Messages"
+          ]
+        },
+        {
+          "kind": "search_messages",
+          "description": "Search Google Messages for a contact or text.",
+          "fields": {
+            "query": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Search Google Messages for {query}"
+          ],
+          "examples": [
+            "Search Google Messages for Alice"
+          ]
+        },
+        {
+          "kind": "send_message",
+          "description": "Open Google Messages, choose a contact or phone number and draft a text message; Send asks for approval.",
+          "fields": {
+            "number": "text",
+            "message": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Send a text message to {number} with message: {message}"
+          ],
+          "examples": [
+            "Send a text message to Yoni with message: Lunch meeting with Sarah at 1 PM Cafe L'amour.",
+            "Send a text message to +14155550100 with message: Hello there"
+          ]
+        },
+        {
+          "kind": "unread_messages",
+          "description": "Show the unread conversation list in Google Messages.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Show my unread text messages"
+          ],
+          "examples": [
+            "Show my unread text messages",
+            "Show my unread messages on Google Messages"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "send_message",
+          "description": "Open Google Messages, choose a contact or phone number and draft a text message; Send asks for approval.",
+          "params": {
+            "number": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "values": [],
+              "default": "",
+              "example": "Alice"
+            },
+            "message": {
+              "type": "text",
+              "required": true,
+              "description": "Message text.",
+              "values": [],
+              "default": "",
+              "example": "See you at 6"
+            }
+          }
+        },
+        {
+          "id": "read_last_message",
+          "description": "Open the conversation and read its newest message; the message text is returned as last_message.",
+          "params": {
+            "contact": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "values": [],
+              "default": "",
+              "example": "Alice"
+            }
+          }
+        },
+        {
+          "id": "open_conversation",
+          "description": "Open the Google Messages conversation with a contact or phone number.",
+          "params": {
+            "contact": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "values": [],
+              "default": "",
+              "example": "Alice"
+            }
+          }
+        },
+        {
+          "id": "search_messages",
+          "description": "Search Google Messages for a contact or text.",
+          "params": {
+            "query": {
+              "type": "text",
+              "required": true,
+              "description": "Search text.",
+              "values": [],
+              "default": "",
+              "example": "Alice"
+            }
+          }
+        },
+        {
+          "id": "unread_messages",
+          "description": "Show the unread conversation list in Google Messages.",
+          "params": {}
+        },
+        {
+          "id": "draft_message",
+          "description": "Open a conversation and type a text message without sending it.",
+          "params": {
+            "number": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "values": [],
+              "default": "",
+              "example": "Alice"
+            },
+            "message": {
+              "type": "text",
+              "required": true,
+              "description": "Message text.",
+              "values": [],
+              "default": "",
+              "example": "On my way"
+            }
+          }
+        },
+        {
+          "id": "new_chat",
+          "description": "Open the New chat screen in Google Messages.",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "osmand",
+      "name": "OsmAnd",
+      "package": "net.osmand",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_favorite",
+          "description": "Search for a place or address and add it as a favorite (star action and Save).",
+          "fields": {
+            "location": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add a favorite location marker for {location}"
+          ],
+          "examples": [
+            "Add a favorite location marker for Haharash 4 Hod Hasharon",
+            "Add a favorite for Haharash 4 Hod Hasharon"
+          ]
+        },
+        {
+          "kind": "add_marker",
+          "description": "Search for a place or address and add it as a map marker (Marker flag action).",
+          "fields": {
+            "location": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add a location marker for {location}"
+          ],
+          "examples": [
+            "Add a location marker for Haharash 4 Hod Hasharon",
+            "Add a map marker at Haharash 4 Hod Hasharon"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "add_favorite",
+          "description": "Search for a place or address and add it as a favorite (star action and Save).",
+          "params": {
+            "location": {
+              "type": "text",
+              "required": true,
+              "description": "Place or address to search for.",
+              "values": [],
+              "default": "",
+              "example": "Haharash 4 Hod Hasharon"
+            }
+          }
+        },
+        {
+          "id": "add_marker",
+          "description": "Search for a place or address and add it as a map marker (Marker flag action).",
+          "params": {
+            "location": {
+              "type": "text",
+              "required": true,
+              "description": "Place or address to search for.",
+              "values": [],
+              "default": "",
+              "example": "Haharash 4 Hod Hasharon"
             }
           }
         }

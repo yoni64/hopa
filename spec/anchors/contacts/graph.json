@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "app": "Contacts",
+    "package": "com.google.android.contacts",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2179",
+    "sdk": "31",
+    "app_version": "4.94.17.1045479007",
+    "states": "14",
+    "transitions": "15",
+    "task": "Create a contact from a name and phone number (save is approval-gated), or fill the new-contact form with first name, last name, phone and phone label without saving",
+    "note": "Captured from live uiautomator dumps of com.google.android.contacts 4.94.17.1045479007 on the connected test device (1080x2179). Cold launch opens the Contacts list (s1); Create contact opens the save-location chooser (s2) on the first run and opens the new-contact form directly (s3) once the default has been remembered; the chooser is kept so both paths are covered. The collapsed Name field holds the full name as '<value>, Name'; Show more expands separate First name and Last name fields. The phone field starts prefilled with the device region's +972 and Google Contacts reformats typed numbers by region (for example +1 415-555-0123), so phone verification checks the last four digits captured as phoneTail. With the keyboard open, lower fields (the phone field in the name steps, and the phone label row in the phone step) are occluded and absent from the accessibility tree; BACK closes the keyboard and reveals them. Tapping the phone label opens the default 'Mobile' label editor; its dropdown lists Mobile, Work, Home, Main, Work Fax, Home Fax, Pager, Other and Custom. Save is approval-gated because creating a contact changes account data and ends the turn with a fixed result; the draft mission finishes on s12 without ever tapping Save. The one-time first-launch sync promo sheet was dismissed while capturing; it is not represented. No contact was saved during capture.",
+    "generated_from": "live uiautomator dumps of com.google.android.contacts",
+    "templating": "${name} is the full name in the collapsed Name field; ${first}, ${last}, ${phone}, ${phoneLabel} are the draft fields; ${phoneTail} is the last four digits of the parsed phone number and must still appear in the formatted field",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Contacts list (home, empty or populated)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "contact_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "open_search_bar"
+          },
+          {
+            "kind": "has_id",
+            "value": "floating_action_button"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "com.google.android.contacts:id/action_bar_root",
+          "com.google.android.contacts:id/contact_list",
+          "com.google.android.contacts:id/contact_list_fragment",
+          "com.google.android.contacts:id/floating_action_button",
+          "com.google.android.contacts:id/nav_host_container",
+          "com.google.android.contacts:id/open_search_bar",
+          "com.google.android.contacts:id/root"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(desc='Create contact')",
+          "target": "Create contact floating action button",
+          "find": {
+            "by": "desc",
+            "value": "Create contact",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "home shows Search contacts, All contacts, the bottom navigation (Contacts / Highlights / Organize) and the Create contact FAB"
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Choose where to save contacts (account chooser bottom sheet)",
+      "final": false,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Choose where to save contacts"
+          },
+          {
+            "kind": "text",
+            "value": "Device & Google"
+          },
+          {
+            "kind": "text",
+            "value": "More options"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s3",
+          "op": "click",
+          "action": "ui.click(text='Device & Google', tap=clickable_ancestor)",
+          "target": "first save location (Device & Google)",
+          "find": {
+            "by": "text",
+            "value": "Device & Google",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "the sheet lists Device & Google, Device & Xiaomi Account and More options; the first row is the deterministic default"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "New contact form collapsed, blank (Name placeholder, phone +972)",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "desc",
+            "value": "Show more"
+          },
+          {
+            "kind": "text",
+            "value": "Name"
+          },
+          {
+            "kind": "none_text",
+            "value": "First name"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s4a",
+          "op": "set_text",
+          "action": "ui.type(name)",
+          "target": "Name field in the collapsed new-contact form",
+          "text": "${name}",
+          "find": {
+            "by": "desc",
+            "value": "Name",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s5",
+          "op": "click",
+          "action": "ui.click(desc='Show more', tap=clickable_ancestor)",
+          "target": "Show more chevron beside the Name field",
+          "find": {
+            "by": "desc",
+            "value": "Show more",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "collapsed Name field accepts the full name; Show more expands First name and Last name"
+      ]
+    },
+    {
+      "id": "s4a",
+      "label": "New contact form collapsed, name entered, keyboard open (phone off-screen)",
+      "final": false,
+      "identify": {
+        "priority": 74,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "${name}, Name"
+          },
+          {
+            "kind": "none_text",
+            "value": "+972"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s4b",
+          "op": "press",
+          "action": "ui.back(close keyboard)",
+          "target": "close the keyboard to reveal the phone field",
+          "key": "BACK"
+        }
+      ],
+      "explored": [
+        "with the keyboard open the phone field is below the visible form area"
+      ]
+    },
+    {
+      "id": "s4b",
+      "label": "New contact form collapsed, name entered, phone visible +972",
+      "final": false,
+      "identify": {
+        "priority": 75,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "${name}, Name"
+          },
+          {
+            "kind": "desc",
+            "value": "Show more"
+          },
+          {
+            "kind": "text",
+            "value": "+972"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s8",
+          "op": "click",
+          "action": "ui.click(phone field showing +972)",
+          "target": "phone number field in the collapsed new-contact form",
+          "find": {
+            "by": "text",
+            "value": "+972",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "name field accessibility text is '<value>, Name'"
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "New contact form expanded, blank (First name / Last name placeholders)",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "First name"
+          },
+          {
+            "kind": "text",
+            "value": "Last name"
+          },
+          {
+            "kind": "text",
+            "value": "Save"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s6",
+          "op": "set_text",
+          "action": "ui.type(first)",
+          "target": "First name field in the expanded new-contact form",
+          "text": "${first}",
+          "find": {
+            "by": "desc",
+            "value": "First name",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Show more replaces the combined Name field with separate First name and Last name fields"
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "New contact form expanded, first name entered",
+      "final": false,
+      "identify": {
+        "priority": 76,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "${first}, First name"
+          },
+          {
+            "kind": "text",
+            "value": "Save"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s7a",
+          "op": "set_text",
+          "action": "ui.type(last)",
+          "target": "Last name field in the expanded new-contact form",
+          "text": "${last}",
+          "find": {
+            "by": "desc",
+            "value": "Last name",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "first name field accessibility text is '<value>, First name'"
+      ]
+    },
+    {
+      "id": "s7a",
+      "label": "New contact form expanded, names entered, keyboard open (phone off-screen)",
+      "final": false,
+      "identify": {
+        "priority": 78,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "${first}, First name"
+          },
+          {
+            "kind": "text",
+            "value": "${last}, Last name"
+          },
+          {
+            "kind": "none_text",
+            "value": "+972"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s7b",
+          "op": "press",
+          "action": "ui.back(close keyboard)",
+          "target": "close the keyboard to reveal the phone field",
+          "key": "BACK"
+        }
+      ],
+      "explored": [
+        "with the keyboard open the phone field can be below the visible form area"
+      ]
+    },
+    {
+      "id": "s7b",
+      "label": "New contact form expanded, first and last names entered, phone visible +972",
+      "final": false,
+      "identify": {
+        "priority": 79,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "${first}, First name"
+          },
+          {
+            "kind": "text",
+            "value": "${last}, Last name"
+          },
+          {
+            "kind": "text",
+            "value": "+972"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s8",
+          "op": "click",
+          "action": "ui.click(phone field showing +972)",
+          "target": "phone number field in the expanded new-contact form",
+          "find": {
+            "by": "text",
+            "value": "+972",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "last name field accessibility text is '<value>, Last name'"
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "New contact form, phone field focused with default +972 prefix",
+      "final": false,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "focused_text",
+            "value": "+972"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s9",
+          "op": "set_text",
+          "action": "ui.type(phone)",
+          "target": "focused phone number field (replaces the +972 prefix)",
+          "text": "${phone}",
+          "find": {
+            "by": "text",
+            "value": "+972",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "the phone field starts with the device region prefix +972; typing replaces it and Google Contacts reformats by region"
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "New contact form, phone entered, keyboard open (label row hidden)",
+      "final": false,
+      "identify": {
+        "priority": 86,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "desc_prefix",
+            "value": "Delete Mobile phone:"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${phoneTail}"
+          },
+          {
+            "kind": "none_text",
+            "value": "Mobile"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s10",
+          "op": "press",
+          "action": "ui.back(close keyboard)",
+          "target": "close the keyboard to reveal the phone label row",
+          "key": "BACK"
+        }
+      ],
+      "explored": [
+        "with the keyboard open the phone label editor row is occluded and absent from the accessibility tree"
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "New contact form, phone entered, label row visible (default Mobile)",
+      "final": false,
+      "identify": {
+        "priority": 88,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "desc_prefix",
+            "value": "Delete Mobile phone:"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${phoneTail}"
+          },
+          {
+            "kind": "text",
+            "value": "Mobile"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s10",
+          "op": "click",
+          "action": "ui.click(text='Save', tap=clickable_ancestor)",
+          "target": "save the new contact",
+          "find": {
+            "by": "text",
+            "value": "Save",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          },
+          "approval": true,
+          "then": "Done: contact saved."
+        },
+        {
+          "to": "s11",
+          "op": "click",
+          "action": "ui.click(label field showing Mobile)",
+          "target": "phone label field (opens the label dropdown)",
+          "find": {
+            "by": "text",
+            "value": "Mobile",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Save is approval-gated: the anchor stops on the filled form before changing account data",
+        "tapping the Mobile label opens the phone-label dropdown"
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "Phone label dropdown open (Mobile, Work, Home, Main, Work Fax, Home Fax, Pager, Other, Custom)",
+      "final": false,
+      "identify": {
+        "priority": 92,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Mobile"
+          },
+          {
+            "kind": "text",
+            "value": "Work"
+          },
+          {
+            "kind": "text",
+            "value": "Home"
+          },
+          {
+            "kind": "text",
+            "value": "Main"
+          },
+          {
+            "kind": "text",
+            "value": "Work Fax"
+          },
+          {
+            "kind": "text",
+            "value": "Home Fax"
+          },
+          {
+            "kind": "text",
+            "value": "Pager"
+          },
+          {
+            "kind": "text",
+            "value": "Other"
+          },
+          {
+            "kind": "text",
+            "value": "Custom"
+          },
+          {
+            "kind": "none_text",
+            "value": "Create contact"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s12",
+          "op": "click",
+          "action": "ui.click(text=phone_label, tap=clickable_ancestor)",
+          "target": "phone label option ${phoneLabel}",
+          "find": {
+            "by": "text",
+            "value": "${phoneLabel}",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "the dropdown lists standard phone labels; the draft prompt maps the requested label to one of them"
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "New contact draft filled with requested first name, last name, phone and phone label (not saved)",
+      "final": true,
+      "identify": {
+        "priority": 94,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Create contact"
+          },
+          {
+            "kind": "text",
+            "value": "${first}, First name"
+          },
+          {
+            "kind": "text",
+            "value": "${last}, Last name"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${phoneTail}"
+          },
+          {
+            "kind": "desc_prefix",
+            "value": "Delete ${phoneLabel} phone:"
+          }
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Save was never tapped; the form stays open as a draft"
+      ]
+    }
+  ]
+}

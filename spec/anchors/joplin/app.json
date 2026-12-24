@@ -1,0 +1,96 @@
+{
+  "name": "Joplin",
+  "package": "net.cozic.joplin",
+  "home_state": "s1",
+  "home_states": [
+    "s1"
+  ],
+  "strip_app_prefix": [
+    "open joplin and",
+    "open joplin to",
+    "open the joplin app and",
+    "open the joplin app to",
+    "launch joplin and",
+    "launch joplin to",
+    "launch the joplin app and",
+    "launch the joplin app to"
+  ],
+  "strip_app_suffix": [
+    "on joplin",
+    "in joplin",
+    "on the joplin app",
+    "in the joplin app"
+  ],
+  "missions": [
+    {
+      "kind": "add_note",
+      "pattern": "^(?:please\\s+)?(?:add|create)\\s+(?:a\\s+)?note\\s+(?:titel|title)\\s*[:=]?\\s*[`']?(?P<title>.+?)[`']?\\s+content\\s*[:=]?\\s*[`']?(?P<content>.+?)[`']?\\s*$",
+      "fields": {
+        "title": "text",
+        "content": "text"
+      },
+      "engine_task": "add note"
+    },
+    {
+      "kind": "add_note",
+      "pattern": "^(?:please\\s+)?(?:add|create)\\s+(?:a\\s+)?note\\s+(?:titel|title)\\s*[:=]?\\s*[`']?(?P<title>[^`':]+?)[`']?\\s*:\\s*[`']?(?P<content>.+?)[`']?\\s*$",
+      "fields": {
+        "title": "text",
+        "content": "text"
+      },
+      "engine_task": "add note"
+    },
+    {
+      "kind": "add_todo",
+      "pattern": "^(?:please\\s+)?(?:add|create)\\s+(?:a\\s+)?(?:todo|to-do|to do)\\s*[:=]?\\s*(?:(?:titel|title)\\s*[:=]?\\s*)?[`']?(?P<title>.+?)[`']?\\s+content\\s*[:=]?\\s*[`']?(?P<content>.+?)[`']?\\s*$",
+      "fields": {
+        "title": "text",
+        "content": "text"
+      },
+      "engine_task": "add todo"
+    },
+    {
+      "kind": "delete_note",
+      "pattern": "^(?:please\\s+)?delete\\s+(?:the\\s+)?note\\s+(?:(?:named|titled|called)\\s+)?[`']?(?P<title>.+?)[`']?[.!]?\\s*$",
+      "fields": {
+        "title": "text"
+      },
+      "engine_task": "delete note"
+    }
+  ],
+  "task_mask": true,
+  "mask_vars": [
+    "title",
+    "content"
+  ],
+  "label_cues": {
+    "delete_note": [
+      "delete"
+    ],
+    "add_todo": [
+      "todo"
+    ],
+    "add_note": [
+      "note"
+    ]
+  },
+  "kind_terminals": {
+    "add_note": [
+      "s8"
+    ],
+    "add_todo": [
+      "s8"
+    ],
+    "delete_note": []
+  },
+  "requires_typed": {
+    "add_note": "s7",
+    "add_todo": "s7"
+  },
+  "finish_states": [
+    "s8"
+  ],
+  "out_of_scope_vars": {},
+  "error_texts": [],
+  "evidence_prefix": "jop"
+}

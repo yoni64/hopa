@@ -1,0 +1,712 @@
+{
+  "meta": {
+    "app": "OsmAnd",
+    "package": "net.osmand",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2400",
+    "sdk": "31",
+    "app_version": "5.5.4",
+    "states": "8",
+    "transitions": "16",
+    "task": "Add a favorite location marker or a location marker (map marker flag) for a searched place or address: search the location in OsmAnd, choose the matching search result (a street result opens its building/address results first), then tap Add (star) and Save for a favorite or Marker for a map marker.",
+    "note": "Captured live from OsmAnd 5.5.4 (net.osmand) on the connected 1080x2400 Android 12 device. OsmAnd's map renderer never reports an idle accessibility state, so the state landmarks and bounds were read from `cmd window dump-visible-window-views` and the visible labels from live screenshots; no personal data or device serial is stored. Search runs as you type and can take a few seconds to return results, so the set_text transition waits 3.5 s. Tapping a street search result refines the search to the street's address/building results (s3b) instead of opening the place menu; the refined query text is captured and matched against the next result. A point result (park, building, POI) opens the place context menu directly (s4). The Add (star) item opens the Add Favorite screen (s6); Save returns to the place menu with the favorite folder/actions visible (s7). The Marker (flag) item closes the place menu and shows the active marker bar at the top of the map (s5). Both are the user's requested local marker/favorite actions, not outward sends, so no approval transition is needed. Search result titles may be localized; the selector tries the prompt's first keyword and house number before its first-result fallback.",
+    "generated_from": "live view-hierarchy dumps and screenshots of net.osmand",
+    "templating": "${location} is the searched place or address (typed into searchEditText); ${keyword} is its first alphabetic word; ${house} is a leading house number; ${number} is a later house number; ${query_text} is captured from searchEditText on a refined street search.",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Map home (OsmAnd map with the search button and no place menu, search, editor or active marker bar)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_search_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_menu_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_layers_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_hud_container"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/searchEditText"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/map_marker_row"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/map_view_with_layers",
+          "net.osmand:id/map_hud_container",
+          "net.osmand:id/map_search_button",
+          "net.osmand:id/map_layers_button",
+          "net.osmand:id/map_menu_button",
+          "net.osmand:id/map_route_info_button",
+          "net.osmand:id/map_my_location_button",
+          "net.osmand:id/map_zoom_in_button",
+          "net.osmand:id/map_zoom_out_button"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(search button on the map)",
+          "target": "Quick search button on the map HUD",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/map_search_button",
+            "match": "exact"
+          },
+          "wait_ms": 1000
+        }
+      ],
+      "explored": [
+        "The map home shows the search button, menu button, map layers button and map HUD; the navigation drawer is not used by this task."
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Search screen before results are shown (empty/history/loading; the search box holds any old query)",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/searchEditText"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/search_container"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/search_result_filter_chips"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/search_result_poi_types_chips"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/appbar",
+          "net.osmand:id/toolbar",
+          "net.osmand:id/search_container",
+          "net.osmand:id/searchEditText",
+          "net.osmand:id/clearButton",
+          "net.osmand:id/tab_layout",
+          "net.osmand:id/tabs_view",
+          "net.osmand:id/pager",
+          "net.osmand:id/list"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s3",
+          "op": "set_text",
+          "action": "ui.type(location) into the search box",
+          "target": "Focused search box (replaces any previous query)",
+          "text": "${location}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/searchEditText",
+            "match": "exact"
+          },
+          "wait_ms": 3500
+        }
+      ],
+      "explored": [
+        "Opening search focuses the search box and shows the Explore/Categories/Address tabs plus nearby places and search history until a query is typed."
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "Search results for the requested location (search box focused, result rows and show-on-map button visible)",
+      "final": false,
+      "identify": {
+        "priority": 85,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/searchEditText"
+          },
+          {
+            "kind": "text",
+            "value": "${location}",
+            "id": "net.osmand:id/searchEditText"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/show_on_map_fab"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/search_result_filter_chips"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/searchListItemLayout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/searchEditText",
+          "net.osmand:id/clearButton",
+          "net.osmand:id/search_result_filter_chips",
+          "net.osmand:id/search_result_poi_types_chips",
+          "net.osmand:id/search_view",
+          "net.osmand:id/searchListItemLayout",
+          "net.osmand:id/item_title",
+          "net.osmand:id/title",
+          "net.osmand:id/address",
+          "net.osmand:id/show_on_map_fab"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(search result containing the location keyword)",
+          "target": "Search result row whose visible text contains ${keyword}",
+          "find": {
+            "by": "text",
+            "value": "${keyword}",
+            "match": "icontains",
+            "child_index": 0,
+            "min_y": 380,
+            "max_y": 1560,
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 2500
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(search result containing the full location text)",
+          "target": "Search result row whose visible text contains ${location}",
+          "find": {
+            "by": "text",
+            "value": "${location}",
+            "match": "icontains",
+            "child_index": 0,
+            "min_y": 380,
+            "max_y": 1560,
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 2500
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(search result whose title starts with the house number)",
+          "target": "Search result title starting with ${number}",
+          "find": {
+            "by": "text",
+            "value": "${number}",
+            "match": "prefix",
+            "child_index": 0,
+            "min_y": 380,
+            "max_y": 1560,
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 2500
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(search result whose title starts with the leading house number)",
+          "target": "Search result title starting with ${house}",
+          "find": {
+            "by": "text",
+            "value": "${house}",
+            "match": "prefix",
+            "child_index": 0,
+            "min_y": 380,
+            "max_y": 1560,
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 2500
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(first search result)",
+          "target": "Top search result row (fallback when the localized title does not repeat the query text)",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/searchListItemLayout",
+            "match": "exact",
+            "child_index": 0
+          },
+          "wait_ms": 2500
+        }
+      ],
+      "explored": [
+        "Search results appear as you type; a point result (park, building, POI) opens the place context menu directly. A street result refines the search to that street's building results (s3b).",
+        "Search result titles may be localized (for example Hebrew map data on this device); the prompt's keyword may appear as a transliteration in parentheses, and a house number may appear as the result title prefix."
+      ]
+    },
+    {
+      "id": "s3b",
+      "label": "Search results for another or refined query (search box holds a different query than the requested location)",
+      "final": false,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/searchEditText"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/show_on_map_fab"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/search_result_filter_chips"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/searchListItemLayout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/searchEditText",
+          "net.osmand:id/clearButton",
+          "net.osmand:id/search_result_filter_chips",
+          "net.osmand:id/search_result_poi_types_chips",
+          "net.osmand:id/search_view",
+          "net.osmand:id/searchListItemLayout",
+          "net.osmand:id/item_title",
+          "net.osmand:id/title",
+          "net.osmand:id/address",
+          "net.osmand:id/show_on_map_fab"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s3",
+          "op": "set_text",
+          "action": "ui.type(location) into the search box",
+          "target": "Focused search box (replaces the stale or other query)",
+          "text": "${location}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/searchEditText",
+            "match": "exact"
+          },
+          "wait_ms": 3500
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(refined search result matching the captured street query)",
+          "target": "Refined result row whose visible text contains the captured query text",
+          "capture": {
+            "query_text": {
+              "by": "resource-id",
+              "value": "net.osmand:id/searchEditText",
+              "match": "exact"
+            }
+          },
+          "find": {
+            "by": "text",
+            "value": "${query_text}",
+            "match": "icontains",
+            "child_index": 0,
+            "min_y": 380,
+            "max_y": 1560,
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 2500
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(top refined search result)",
+          "target": "Top refined result row (fallback)",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/searchListItemLayout",
+            "match": "exact",
+            "child_index": 0
+          },
+          "wait_ms": 2500
+        }
+      ],
+      "explored": [
+        "Tapping a street search result replaces the query with the street name and shows its building/house-number result (for example the street's building row); tapping that building opens the place context menu."
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "Place context menu (title, address, action row with Add and Marker) before any favorite is saved",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_main"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_buttons"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_details_button"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_line3"
+          },
+          {
+            "kind": "none_text",
+            "value": "Edit Favorite"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/context_menu_layout",
+          "net.osmand:id/context_menu_main",
+          "net.osmand:id/context_menu_top_view",
+          "net.osmand:id/context_menu_line1",
+          "net.osmand:id/context_menu_line2",
+          "net.osmand:id/context_menu_line2_layout",
+          "net.osmand:id/additional_info_row",
+          "net.osmand:id/distance",
+          "net.osmand:id/title_button_container",
+          "net.osmand:id/title_button_view",
+          "net.osmand:id/context_menu_buttons",
+          "net.osmand:id/item",
+          "net.osmand:id/context_menu_details_button",
+          "net.osmand:id/context_menu_directions_button",
+          "net.osmand:id/context_menu_top_back"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s6",
+          "op": "click",
+          "action": "ui.click(Add star action in the place menu)",
+          "target": "Add (star) action, first item in the place action row",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/item",
+            "match": "exact",
+            "child_index": 0
+          },
+          "wait_ms": 1500
+        },
+        {
+          "to": "s6",
+          "op": "click",
+          "action": "ui.click(Add action by label)",
+          "target": "Add action label in the place action row",
+          "find": {
+            "by": "text",
+            "value": "Add",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 1500
+        },
+        {
+          "to": "s5",
+          "op": "click",
+          "action": "ui.click(Marker flag action in the place menu)",
+          "target": "Marker (flag) action, second item in the place action row",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/item",
+            "match": "exact",
+            "child_index": 1
+          },
+          "wait_ms": 2000
+        },
+        {
+          "to": "s5",
+          "op": "click",
+          "action": "ui.click(Marker action by label)",
+          "target": "Marker action label in the place action row",
+          "find": {
+            "by": "text",
+            "value": "Marker",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 2000
+        }
+      ],
+      "explored": [
+        "The place menu shows the place title/address, an AVOID ROAD button, and four action items: Add, Marker, Share, Actions, plus DETAILS and NAVIGATION buttons.",
+        "Tapping Marker adds the flag immediately and closes the place menu; tapping Add opens the Add Favorite screen."
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "Location marker added (active marker bar with distance and address on the map)",
+      "final": true,
+      "identify": {
+        "priority": 96,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_marker_row"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_marker_dist"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_marker_address"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_search_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/map_menu_button"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/searchEditText"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/map_view_with_layers",
+          "net.osmand:id/map_hud_container",
+          "net.osmand:id/map_marker_row",
+          "net.osmand:id/map_marker_arrow",
+          "net.osmand:id/map_marker_dist",
+          "net.osmand:id/map_marker_address",
+          "net.osmand:id/marker_btn_more",
+          "net.osmand:id/map_search_button",
+          "net.osmand:id/map_menu_button",
+          "net.osmand:id/map_zoom_in_button",
+          "net.osmand:id/map_zoom_out_button"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Marker tap closes the place menu and adds the flag; the active marker bar appears at the top with its distance and address (also listed under Map markers > List)."
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "Add Favorite screen (favorite name/address, group, icon and Save/Cancel buttons)",
+      "final": false,
+      "identify": {
+        "priority": 95,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/point_edit_layout"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/name_edit"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/name_caption"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/toolbar_action"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/right_bottom_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/dismiss_button"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/context_menu_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/point_edit_layout",
+          "net.osmand:id/toolbar",
+          "net.osmand:id/toolbar_action",
+          "net.osmand:id/editor_scroll_view",
+          "net.osmand:id/main_view",
+          "net.osmand:id/name_caption",
+          "net.osmand:id/name_edit",
+          "net.osmand:id/icons_list",
+          "net.osmand:id/colors_list",
+          "net.osmand:id/dismiss_button",
+          "net.osmand:id/right_bottom_button"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s7",
+          "op": "click",
+          "action": "ui.click(Save on the Add Favorite screen)",
+          "target": "Save button (bottom right) on the Add Favorite screen",
+          "find": {
+            "by": "resource-id",
+            "value": "net.osmand:id/right_bottom_button",
+            "match": "exact"
+          },
+          "wait_ms": 1500
+        },
+        {
+          "to": "s7",
+          "op": "click",
+          "action": "ui.click(Save by label)",
+          "target": "Save button label on the Add Favorite screen",
+          "find": {
+            "by": "text",
+            "value": "Save",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          },
+          "wait_ms": 1500
+        }
+      ],
+      "explored": [
+        "The Add Favorite screen prefills the name and address from the chosen place, shows the icon/color pickers, and has Cancel and Save buttons; the keyboard is open at first.",
+        "Choosing Add a group, icons/colors or description was left out of scope; the mission keeps the prefilled name and default Favorites group."
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "Favorite saved (place menu shows the Favorites folder line and Edit Favorite action)",
+      "final": true,
+      "identify": {
+        "priority": 97,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_layout"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_main"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_buttons"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_line3"
+          },
+          {
+            "kind": "has_id",
+            "value": "net.osmand:id/context_menu_details_button"
+          },
+          {
+            "kind": "text",
+            "value": "Edit Favorite"
+          },
+          {
+            "kind": "none_id",
+            "value": "net.osmand:id/point_edit_layout"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.osmand:id/context_menu_layout",
+          "net.osmand:id/context_menu_main",
+          "net.osmand:id/context_menu_top_view",
+          "net.osmand:id/context_menu_line1",
+          "net.osmand:id/context_menu_line2",
+          "net.osmand:id/context_menu_line3",
+          "net.osmand:id/context_menu_buttons",
+          "net.osmand:id/item",
+          "net.osmand:id/context_menu_details_button",
+          "net.osmand:id/context_menu_directions_button"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "After Save, the place menu shows the yellow favorite star, the Favorites folder line and the Edit Favorite action; the favorite is listed under My Places > Favorites."
+      ]
+    }
+  ]
+}

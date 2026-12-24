@@ -1,0 +1,121 @@
+{
+  "name": "Broccoli - prompt parsing cases",
+  "provenance": "Prompt templates and concrete examples from the Broccoli recipe scenario, checked offline by test_anchor_replay.py (PromptCases) and Kotlin AnchorFixturesTest. Implemented: single add_recipe (one pipe-delimited recipe row, with optional header) and single delete_recipe (one title, with optional 'from Broccoli app'). Skipped as NEEDS_MODEL because the anchor grammar cannot express them: multi-recipe add (variable row list), multi-title delete (variable title list) and ingredient-constraint delete (content query over directions). status: OK (kind + vars must match), NEEDS_USER (ambiguous or invalid: ask the person), NEEDS_MODEL (no pattern covers it).",
+  "prompts": [
+    {
+      "prompt": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions\nTomato Soup|Simple soup.|4 servings|30 mins|tomatoes, salt|Boil tomatoes and season.",
+      "status": "OK",
+      "kind": "add_recipe",
+      "vars": {
+        "title": "Tomato Soup",
+        "description": "Simple soup.",
+        "servings": "4 servings",
+        "preptime": "30 mins",
+        "ingredients": "tomatoes, salt",
+        "directions": "Boil tomatoes and season."
+      }
+    },
+    {
+      "prompt": "Add the following recipe: Tomato Soup|Simple soup.|4 servings|30 mins|tomatoes, salt|Boil and serve.",
+      "status": "OK",
+      "kind": "add_recipe",
+      "vars": {
+        "title": "Tomato Soup",
+        "description": "Simple soup.",
+        "servings": "4 servings",
+        "preptime": "30 mins",
+        "ingredients": "tomatoes, salt",
+        "directions": "Boil and serve."
+      }
+    },
+    {
+      "prompt": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions\nSpicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.",
+      "status": "OK",
+      "kind": "add_recipe",
+      "vars": {
+        "title": "Spicy Tuna Wraps",
+        "description": "A quick and easy meal, perfect for busy weekdays.",
+        "servings": "2 servings",
+        "preptime": "20 mins",
+        "ingredients": "see directions",
+        "directions": "Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor."
+      }
+    },
+    {
+      "prompt": "Delete the following recipes : Spicy Tuna Wraps.",
+      "status": "OK",
+      "kind": "delete_recipe",
+      "vars": {
+        "title": "Spicy Tuna Wraps"
+      }
+    },
+    {
+      "prompt": "Delete the following recipes from Broccoli app: Avocado Toast with Egg.",
+      "status": "OK",
+      "kind": "delete_recipe",
+      "vars": {
+        "title": "Avocado Toast with Egg"
+      }
+    },
+    {
+      "prompt": "Delete the following recipe: Greek Salad Pita Pockets",
+      "status": "OK",
+      "kind": "delete_recipe",
+      "vars": {
+        "title": "Greek Salad Pita Pockets"
+      }
+    },
+    {
+      "prompt": "Delete the following recipes : Avocado Toast with Egg.",
+      "status": "OK",
+      "kind": "delete_recipe",
+      "vars": {
+        "title": "Avocado Toast with Egg"
+      }
+    },
+    {
+      "prompt": "Delete the following recipes from the broccoli app: Pesto Pasta with Peas.",
+      "status": "OK",
+      "kind": "delete_recipe",
+      "vars": {
+        "title": "Pesto Pasta with Peas"
+      }
+    },
+    {
+      "prompt": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions\nSpicy Tuna Wraps|A quick and easy meal, perfect for busy weekdays.|2 servings|20 mins|see directions|Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Try adding a pinch of your favorite spices for extra flavor.\nAvocado Toast with Egg|A delicious and healthy choice for any time of the day.|1 serving|10 mins|as per recipe|Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Garnish with fresh herbs for a more vibrant taste.\nGreek Salad Pita Pockets|An ideal recipe for experimenting with different flavors and ingredients.|3-4 servings|30 mins|varies|Fill pita pockets with lettuce, cucumber, tomato, feta, olives, and Greek dressing. Feel free to substitute with ingredients you have on hand.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the following recipes : Spicy Tuna Wraps, Avocado Toast with Egg, Greek Salad Pita Pockets.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the following recipes : Quick Fried Rice, Pesto Pasta with Peas, BBQ Chicken Quesadillas.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the recipes that use garlic in the directions.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Open the Broccoli app",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add the following recipes : Spicy Tuna Wraps|\"quoted\"|2|20|salt|mix",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

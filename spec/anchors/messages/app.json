@@ -1,0 +1,249 @@
+{
+  "name": "Google Messages",
+  "package": "com.google.android.apps.messaging",
+  "home_state": "s1",
+  "home_states": [
+    "s1"
+  ],
+  "strip_app_prefix": [
+    "open google messages and",
+    "open the google messages app and",
+    "launch google messages and",
+    "launch the google messages app and",
+    "open messages and",
+    "open the messages app and",
+    "launch messages and",
+    "launch the messages app and"
+  ],
+  "strip_app_suffix": [
+    "in google messages",
+    "on google messages",
+    "in the google messages app",
+    "on the google messages app",
+    "in messages",
+    "on messages",
+    "in the messages app",
+    "on the messages app"
+  ],
+  "missions": [
+    {
+      "kind": "send_message",
+      "pattern": "^(?:please\\s+)?send\\s+(?:a\\s+)?text\\s+message\\s+to\\s+(?P<number>\\+?[0-9][0-9() .-]{2,}(?P<numberTail>[0-9]{4}))\\s+with\\s+message\\s*[:\\-]?\\s*(?P<message>.+)$",
+      "fields": {
+        "number": "text",
+        "message": "text"
+      },
+      "engine_task": "send text message"
+    },
+    {
+      "kind": "send_message",
+      "pattern": "^(?:please\\s+)?send\\s+(?:a\\s+)?text\\s+message\\s+to\\s+(?P<number>[A-Za-z][A-Za-z .'-]{0,59}?)\\s+with\\s+message\\s*[:\\-]?\\s*(?P<message>.+)$",
+      "fields": {
+        "number": "text",
+        "message": "text"
+      },
+      "engine_task": "send text message"
+    },
+    {
+      "kind": "draft_message",
+      "pattern": "^(?:please\\s+)?(?:draft|write|compose)\\s+(?:a\\s+)?text\\s+message\\s+to\\s+(?P<number>\\+?[0-9][0-9() .-]{2,}(?P<numberTail>[0-9]{4}))\\s+(?:saying|with\\s+message)\\s*[:\\-]?\\s*(?P<message>.+)$",
+      "fields": {
+        "number": "text",
+        "message": "text"
+      },
+      "engine_task": "draft text message"
+    },
+    {
+      "kind": "draft_message",
+      "pattern": "^(?:please\\s+)?(?:draft|write|compose)\\s+(?:a\\s+)?text\\s+message\\s+to\\s+(?P<number>[A-Za-z][A-Za-z .'-]{0,59}?)\\s+(?:saying|with\\s+message)\\s*[:\\-]?\\s*(?P<message>.+)$",
+      "fields": {
+        "number": "text",
+        "message": "text"
+      },
+      "engine_task": "draft text message"
+    },
+    {
+      "kind": "read_last_message",
+      "pattern": "^(?:please\\s+)?(?:get|read|show\\s+me|check)\\s+(?:the\\s+)?(?:last|latest|most\\s+recent)\\s+message\\s+(?:recieved|received)\\s+from\\s+(?P<contact>\\+?[0-9][0-9() .-]{2,}(?P<contactTail>[0-9]{4}))$",
+      "fields": {
+        "contact": "text"
+      },
+      "fill": {
+        "query": "contact",
+        "number": "contact",
+        "numberTail": "contactTail"
+      },
+      "engine_task": "read last message"
+    },
+    {
+      "kind": "read_last_message",
+      "pattern": "^(?:please\\s+)?(?:get|read|show\\s+me|check)\\s+(?:the\\s+)?(?:last|latest|most\\s+recent)\\s+message\\s+(?:recieved|received)\\s+from\\s+(?P<contact>[A-Za-z][A-Za-z .'-]{0,59})$",
+      "fields": {
+        "contact": "text"
+      },
+      "fill": {
+        "query": "contact",
+        "number": "contact"
+      },
+      "engine_task": "read last message"
+    },
+    {
+      "kind": "open_conversation",
+      "pattern": "^(?:please\\s+)?(?:open|show|view|go\\s+to)\\s+(?:the\\s+)?(?:google\\s+messages\\s+)?(?:conversation|chat|thread)\\s+(?:with|for)\\s+(?P<contact>\\+?[0-9][0-9() .-]{2,}(?P<contactTail>[0-9]{4}))$",
+      "fields": {
+        "contact": "text"
+      },
+      "fill": {
+        "query": "contact",
+        "number": "contact",
+        "numberTail": "contactTail"
+      },
+      "engine_task": "open conversation"
+    },
+    {
+      "kind": "open_conversation",
+      "pattern": "^(?:please\\s+)?(?:open|show|view|go\\s+to)\\s+(?:the\\s+)?(?:google\\s+messages\\s+)?(?:conversation|chat|thread)\\s+(?:with|for)\\s+(?P<contact>[A-Za-z][A-Za-z .'-]{0,59})$",
+      "fields": {
+        "contact": "text"
+      },
+      "fill": {
+        "query": "contact",
+        "number": "contact"
+      },
+      "engine_task": "open conversation"
+    },
+    {
+      "kind": "search_messages",
+      "pattern": "^(?:please\\s+)?search\\s+(?:google\\s+)?messages\\s+for\\s+\\\"?(?P<query>[^\\\"]+?)\\\"?$",
+      "fields": {
+        "query": "text"
+      },
+      "fill": {
+        "contact": "query"
+      },
+      "engine_task": "search messages"
+    },
+    {
+      "kind": "unread_messages",
+      "pattern": "^(?:please\\s+)?(?:show|list|open|view)\\s+(?:me\\s+)?(?:my\\s+)?unread\\s+(?:(?:text|google)\\s+)?(?:messages|message|texts|conversations|chats)$",
+      "fields": {},
+      "engine_task": "show unread messages"
+    },
+    {
+      "kind": "new_chat",
+      "pattern": "^(?:please\\s+)?(?:start|open|compose|begin|create)\\s+(?:a\\s+)?new\\s+(?:chat|message|conversation|text)(?:\\s+in\\s+(?:google\\s+)?messages)?(?:\\s+on\\s+(?:google\\s+)?messages)?$",
+      "fields": {},
+      "engine_task": "start new chat"
+    }
+  ],
+  "label_cues": {
+    "send": [
+      "send",
+      "text",
+      "message"
+    ],
+    "read": [
+      "last",
+      "latest",
+      "recieved",
+      "received",
+      "read",
+      "get"
+    ],
+    "open": [
+      "open",
+      "conversation",
+      "chat",
+      "thread"
+    ],
+    "search": [
+      "search",
+      "find"
+    ],
+    "unread": [
+      "unread"
+    ],
+    "draft": [
+      "draft",
+      "write",
+      "compose"
+    ],
+    "new_chat": [
+      "new",
+      "chat"
+    ]
+  },
+  "task_mask": true,
+  "mask_vars": [
+    "number",
+    "contact",
+    "message",
+    "query"
+  ],
+  "kind_terminals": {
+    "send_message": [
+      "s8"
+    ],
+    "draft_message": [
+      "s7"
+    ],
+    "read_last_message": [
+      "s5",
+      "s6",
+      "s12"
+    ],
+    "open_conversation": [
+      "s5",
+      "s6",
+      "s12"
+    ],
+    "search_messages": [
+      "s10",
+      "s11",
+      "s12"
+    ],
+    "unread_messages": [
+      "s13"
+    ],
+    "new_chat": [
+      "s2"
+    ]
+  },
+  "finish_states": [
+    "s2",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s10",
+    "s11",
+    "s12",
+    "s13"
+  ],
+  "outcomes": {
+    "s12": "NOT_FOUND"
+  },
+  "verify_send": {
+    "mode": "state",
+    "state": "s8",
+    "timeout_s": 30
+  },
+  "collect_value": {
+    "states": [
+      "s5",
+      "s6"
+    ],
+    "fields": {
+      "last_message": {
+        "by": "resource-id",
+        "value": "message_bubble_context",
+        "child_index": 0
+      }
+    }
+  },
+  "error_texts": [
+    "Message not sent",
+    "Not sent"
+  ],
+  "evidence_prefix": "msgs"
+}

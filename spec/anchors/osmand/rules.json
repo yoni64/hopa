@@ -1,0 +1,131 @@
+{
+  "name": "OsmAnd - next-state rules",
+  "provenance": "Hand-written from the live OsmAnd 5.5.4 (net.osmand) state graph on the connected 1080x2400 Android 12 device. Rules key on the parsed mission kind and the current screen/progress state, never on free-form prompt text or the location value. Both add_favorite and add_marker start on the map home (s1), open search (s2), type the requested location into the focused search box (s3 search results), and choose a result (s4 place context menu). A point result opens s4 directly; a street result refines the query to that street's building results (s3b), where the captured query text opens the building's place menu (s4). Stale/other search results on s3b are first replaced by the requested location (s3); the higher-probability refined-history rule opens the refined result (s4). From s4, add_favorite taps Add (star) -> Add Favorite screen (s6) -> Save -> favorite place menu (s7, terminal); add_marker taps Marker (flag) -> active marker bar on the map (s5, terminal). Both missions require the typed search results state s3 in the call history before a finish is accepted, so an already-open marker/favorite screen cannot finish without searching. Adding a favorite/map marker is the user's requested local action, not an outward send, so no approval transition is needed. Probabilities are ILLUSTRATIVE: assigned by hand from the graph transition structure, not estimated from a held-out evaluation. 'finish' is the synthetic 'goal reached, stay' state.",
+  "rules": [
+    {
+      "id": "r01-home-open-search",
+      "decision": "s2",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite",
+        "add_marker"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.95,
+      "description": "Map home -> tap the search button on the map HUD"
+    },
+    {
+      "id": "r02-search-type-location",
+      "decision": "s3",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite",
+        "add_marker"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.95,
+      "description": "Search screen with the focused empty box -> type the requested location and wait for its results"
+    },
+    {
+      "id": "r03-other-results-retype",
+      "decision": "s3",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite",
+        "add_marker"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3b",
+      "probability": 0.82,
+      "description": "Search results for another/stale query -> replace the search text with the requested location"
+    },
+    {
+      "id": "r04-results-open-place",
+      "decision": "s4",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite",
+        "add_marker"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3",
+      "probability": 0.95,
+      "description": "Search results for the requested location -> tap the matching result to open its place menu (a street result opens refined results instead)"
+    },
+    {
+      "id": "r05-refined-open-place",
+      "decision": "s4",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite",
+        "add_marker"
+      ],
+      "progress_kind": "history_has",
+      "progress_value": "s3",
+      "probability": 0.95,
+      "description": "Refined street search results reached after the typed results -> tap the refined result to open the building's place menu"
+    },
+    {
+      "id": "r06-place-add-favorite",
+      "decision": "s6",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4",
+      "probability": 0.96,
+      "description": "Place menu, add-favorite mission -> tap the Add (star) action to open the Add Favorite screen"
+    },
+    {
+      "id": "r07-place-add-marker",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_marker"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4",
+      "probability": 0.96,
+      "description": "Place menu, add-marker mission -> tap the Marker (flag) action to add the location marker"
+    },
+    {
+      "id": "r08-editor-save-favorite",
+      "decision": "s7",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s6",
+      "probability": 0.96,
+      "description": "Add Favorite screen -> tap Save to save the prefilled favorite"
+    },
+    {
+      "id": "r09-favorite-added-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_favorite"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7",
+      "probability": 0.98,
+      "description": "Place menu shows the saved favorite folder and Edit Favorite actions -> goal reached"
+    },
+    {
+      "id": "r10-marker-added-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_marker"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s5",
+      "probability": 0.97,
+      "description": "Active marker bar is visible on the map -> goal reached"
+    }
+  ]
+}

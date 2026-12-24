@@ -1,0 +1,179 @@
+{
+  "name": "OsmAnd - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. The mission scenarios are add_favorite ('Add a favorite location marker for {location}', plus 'Add a favorite for {location}', 'Save {location} as a favorite', 'Add {location} to favorites' and 'Mark/Star {location} as a favorite') and add_marker ('Add a location marker for {location}', 'Add a map marker at {location}', 'Put/Place/Drop a location marker at {location}', 'Mark {location} on the map' and 'Add a pin at {location}'). location is the full place/address; keyword is its first alphabetic word (skipping a leading house number); house is a leading house number; number is a later house number. status: OK (kind + vars must match), NEEDS_USER (ambiguous or invalid value: ask the person), NEEDS_MODEL (no pattern covers it).",
+  "prompts": [
+    {
+      "prompt": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_favorite",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Add a favorite for Haharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_favorite",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Save Dizengoff 100 Tel Aviv as a favorite",
+      "status": "OK",
+      "kind": "add_favorite",
+      "vars": {
+        "location": "Dizengoff 100 Tel Aviv",
+        "keyword": "Dizengoff",
+        "number": "100"
+      }
+    },
+    {
+      "prompt": "Add Haharash 4 Hod Hasharon to favorites",
+      "status": "OK",
+      "kind": "add_favorite",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Mark Tel Aviv Museum of Art as a favorite",
+      "status": "OK",
+      "kind": "add_favorite",
+      "vars": {
+        "location": "Tel Aviv Museum of Art",
+        "keyword": "Tel"
+      }
+    },
+    {
+      "prompt": "Open OsmAnd and add a favorite location marker for Haharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_favorite",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Add a location marker for Haharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Add a map marker at Haharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Add a location marker foraharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "aharash 4 Hod Hasharon",
+        "keyword": "aharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Put a location marker at Dizengoff 100 Tel Aviv",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "Dizengoff 100 Tel Aviv",
+        "keyword": "Dizengoff",
+        "number": "100"
+      }
+    },
+    {
+      "prompt": "Add a location marker for Tel Aviv.",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "Tel Aviv",
+        "keyword": "Tel"
+      }
+    },
+    {
+      "prompt": "Please add a location marker for 100 Dizengoff Tel Aviv",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "100 Dizengoff Tel Aviv",
+        "house": "100",
+        "keyword": "Dizengoff"
+      }
+    },
+    {
+      "prompt": "Mark Tel Aviv Museum of Art on the map",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "Tel Aviv Museum of Art",
+        "keyword": "Tel"
+      }
+    },
+    {
+      "prompt": "Drop a pin at Haharash 4 Hod Hasharon",
+      "status": "OK",
+      "kind": "add_marker",
+      "vars": {
+        "location": "Haharash 4 Hod Hasharon",
+        "keyword": "Haharash",
+        "number": "4"
+      }
+    },
+    {
+      "prompt": "Add a favorite location marker for",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add a location marker",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the favorite Haharash 4 Hod Hasharon",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Navigate to Haharash 4 Hod Hasharon",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add a location marker for 100% Haharash",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add a location marker for שלום",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

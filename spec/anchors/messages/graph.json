@@ -1,0 +1,848 @@
+{
+  "meta": {
+    "app": "Google Messages",
+    "package": "com.google.android.apps.messaging",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2179",
+    "sdk": "31",
+    "app_version": "messages.android_20261203_04_RC03.phone_dynamic (330909063)",
+    "states": "13",
+    "transitions": "12",
+    "task": "Send or draft an SMS/RCS message from a contact name or phone number, read the newest message in a conversation, open a conversation, search messages, show unread messages, or start a new chat",
+    "note": "Captured from live uiautomator dumps of com.google.android.apps.messaging on the connected test device (1080x2179). The send flow starts from Home -> Start chat -> New chat -> typed recipient suggestion -> recipient chip with Next -> conversation -> focus compose -> type the message -> Send. The Send tap is an outward action gated by ActionExecutor's approval card and proven by the sent bubble state s8; no real SMS was sent while capturing. The draft flow stops on s7 with the typed text still in the composer and never taps Send. Reading/opening uses Home -> Search messages -> typed contact query -> search result conversation row -> conversation; the newest message bubble is collected as last_message. No results lands on s12 with outcome NOT_FOUND. The unread category opens from the search home group to the filtered conversation list s13. The device-account row and personal chat content from the captures are intentionally not copied into this graph.",
+    "generated_from": "live uiautomator dumps of com.google.android.apps.messaging",
+    "templating": "${number} is the contact name or typed phone number in New chat; ${numberTail} is the last four digits of a phone number (thread titles are formatted by the app); ${contact} is the search/thread contact; ${message} is the composed or sent message; ${query} is the search text",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Home conversation list (Search messages, Start chat, conversation rows)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/lockup_gm"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/action_zero_state_search"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/start_chat_fab"
+          },
+          {
+            "kind": "has_id",
+            "value": "android:id/list"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_fragment"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.google.android.apps.messaging:id/lockup_gm",
+          "com.google.android.apps.messaging:id/action_zero_state_search",
+          "com.google.android.apps.messaging:id/start_chat_fab",
+          "android:id/list"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(resource-id='com.google.android.apps.messaging:id/start_chat_fab')",
+          "target": "Start chat floating action button",
+          "find": {
+            "by": "resource-id",
+            "value": "com.google.android.apps.messaging:id/start_chat_fab",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s9",
+          "op": "click",
+          "action": "ui.click(resource-id='com.google.android.apps.messaging:id/action_zero_state_search')",
+          "target": "Search messages button",
+          "find": {
+            "by": "resource-id",
+            "value": "com.google.android.apps.messaging:id/action_zero_state_search",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Home shows Google Messages, Search messages, the account disc, the conversation list, Gemini FAB and Start chat FAB"
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "New chat (empty recipient field, contact list)",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "New chat"
+          },
+          {
+            "kind": "has_id",
+            "value": "ContactSearchBar"
+          },
+          {
+            "kind": "has_id",
+            "value": "ContactSearchField"
+          },
+          {
+            "kind": "focused_id",
+            "value": "ContactSearchField"
+          },
+          {
+            "kind": "text",
+            "value": "Name, phone number, or group"
+          },
+          {
+            "kind": "has_id",
+            "value": "contact_list"
+          },
+          {
+            "kind": "none_id",
+            "value": "ContactSuggestionList"
+          },
+          {
+            "kind": "none_id",
+            "value": "MIRROR_EXTENDED_FAB_UI"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ContactSearchBar",
+          "ContactSearchField",
+          "contact_list"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s3",
+          "op": "set_text",
+          "action": "ui.type(number)",
+          "target": "New chat recipient field",
+          "find": {
+            "by": "resource-id",
+            "value": "ContactSearchField",
+            "match": "exact"
+          },
+          "text": "${number}"
+        }
+      ],
+      "explored": [
+        "The New chat screen focuses the recipient field and lists contacts; the Next chip button appears only after a recipient is selected"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "New chat - recipient typed (suggestion row shown)",
+      "final": false,
+      "identify": {
+        "priority": 74,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "New chat"
+          },
+          {
+            "kind": "has_id",
+            "value": "ContactSearchField"
+          },
+          {
+            "kind": "focused_id",
+            "value": "ContactSearchField"
+          },
+          {
+            "kind": "has_id",
+            "value": "ContactSuggestionList"
+          },
+          {
+            "kind": "none_id",
+            "value": "MIRROR_EXTENDED_FAB_UI"
+          },
+          {
+            "kind": "text_contains",
+            "value": [
+              "${number}",
+              "${numberTail}"
+            ]
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ContactSearchBar",
+          "ContactSearchField",
+          "ContactSuggestionList"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(suggestion row)",
+          "target": "Recipient suggestion row",
+          "find": {
+            "by": "class",
+            "value": "TextView",
+            "match": "endswith",
+            "min_y": 421,
+            "max_y": 500,
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "A contact-name query shows a ContactSuggestionList row with the contact name; a phone number shows a 'Send to <formatted number>' row"
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "New chat - recipient chip selected, Next button shown",
+      "final": false,
+      "identify": {
+        "priority": 78,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "New chat"
+          },
+          {
+            "kind": "has_id",
+            "value": "ContactSearchBar"
+          },
+          {
+            "kind": "has_id",
+            "value": "ContactSearchField"
+          },
+          {
+            "kind": "focused_id",
+            "value": "ContactSearchField"
+          },
+          {
+            "kind": "has_id",
+            "value": "contact_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "MIRROR_EXTENDED_FAB_UI"
+          },
+          {
+            "kind": "none_id",
+            "value": "ContactSuggestionList"
+          },
+          {
+            "kind": "text",
+            "value": "Anyone else?"
+          },
+          {
+            "kind": "text_contains",
+            "value": [
+              "${number}",
+              "${numberTail}"
+            ]
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ContactSearchBar",
+          "ContactSearchField",
+          "contact_list",
+          "MIRROR_EXTENDED_FAB_UI"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s5",
+          "op": "click",
+          "action": "ui.click(text='Next', tap=clickable_ancestor)",
+          "target": "Next button",
+          "find": {
+            "by": "text",
+            "value": "Next",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "Selecting a recipient turns the typed query into a chip and reveals Next; tapping Next opens the conversation composer"
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "Conversation - empty composer (not focused), matching recipient",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "ConversationScreenUi"
+          },
+          {
+            "kind": "has_id",
+            "value": "message_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "has_id",
+            "value": "Compose:Draft:Send"
+          },
+          {
+            "kind": "text",
+            "value": [
+              "RCS message",
+              "Text message"
+            ],
+            "id": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "none_focused_id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "text_contains",
+            "value": [
+              "${number}",
+              "${numberTail}"
+            ]
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ConversationScreenUi",
+          "message_list",
+          "com.google.android.apps.messaging:id/compose_message_text",
+          "Compose:Draft:Send"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s6",
+          "op": "click",
+          "action": "ui.click(compose_message_text)",
+          "target": "Message compose field",
+          "find": {
+            "by": "resource-id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Threads show ConversationScreenUi, message_list, the compose_message_text field with placeholder 'RCS message' or 'Text message', and the Compose:Draft:Send control",
+        "The thread title shows the recipient name or formatted phone number; numberTail matches formatted phone titles"
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "Conversation - composer focused, empty",
+      "final": false,
+      "identify": {
+        "priority": 76,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "ConversationScreenUi"
+          },
+          {
+            "kind": "has_id",
+            "value": "message_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "has_id",
+            "value": "Compose:Draft:Send"
+          },
+          {
+            "kind": "text",
+            "value": [
+              "RCS message",
+              "Text message"
+            ],
+            "id": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "text_contains",
+            "value": [
+              "${number}",
+              "${numberTail}"
+            ]
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ConversationScreenUi",
+          "message_list",
+          "com.google.android.apps.messaging:id/compose_message_text",
+          "Compose:Draft:Send"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s7",
+          "op": "set_text",
+          "action": "ui.type(message)",
+          "target": "Message compose field",
+          "find": {
+            "by": "resource-id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text",
+            "match": "exact"
+          },
+          "text": "${message}"
+        }
+      ],
+      "explored": [
+        "Tapping the compose field focuses it and raises the keyboard; typing fills the draft"
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "Conversation - message draft typed in composer (Send still not tapped)",
+      "final": false,
+      "identify": {
+        "priority": 84,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "ConversationScreenUi"
+          },
+          {
+            "kind": "has_id",
+            "value": "message_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "has_id",
+            "value": "Compose:Draft:Send"
+          },
+          {
+            "kind": "text",
+            "value": "${message}",
+            "id": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "text_contains",
+            "value": [
+              "${number}",
+              "${numberTail}"
+            ]
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ConversationScreenUi",
+          "message_list",
+          "com.google.android.apps.messaging:id/compose_message_text",
+          "Compose:Draft:Send"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s8",
+          "op": "click",
+          "action": "ui.click(resource-id='Compose:Draft:Send')",
+          "target": "Send message button",
+          "find": {
+            "by": "resource-id",
+            "value": "Compose:Draft:Send",
+            "match": "exact"
+          },
+          "outward": true,
+          "proof": "s8",
+          "capture": {
+            "sentText": {
+              "by": "resource-id",
+              "value": "com.google.android.apps.messaging:id/compose_message_text",
+              "match": "exact"
+            }
+          }
+        }
+      ],
+      "explored": [
+        "The draft mission finishes here without tapping Send; the Send transition is marked outward, captures the composer text into ${sentText}, and requires the sent bubble proof state s8 (which matches only the captured message, not an older identical bubble)."
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "Conversation sent - message bubble on screen, composer no longer holds the draft",
+      "final": true,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "ConversationScreenUi"
+          },
+          {
+            "kind": "has_id",
+            "value": "message_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "has_id",
+            "value": "Compose:Draft:Send"
+          },
+          {
+            "kind": "has_id",
+            "value": "message_bubble_context"
+          },
+          {
+            "kind": "text",
+            "value": "${sentText}",
+            "id": "message_text"
+          },
+          {
+            "kind": "none_text",
+            "value": "${sentText}",
+            "id": "com.google.android.apps.messaging:id/compose_message_text"
+          },
+          {
+            "kind": "text_contains",
+            "value": [
+              "${number}",
+              "${numberTail}"
+            ]
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ConversationScreenUi",
+          "message_list",
+          "message_bubble_context",
+          "com.google.android.apps.messaging:id/compose_message_text"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Proof state for an outward send: the sent message appears as a message_text bubble and the composer no longer contains the draft. Actual send behavior was not exercised during safe capture; this state is the declared proof screen."
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "Search messages - empty query, category grid (Unread, Known, ...)",
+      "final": false,
+      "identify": {
+        "priority": 68,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_fragment"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_home_group"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "text",
+            "value": "Search messages",
+            "id": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_chat_header"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_contact_header"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_no_results_text"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.google.android.apps.messaging:id/zero_state_search_fragment",
+          "com.google.android.apps.messaging:id/zero_state_search_home_group",
+          "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s10",
+          "op": "set_text",
+          "action": "ui.type(contact)",
+          "target": "Search messages field",
+          "find": {
+            "by": "resource-id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete",
+            "match": "exact"
+          },
+          "text": "${contact}"
+        },
+        {
+          "to": "s13",
+          "op": "click",
+          "action": "ui.click(text='Unread', tap=clickable_ancestor)",
+          "target": "Unread category",
+          "find": {
+            "by": "text",
+            "value": "Unread",
+            "match": "exact",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "The search screen shows the category grid (Unread/Known/Unknown/Starred/Images/Videos/Places/Links) and a focused search field with placeholder 'Search messages'"
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "Search results - conversations/contacts header with conversation matching the contact",
+      "final": false,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_fragment"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_chat_header"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${contact}",
+            "id": "com.google.android.apps.messaging:id/conversation_name"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_no_results_text"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.google.android.apps.messaging:id/zero_state_search_fragment",
+          "com.google.android.apps.messaging:id/zero_state_search_chat_header",
+          "com.google.android.apps.messaging:id/conversation_name",
+          "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s5",
+          "op": "click",
+          "action": "ui.click(conversation result for contact, tap=clickable_ancestor)",
+          "target": "Conversation search result for ${contact}",
+          "find": {
+            "by": "text",
+            "value": "${contact}",
+            "match": "exact",
+            "within_ids": [
+              "conversation_name"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "Typed search results show Conversations and Contacts headers; tapping the conversation row opens the existing thread",
+        "The Contacts row alone is not followed by the read/open missions"
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "Search results - generic results screen (Conversations or Contacts header)",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_fragment"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+          },
+          {
+            "kind": "has_id",
+            "value": [
+              "com.google.android.apps.messaging:id/zero_state_search_chat_header",
+              "com.google.android.apps.messaging:id/zero_state_search_contact_header"
+            ]
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_no_results_text"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.google.android.apps.messaging:id/zero_state_search_fragment",
+          "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "A search that returns results without a conversation row matching the mission contact ends the search mission; read/open missions abstain instead of tapping a different conversation"
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "Search messages - no results",
+      "final": true,
+      "identify": {
+        "priority": 86,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_fragment"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_no_results_text"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_chat_header"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_contact_header"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_home_group"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.google.android.apps.messaging:id/zero_state_search_fragment",
+          "com.google.android.apps.messaging:id/zero_state_search_no_results_text",
+          "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "No results found screen; outcomes maps s12 to NOT_FOUND so the turn says nothing matches the query"
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "Unread messages search results (Unread filter active)",
+      "final": true,
+      "identify": {
+        "priority": 84,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_fragment"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "has_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_box_clear_button"
+          },
+          {
+            "kind": "text",
+            "value": "Unread",
+            "id": "com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_chat_header"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_contact_header"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_no_results_text"
+          },
+          {
+            "kind": "none_id",
+            "value": "com.google.android.apps.messaging:id/zero_state_search_home_group"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "com.google.android.apps.messaging:id/zero_state_search_fragment",
+          "com.google.android.apps.messaging:id/zero_state_search_box_clear_button",
+          "com.google.android.apps.messaging:id/conversation_name"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Tapping Unread in the search category grid shows the unread conversation list filtered by the Unread category"
+      ]
+    }
+  ]
+}

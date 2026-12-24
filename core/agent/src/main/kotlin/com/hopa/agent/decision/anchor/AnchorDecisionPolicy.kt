@@ -1073,7 +1073,16 @@ class AnchorDecisionPolicy(
         return Action(kind = "ui.tap", ref = target.node.ref)
     }
 
+    private fun applyCaptures(tr: AnchorTransition, nodes: List<FlatNode>) {
+        for ((name, selector) in tr.capture) {
+            val hit = ScreenMatcher.resolve(selector, nodes, variables).first ?: continue
+            val value = if (selector.by == "desc") hit.node.description else hit.node.text
+            variables[name] = value
+        }
+    }
+
     private fun transition(tr: AnchorTransition, nodes: List<FlatNode>): Action? {
+        applyCaptures(tr, nodes)
         return when (tr.op) {
             "click" -> {
                 val find = tr.find ?: return null
@@ -1118,11 +1127,19 @@ class AnchorDecisionPolicy(
                 Action(kind = "ui.longPress", ref = target.node.ref)
             }
             "set_text" -> {
-                val focused = nodes.firstOrNull { it.node.focused && it.node.type.endsWith("EditText") }
+                val find = tr.find
+                val target = find?.let { ScreenMatcher.resolve(it, nodes, variables).first }
+                    ?: nodes.firstOrNull { it.node.focused && it.node.type.endsWith("EditText") }
+                val payload = ScreenMatcher.fill(tr.text.orEmpty(), variables)
+                val text = when {
+                    tr.mode == "prepend" && target != null -> payload + target.node.text
+                    tr.mode == "append" && target != null -> target.node.text + payload
+                    else -> payload
+                }
                 Action(
                     kind = "ui.type",
-                    text = ScreenMatcher.fill(tr.text.orEmpty(), variables),
-                    ref = focused?.node?.ref?.takeIf { it.isNotBlank() },
+                    text = text,
+                    ref = target?.node?.ref?.takeIf { it.isNotBlank() },
                 )
             }
             "press" -> if (tr.key == "BACK") {

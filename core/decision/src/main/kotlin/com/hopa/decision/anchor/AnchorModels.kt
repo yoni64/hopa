@@ -220,6 +220,10 @@ data class AnchorTransition(
     val range: Int? = null,
     /** For an outward transition: the screen state that proves the send (`verify_send.mode == "state"`). */
     val proofState: String? = null,
+    /** set_text mode: "prepend"/"append" combines the payload with the target's current text. */
+    val mode: String? = null,
+    /** Variables captured from the current screen before the action runs. */
+    val capture: Map<String, Selector> = emptyMap(),
 )
 
 data class Selector(

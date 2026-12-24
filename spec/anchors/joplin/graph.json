@@ -1,0 +1,481 @@
+{
+  "meta": {
+    "app": "Joplin",
+    "package": "net.cozic.joplin",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2179",
+    "sdk": "31",
+    "app_version": "3.7.15",
+    "states": "9",
+    "transitions": "13",
+    "task": "Add a note or to-do with title and content, or delete a note by title (delete is approval-gated)",
+    "note": "Captured from live uiautomator dumps of net.cozic.joplin 3.7.15 on the connected test device (1080x2179). Joplin's React Native screens expose almost no app resource ids; landmarks use the visible labels, button descriptions, focused text and text content of the accessibility tree. The one-time Markdown formatting promo was dismissed while capturing and is not represented. A hidden navigation drawer and stale header nodes can remain in the tree with off-screen bounds, so the delete flow starts from the note row in the list rather than from search (search keeps stale header duplicates). New note and New to-do both open the editor with the 'Add title' hint; New to-do focuses the title field and shows the todo checkbox. The body editor is a WebView until it is tapped, then becomes a focused EditText; title and body are separate EditTexts, and the body is targeted by class EditText with min_y 362. Stop editing switches to the viewer (Edit button, Actions menu) and persists the note. Delete in the Actions menu moves the note to Trash immediately without a confirmation dialog, so its transition is approval-gated with a 'then' answer. No personal data was captured.",
+    "generated_from": "live uiautomator dumps of net.cozic.joplin",
+    "templating": "${title} and ${content} are the parsed mission fields; ${title} also identifies the note row and the open viewer; ${content} is checked case-insensitively because Joplin's editor may auto-capitalize the first word.",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Notes list (All notes or a notebook; home)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "desc",
+            "value": "Add new"
+          },
+          {
+            "kind": "desc",
+            "value": "Sort notes by"
+          },
+          {
+            "kind": "desc",
+            "value": "Sidebar"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "fab"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(desc='Add new')",
+          "target": "Add new floating action button",
+          "find": {
+            "by": "desc",
+            "value": "Add new",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s8",
+          "op": "click",
+          "action": "ui.click(note row titled '${title}')",
+          "target": "note row titled '${title}' in the notes list",
+          "find": {
+            "by": "text",
+            "value": "${title}",
+            "match": "exact",
+            "class": "android.widget.TextView",
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s8",
+          "op": "click",
+          "action": "ui.click(note row whose title starts with '${title}')",
+          "target": "note row titled '${title}' with a trailing space in the notes list",
+          "find": {
+            "by": "text",
+            "value": "${title}",
+            "match": "prefix",
+            "class": "android.widget.TextView",
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "the All notes and notebook lists share the same landmark: Add new FAB, Search, Sort notes by and Sidebar",
+        "a normal note row is a clickable Button with a TextView title; a to-do row has the same title plus a CheckBox with content-desc 'to-do: <title>'",
+        "the hidden navigation drawer remains in the accessibility tree with overlapping bounds; its labels are not unique landmarks"
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Add new action sheet (New note, New to-do, Camera, Attachment, ...)",
+      "final": false,
+      "identify": {
+        "priority": 96,
+        "conditions": [
+          {
+            "kind": "desc",
+            "value": "New note"
+          },
+          {
+            "kind": "desc",
+            "value": "New to-do"
+          },
+          {
+            "kind": "desc",
+            "value": "Attachment"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s3",
+          "op": "click",
+          "action": "ui.click(desc='New note')",
+          "target": "New note option in the Add new action sheet",
+          "find": {
+            "by": "desc",
+            "value": "New note",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s4",
+          "op": "click",
+          "action": "ui.click(desc='New to-do')",
+          "target": "New to-do option in the Add new action sheet",
+          "find": {
+            "by": "desc",
+            "value": "New to-do",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Add new opens a bottom action sheet: Camera, Attachment, Scan notebook, Drawing, Recording, New to-do, New note",
+        "Close dialog dismisses the action sheet without creating anything"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "New note editor, blank (title hint 'Add title', body WebView)",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Add title"
+          },
+          {
+            "kind": "desc",
+            "value": "Stop editing"
+          },
+          {
+            "kind": "desc",
+            "value": "Actions"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s5",
+          "op": "set_text",
+          "action": "ui.type(title)",
+          "target": "title field of the new note editor",
+          "text": "${title}",
+          "find": {
+            "by": "text",
+            "value": "Add title",
+            "match": "exact",
+            "class": "android.widget.EditText"
+          }
+        }
+      ],
+      "explored": [
+        "New note opens the editor with the title hint 'Add title' and a WebView body; the title is not focused",
+        "there is no separate Save button: leaving the editor persists the note, and Stop editing switches to the viewer"
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "New to-do editor, blank (todo checkbox, focused title hint 'Add title', body WebView)",
+      "final": false,
+      "identify": {
+        "priority": 76,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Add title"
+          },
+          {
+            "kind": "desc",
+            "value": "Stop editing"
+          },
+          {
+            "kind": "desc",
+            "value": "Actions"
+          },
+          {
+            "kind": "focused_text",
+            "value": "Add title"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s5",
+          "op": "set_text",
+          "action": "ui.type(title)",
+          "target": "title field of the new to-do editor",
+          "text": "${title}",
+          "find": {
+            "by": "text",
+            "value": "Add title",
+            "match": "exact",
+            "class": "android.widget.EditText"
+          }
+        }
+      ],
+      "explored": [
+        "New to-do opens the same editor layout with a todo checkbox to the left of the title and the title field focused",
+        "the checkbox is unchecked by default; the prompt creates an open to-do"
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "Editor with the requested title entered and the title field still focused",
+      "final": false,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "${title}"
+          },
+          {
+            "kind": "desc",
+            "value": "Stop editing"
+          },
+          {
+            "kind": "desc",
+            "value": "Actions"
+          },
+          {
+            "kind": "focused_text",
+            "value": "${title}"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s6",
+          "op": "click",
+          "action": "ui.click(body EditText)",
+          "target": "note body editor (already an EditText below the title)",
+          "find": {
+            "by": "class",
+            "value": "android.widget.EditText",
+            "match": "exact",
+            "min_y": 362
+          }
+        },
+        {
+          "to": "s6",
+          "op": "click",
+          "action": "ui.click(body WebView)",
+          "target": "note body editor (still a WebView before it is tapped)",
+          "find": {
+            "by": "class",
+            "value": "android.webkit.WebView",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "after the title is entered the title EditText carries the title text",
+        "tapping the body turns it from a WebView into a focused EditText with an empty line"
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "Editor with the body field focused and empty",
+      "final": false,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "${title}"
+          },
+          {
+            "kind": "desc",
+            "value": "Stop editing"
+          },
+          {
+            "kind": "desc",
+            "value": "Actions"
+          },
+          {
+            "kind": "focused_text",
+            "value": ""
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s7",
+          "op": "set_text",
+          "action": "ui.type(content)",
+          "target": "focused body field of the note editor",
+          "text": "${content}",
+          "find": {
+            "by": "class",
+            "value": "android.widget.EditText",
+            "match": "exact",
+            "min_y": 362
+          }
+        }
+      ],
+      "explored": [
+        "the focused body EditText reports a single newline while empty; normalize trims it to an empty string",
+        "the content is targeted by the lower EditText (min_y 362) so the title field can never be overwritten"
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "Editor with the requested title and content entered",
+      "final": false,
+      "identify": {
+        "priority": 84,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "${title}"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${content}"
+          },
+          {
+            "kind": "desc",
+            "value": "Stop editing"
+          },
+          {
+            "kind": "desc",
+            "value": "Actions"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s8",
+          "op": "click",
+          "action": "ui.click(desc='Stop editing')",
+          "target": "Stop editing button (persists the note and opens the viewer)",
+          "find": {
+            "by": "desc",
+            "value": "Stop editing",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "text_contains is case-insensitive, so the state still matches when the editor auto-capitalizes the first word",
+        "Stop editing leaves edit mode with the note saved and shows the viewer with Edit and Actions"
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "Note viewer (saved note or to-do; Edit and Actions buttons, title matches)",
+      "final": true,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "${title}"
+          },
+          {
+            "kind": "desc",
+            "value": "Edit"
+          },
+          {
+            "kind": "desc",
+            "value": "Actions"
+          },
+          {
+            "kind": "desc",
+            "value": "Back"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s9",
+          "op": "click",
+          "action": "ui.click(desc='Actions')",
+          "target": "Actions menu button in the note header",
+          "find": {
+            "by": "desc",
+            "value": "Actions",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "the viewer shows the note title in the title field, the rendered body in a WebView, Edit and Actions in the header, and Back",
+        "for a to-do the same viewer also shows the todo checkbox left of the title",
+        "opening a note row from the list opens this viewer directly; for add flows Stop editing lands here after saving"
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "Note Actions menu (Attach, Draw, Share, Tags, Properties, Delete, ...)",
+      "final": false,
+      "identify": {
+        "priority": 98,
+        "conditions": [
+          {
+            "kind": "desc",
+            "value": "Delete"
+          },
+          {
+            "kind": "desc",
+            "value": "Copy Markdown link"
+          },
+          {
+            "kind": "desc",
+            "value": "Dismiss"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(desc='Delete')",
+          "target": "Delete option in the note Actions menu (moves the note to Trash)",
+          "find": {
+            "by": "desc",
+            "value": "Delete",
+            "match": "exact"
+          },
+          "approval": true,
+          "then": "Done: deleted the note."
+        }
+      ],
+      "explored": [
+        "the Actions sheet lists Dismiss, Attach..., Draw picture, Share, Voice typing..., Tags, Convert to note/Convert to todo, Copy Markdown link, Copy external link, Properties, Reveal in notebook and Delete",
+        "Delete acts immediately without a confirmation dialog and returns to the notes list with the note moved to Trash; the transition is approval-gated so the anchor never taps it silently",
+        "the sheet is slightly taller than the visible area on this device, but Delete is present in the tree and tappable at the bottom edge"
+      ]
+    }
+  ]
+}

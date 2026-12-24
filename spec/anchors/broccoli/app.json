@@ -1,0 +1,116 @@
+{
+  "name": "Broccoli",
+  "package": "com.flauschcode.broccoli",
+  "home_state": "s1",
+  "home_states": [
+    "s1"
+  ],
+  "home_via": {
+    "drawer_state": "s0",
+    "drawer_button": {
+      "by": "desc",
+      "value": "Open navigation drawer",
+      "match": "exact"
+    },
+    "home_row": {
+      "by": "text",
+      "value": "Recipes",
+      "match": "exact"
+    },
+    "back_states": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s10",
+      "s11",
+      "s12",
+      "s13",
+      "s14",
+      "s15",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s20",
+      "s21"
+    ]
+  },
+  "strip_app_prefix": [
+    "open broccoli and",
+    "open broccoli to",
+    "open the broccoli app and",
+    "open the broccoli app to",
+    "launch broccoli and",
+    "launch the broccoli app and"
+  ],
+  "strip_app_suffix": [
+    "on broccoli",
+    "in broccoli",
+    "on the broccoli app",
+    "in the broccoli app"
+  ],
+  "missions": [
+    {
+      "kind": "add_recipe",
+      "pattern": "^(?:please\\s+)?add\\s+the\\s+following\\s+recipes?\\s*:\\s*(?:title\\s*\\|\\s*description\\s*\\|\\s*servings\\s*\\|\\s*preparation\\s*time\\s*\\|\\s*ingredients\\s*\\|\\s*directions\\s+)?(?P<title>[^|]+?)\\s*\\|\\s*(?P<description>[^|]+?)\\s*\\|\\s*(?P<servings>[^|]+?)\\s*\\|\\s*(?P<preptime>[^|]+?)\\s*\\|\\s*(?P<ingredients>[^|]+?)\\s*\\|\\s*(?P<directions>[^|]+?)\\s*$",
+      "fields": {
+        "title": "text",
+        "description": "text",
+        "servings": "text",
+        "preptime": "text",
+        "ingredients": "text",
+        "directions": "text"
+      },
+      "engine_task": "add recipe"
+    },
+    {
+      "kind": "delete_recipe",
+      "pattern": "^(?:please\\s+)?delete\\s+the\\s+following\\s+recipes?(?:\\s+from\\s+(?:the\\s+)?broccoli(?:\\s+app)?)?\\s*:\\s*(?P<title>[^,]+?)\\s*\\.?\\s*$",
+      "fields": {
+        "title": "text"
+      },
+      "engine_task": "delete recipe"
+    }
+  ],
+  "mask_vars": [
+    "title",
+    "description",
+    "servings",
+    "preptime",
+    "ingredients",
+    "directions"
+  ],
+  "task_mask": true,
+  "label_cues": {
+    "add_recipe": [
+      "add"
+    ],
+    "delete_recipe": [
+      "delete"
+    ]
+  },
+  "kind_terminals": {
+    "add_recipe": [
+      "s16"
+    ],
+    "delete_recipe": [
+      "s19"
+    ]
+  },
+  "requires_typed": {
+    "add_recipe": "s15",
+    "delete_recipe": "s18"
+  },
+  "finish_states": [
+    "s16",
+    "s19"
+  ],
+  "out_of_scope_vars": {},
+  "error_texts": [],
+  "evidence_prefix": "broccoli"
+}

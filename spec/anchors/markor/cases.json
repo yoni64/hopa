@@ -1,0 +1,1304 @@
+{
+  "name": "Markor - next-state cases",
+  "provenance": "Case inputs follow the Markor mission templates in app.json. 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress/history state, never on concrete note values. Delete actions are approval-gated at the Confirm Delete dialog. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "create-01",
+      "task": "Create new note film.md with content Harri Poter",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "create-02",
+      "task": "Create new note film.md with content Harri Poter",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s2_folder_name_set",
+        "s2_ready"
+      ],
+      "expected": "s2_ready"
+    },
+    {
+      "id": "create-03",
+      "task": "Create new note film.md with content Harri Poter",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_ready"
+      ],
+      "options": [
+        "finish",
+        "s_editor_clean"
+      ],
+      "expected": "s_editor_clean"
+    },
+    {
+      "id": "create-04",
+      "task": "Create new note film.md with content Harri Poter",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_ready",
+        "s_editor_clean"
+      ],
+      "options": [
+        "finish",
+        "s_editor_dirty_content",
+        "s_editor_dirty_footer",
+        "s_editor_dirty_header",
+        "s_editor_dirty_merge"
+      ],
+      "expected": "s_editor_dirty_content"
+    },
+    {
+      "id": "create-05",
+      "task": "Create new note film.md with content Harri Poter",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_ready",
+        "s_editor_clean",
+        "s_editor_dirty_content"
+      ],
+      "options": [
+        "finish",
+        "s_editor_saved_content"
+      ],
+      "expected": "s_editor_saved_content"
+    },
+    {
+      "id": "create-finish",
+      "task": "Create new note film.md with content Harri Poter",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_ready",
+        "s_editor_clean",
+        "s_editor_dirty_content",
+        "s_editor_saved_content"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "create-ext-branch",
+      "task": "Create new note film.txt with content Hello",
+      "kind": "create_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_name_set"
+      ],
+      "options": [
+        "finish",
+        "s2_ready"
+      ],
+      "expected": "s2_ready"
+    },
+    {
+      "id": "header-edit-01",
+      "task": "Edit films.md add to the top of the note \"this is the top\"",
+      "kind": "edit_top",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_editor_clean"
+    },
+    {
+      "id": "header-edit-02",
+      "task": "Edit films.md add to the top of the note \"this is the top\"",
+      "kind": "edit_top",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean"
+      ],
+      "options": [
+        "finish",
+        "s_editor_dirty_content",
+        "s_editor_dirty_footer",
+        "s_editor_dirty_header",
+        "s_editor_dirty_merge"
+      ],
+      "expected": "s_editor_dirty_header"
+    },
+    {
+      "id": "header-edit-03",
+      "task": "Edit films.md add to the top of the note \"this is the top\"",
+      "kind": "edit_top",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_header"
+      ],
+      "options": [
+        "finish",
+        "s_editor_saved_header"
+      ],
+      "expected": "s_editor_saved_header"
+    },
+    {
+      "id": "header-edit-finish",
+      "task": "Edit films.md add to the top of the note \"this is the top\"",
+      "kind": "edit_top",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_header",
+        "s_editor_saved_header"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "header-add-01",
+      "task": "Update the note book.md insert 'James Bond` at start",
+      "kind": "add_note_header",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_editor_clean"
+    },
+    {
+      "id": "header-add-02",
+      "task": "Update the note book.md insert 'James Bond` at start",
+      "kind": "add_note_header",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean"
+      ],
+      "options": [
+        "finish",
+        "s_editor_dirty_content",
+        "s_editor_dirty_footer",
+        "s_editor_dirty_header",
+        "s_editor_dirty_merge"
+      ],
+      "expected": "s_editor_dirty_header"
+    },
+    {
+      "id": "header-add-03",
+      "task": "Update the note book.md insert 'James Bond` at start",
+      "kind": "add_note_header",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_header"
+      ],
+      "options": [
+        "finish",
+        "s_editor_saved_header"
+      ],
+      "expected": "s_editor_saved_header"
+    },
+    {
+      "id": "header-add-finish",
+      "task": "Update the note book.md insert 'James Bond` at start",
+      "kind": "add_note_header",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_header",
+        "s_editor_saved_header"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "bottom-01",
+      "task": "Edit films.md add to the bottom of the note \"this is the bottom\"",
+      "kind": "edit_bottom",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_editor_clean"
+    },
+    {
+      "id": "bottom-02",
+      "task": "Edit films.md add to the bottom of the note \"this is the bottom\"",
+      "kind": "edit_bottom",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean"
+      ],
+      "options": [
+        "finish",
+        "s_editor_dirty_content",
+        "s_editor_dirty_footer",
+        "s_editor_dirty_header",
+        "s_editor_dirty_merge"
+      ],
+      "expected": "s_editor_dirty_footer"
+    },
+    {
+      "id": "bottom-03",
+      "task": "Edit films.md add to the bottom of the note \"this is the bottom\"",
+      "kind": "edit_bottom",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_footer"
+      ],
+      "options": [
+        "finish",
+        "s_editor_saved_footer"
+      ],
+      "expected": "s_editor_saved_footer"
+    },
+    {
+      "id": "bottom-finish",
+      "task": "Edit films.md add to the bottom of the note \"this is the bottom\"",
+      "kind": "edit_bottom",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_footer",
+        "s_editor_saved_footer"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "change-01",
+      "task": "Update the content of films.md to \"Huld\"",
+      "kind": "change_content",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_editor_clean"
+    },
+    {
+      "id": "change-02",
+      "task": "Update the content of films.md to \"Huld\"",
+      "kind": "change_content",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean"
+      ],
+      "options": [
+        "finish",
+        "s_editor_dirty_content",
+        "s_editor_dirty_footer",
+        "s_editor_dirty_header",
+        "s_editor_dirty_merge"
+      ],
+      "expected": "s_editor_dirty_content"
+    },
+    {
+      "id": "change-03",
+      "task": "Update the content of films.md to \"Huld\"",
+      "kind": "change_content",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_content"
+      ],
+      "options": [
+        "finish",
+        "s_editor_saved_content"
+      ],
+      "expected": "s_editor_saved_content"
+    },
+    {
+      "id": "change-finish",
+      "task": "Update the content of films.md to \"Huld\"",
+      "kind": "change_content",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_clean",
+        "s_editor_dirty_content",
+        "s_editor_saved_content"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "rename-01",
+      "task": "Rename film.md to films.md",
+      "kind": "rename_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_selection"
+    },
+    {
+      "id": "rename-02",
+      "task": "Rename film.md to films.md",
+      "kind": "rename_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm",
+        "s_rename_dialog",
+        "s_selection_more"
+      ],
+      "expected": "s_rename_dialog"
+    },
+    {
+      "id": "rename-03",
+      "task": "Rename film.md to films.md",
+      "kind": "rename_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_rename_dialog"
+      ],
+      "options": [
+        "finish",
+        "s_rename_typed"
+      ],
+      "expected": "s_rename_typed"
+    },
+    {
+      "id": "rename-04",
+      "task": "Rename film.md to films.md",
+      "kind": "rename_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_rename_dialog",
+        "s_rename_typed"
+      ],
+      "options": [
+        "finish",
+        "s_renamed"
+      ],
+      "expected": "s_renamed"
+    },
+    {
+      "id": "rename-finish",
+      "task": "Rename film.md to films.md",
+      "kind": "rename_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_rename_dialog",
+        "s_rename_typed",
+        "s_renamed"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "folder-01",
+      "task": "Create a new folder folder_20261020_143000",
+      "kind": "create_folder",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "folder-02",
+      "task": "Create a new folder folder_20261020_143000",
+      "kind": "create_folder",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s2_folder_name_set",
+        "s2_ready"
+      ],
+      "expected": "s2_folder_name_set"
+    },
+    {
+      "id": "folder-03",
+      "task": "Create a new folder folder_20261020_143000",
+      "kind": "create_folder",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_folder_name_set"
+      ],
+      "options": [
+        "finish",
+        "s_folder_created"
+      ],
+      "expected": "s_folder_created"
+    },
+    {
+      "id": "folder-finish",
+      "task": "Create a new folder folder_20261020_143000",
+      "kind": "create_folder",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s2_folder_name_set",
+        "s_folder_created"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "delete-note-01",
+      "task": "Delete the note named film.md",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_selection"
+    },
+    {
+      "id": "delete-note-02",
+      "task": "Delete the note named film.md",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm",
+        "s_rename_dialog",
+        "s_selection_more"
+      ],
+      "expected": "s_delete_confirm"
+    },
+    {
+      "id": "delete-note-03",
+      "task": "Delete the note named film.md",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_delete_confirm"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "delete-all-01",
+      "task": "Delete all notes in Markor.",
+      "kind": "delete_all_notes",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_selection"
+    },
+    {
+      "id": "delete-all-02",
+      "task": "Delete all notes in Markor.",
+      "kind": "delete_all_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm",
+        "s_rename_dialog",
+        "s_selection_more"
+      ],
+      "expected": "s_selection_more"
+    },
+    {
+      "id": "delete-all-03",
+      "task": "Delete all notes in Markor.",
+      "kind": "delete_all_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_selection_more"
+      ],
+      "options": [
+        "finish",
+        "s_move_picker",
+        "s_selection_all"
+      ],
+      "expected": "s_selection_all"
+    },
+    {
+      "id": "delete-all-04",
+      "task": "Delete all notes in Markor.",
+      "kind": "delete_all_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_selection_more",
+        "s_selection_all"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm"
+      ],
+      "expected": "s_delete_confirm"
+    },
+    {
+      "id": "delete-all-05",
+      "task": "Delete all notes in Markor.",
+      "kind": "delete_all_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_selection_more",
+        "s_selection_all",
+        "s_delete_confirm"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "delete-all-single-note",
+      "task": "Delete all notes in Markor.",
+      "kind": "delete_all_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection",
+        "s_selection_more",
+        "s_selection"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm",
+        "s_rename_dialog",
+        "s_selection_more"
+      ],
+      "expected": "s_delete_confirm"
+    },
+    {
+      "id": "delete-newest-01",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_sort_u_notdate"
+    },
+    {
+      "id": "delete-newest-02",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate"
+      ],
+      "options": [
+        "finish",
+        "s_sort_u_date"
+      ],
+      "expected": "s_sort_u_date"
+    },
+    {
+      "id": "delete-newest-03",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate",
+        "s_sort_u_date"
+      ],
+      "options": [
+        "finish",
+        "s_sort_r_date"
+      ],
+      "expected": "s_sort_r_date"
+    },
+    {
+      "id": "delete-newest-04",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate",
+        "s_sort_u_date",
+        "s_sort_r_date"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "delete-newest-05",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate",
+        "s_sort_u_date",
+        "s_sort_r_date",
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_selection"
+    },
+    {
+      "id": "delete-newest-06",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate",
+        "s_sort_u_date",
+        "s_sort_r_date",
+        "s1",
+        "s_selection"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm",
+        "s_rename_dialog",
+        "s_selection_more"
+      ],
+      "expected": "s_delete_confirm"
+    },
+    {
+      "id": "delete-newest-07",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate",
+        "s_sort_u_date",
+        "s_sort_r_date",
+        "s1",
+        "s_selection",
+        "s_delete_confirm"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "delete-newest-reversed-entry",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_r_date"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "delete-newest-after-sort",
+      "task": "Delete the newest note",
+      "kind": "delete_newest_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_notdate",
+        "s_sort_u_date",
+        "s_sort_r_date",
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_selection"
+    },
+    {
+      "id": "move-01",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_folder_source"
+    },
+    {
+      "id": "move-02",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source"
+      ],
+      "options": [
+        "finish",
+        "s_selection"
+      ],
+      "expected": "s_selection"
+    },
+    {
+      "id": "move-03",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source",
+        "s_selection"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm",
+        "s_rename_dialog",
+        "s_selection_more"
+      ],
+      "expected": "s_selection_more"
+    },
+    {
+      "id": "move-04",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source",
+        "s_selection",
+        "s_selection_more"
+      ],
+      "options": [
+        "finish",
+        "s_move_picker",
+        "s_selection_all"
+      ],
+      "expected": "s_move_picker"
+    },
+    {
+      "id": "move-05",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source",
+        "s_selection",
+        "s_selection_more",
+        "s_move_picker"
+      ],
+      "options": [
+        "finish",
+        "s_move_done",
+        "s_move_picker_parent"
+      ],
+      "expected": "s_move_picker_parent"
+    },
+    {
+      "id": "move-06",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source",
+        "s_selection",
+        "s_selection_more",
+        "s_move_picker",
+        "s_move_picker_parent"
+      ],
+      "options": [
+        "finish",
+        "s_move_picker"
+      ],
+      "expected": "s_move_picker"
+    },
+    {
+      "id": "move-07",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source",
+        "s_selection",
+        "s_selection_more",
+        "s_move_picker",
+        "s_move_picker_parent",
+        "s_move_picker"
+      ],
+      "options": [
+        "finish",
+        "s_move_done",
+        "s_move_picker_parent"
+      ],
+      "expected": "s_move_done"
+    },
+    {
+      "id": "move-finish",
+      "task": "Move the note calm_river_final.md from DailyNotes to WorkProjects.",
+      "kind": "move_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_folder_source",
+        "s_selection",
+        "s_selection_more",
+        "s_move_picker",
+        "s_move_picker_parent",
+        "s_move_picker",
+        "s_move_done"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "merge-01",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_editor_file1"
+    },
+    {
+      "id": "merge-02",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "merge-03",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s_editor_file2"
+    },
+    {
+      "id": "merge-04",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "merge-05",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2",
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "merge-06",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2",
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s2_folder_name_set",
+        "s2_ready"
+      ],
+      "expected": "s2_ready"
+    },
+    {
+      "id": "merge-07",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2",
+        "s1",
+        "s2",
+        "s2_ready"
+      ],
+      "options": [
+        "finish",
+        "s_editor_clean"
+      ],
+      "expected": "s_editor_clean"
+    },
+    {
+      "id": "merge-08",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2",
+        "s1",
+        "s2",
+        "s2_ready",
+        "s_editor_clean"
+      ],
+      "options": [
+        "finish",
+        "s_editor_dirty_content",
+        "s_editor_dirty_footer",
+        "s_editor_dirty_header",
+        "s_editor_dirty_merge"
+      ],
+      "expected": "s_editor_dirty_merge"
+    },
+    {
+      "id": "merge-09",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2",
+        "s1",
+        "s2",
+        "s2_ready",
+        "s_editor_clean",
+        "s_editor_dirty_merge"
+      ],
+      "options": [
+        "finish",
+        "s_editor_saved_merge"
+      ],
+      "expected": "s_editor_saved_merge"
+    },
+    {
+      "id": "merge-finish",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_editor_file1",
+        "s1",
+        "s_editor_file2",
+        "s1",
+        "s2",
+        "s2_ready",
+        "s_editor_clean",
+        "s_editor_dirty_merge",
+        "s_editor_saved_merge"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "unsupported-home",
+      "task": "Play some music on Markor",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s_editor_clean",
+        "s_editor_file1",
+        "s_editor_file2",
+        "s_folder_source",
+        "s_selection",
+        "s_sort_u_notdate"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "wrong-screen-merge",
+      "task": "Merge the contents of films.md with books.md to a new note named books_films.md",
+      "kind": "merge_notes",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_sort_u_date"
+      ],
+      "options": [
+        "finish",
+        "s_sort_r_date"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "wrong-screen-delete",
+      "task": "Delete the note named film.md",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s_selection_all"
+      ],
+      "options": [
+        "finish",
+        "s_delete_confirm"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}

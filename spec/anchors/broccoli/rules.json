@@ -1,0 +1,282 @@
+{
+  "name": "Broccoli - next-state rules",
+  "provenance": "Rules hand-written for the Broccoli app missions add_recipe and delete_recipe, anchored on graph.json captured from live uiautomator dumps of com.flauschcode.broccoli 1.4.7 on the connected test device (1080x2179). Flow add_recipe: s1 -> s2 (New Recipe) -> s3/s4 (title) -> s5/s6 (description) -> s7 (swipe) -> s8/s9 (servings) -> s10/s11 (preparation time) -> s12/s13 (ingredients) -> s14/s15 (directions) -> s16 (Save -> details, final). Flow delete_recipe: s1 -> s20 (Search) -> s21 (type the title) -> s16 (recipe card) -> s17 (More options) -> s18 (Delete) -> s19 (confirmation DELETE, approval-gated, final). Rules key on the mission kind (parsed by app.json) and progress state, never on the concrete recipe text. Probabilities are ILLUSTRATIVE: assigned by hand from the graph transition structure, not estimated from a held-out evaluation. 'finish' is the synthetic 'goal reached, stay' state. Multi-recipe payloads/title lists and ingredient-constraint deletion are not covered because the anchor grammar has no loops or arrays.",
+  "rules": [
+    {
+      "id": "r01-add-s2",
+      "decision": "s2",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.95,
+      "description": "add-recipe request at the recipe list -> tap New Recipe"
+    },
+    {
+      "id": "r02-add-s3",
+      "decision": "s3",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.95,
+      "description": "new recipe form open -> tap the Title field"
+    },
+    {
+      "id": "r03-add-s4",
+      "decision": "s4",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3",
+      "probability": 0.95,
+      "description": "Title field focused -> type the title"
+    },
+    {
+      "id": "r04-add-s5",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4",
+      "probability": 0.95,
+      "description": "title entered -> tap the Description field"
+    },
+    {
+      "id": "r05-add-s6",
+      "decision": "s6",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s5",
+      "probability": 0.95,
+      "description": "Description field focused -> type the description"
+    },
+    {
+      "id": "r06-add-s7",
+      "decision": "s7",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s6",
+      "probability": 0.95,
+      "description": "description entered -> swipe the form up to the lower fields"
+    },
+    {
+      "id": "r07-add-s8",
+      "decision": "s8",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7",
+      "probability": 0.95,
+      "description": "lower fields visible -> tap the Servings field"
+    },
+    {
+      "id": "r08-add-s9",
+      "decision": "s9",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.95,
+      "description": "Servings field focused -> type the servings"
+    },
+    {
+      "id": "r09-add-s10",
+      "decision": "s10",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s9",
+      "probability": 0.95,
+      "description": "servings entered -> tap the Time field"
+    },
+    {
+      "id": "r10-add-s11",
+      "decision": "s11",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s10",
+      "probability": 0.95,
+      "description": "Time field focused -> type the preparation time"
+    },
+    {
+      "id": "r11-add-s12",
+      "decision": "s12",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s11",
+      "probability": 0.95,
+      "description": "preparation time entered -> tap the Ingredients field"
+    },
+    {
+      "id": "r12-add-s13",
+      "decision": "s13",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s12",
+      "probability": 0.95,
+      "description": "Ingredients field focused -> type the ingredients"
+    },
+    {
+      "id": "r13-add-s14",
+      "decision": "s14",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s13",
+      "probability": 0.95,
+      "description": "ingredients entered -> tap the Directions field"
+    },
+    {
+      "id": "r14-add-s15",
+      "decision": "s15",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s14",
+      "probability": 0.95,
+      "description": "Directions field focused -> type the directions"
+    },
+    {
+      "id": "r15-add-s16",
+      "decision": "s16",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s15",
+      "probability": 0.95,
+      "description": "directions entered -> tap SAVE to save the recipe"
+    },
+    {
+      "id": "r16-add-saved-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s16",
+      "probability": 0.97,
+      "description": "recipe details screen shows the saved recipe -> goal reached"
+    },
+    {
+      "id": "r17-delete-open-search",
+      "decision": "s20",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.95,
+      "description": "delete-recipe request at the recipe list -> open the recipe search box"
+    },
+    {
+      "id": "r18-delete-type-title",
+      "decision": "s21",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s20",
+      "probability": 0.95,
+      "description": "search box focused -> type the recipe title to filter the list"
+    },
+    {
+      "id": "r19-delete-open-recipe",
+      "decision": "s16",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s21",
+      "probability": 0.95,
+      "description": "filtered results show the title -> tap its recipe card"
+    },
+    {
+      "id": "r20-delete-more-options",
+      "decision": "s17",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s16",
+      "probability": 0.95,
+      "description": "recipe details for the delete mission -> tap More options"
+    },
+    {
+      "id": "r21-delete-menu-delete",
+      "decision": "s18",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s17",
+      "probability": 0.95,
+      "description": "overflow menu open -> tap Delete"
+    },
+    {
+      "id": "r22-delete-confirm",
+      "decision": "s19",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s18",
+      "probability": 0.95,
+      "description": "confirmation dialog -> tap DELETE (approval-gated) and return to the list"
+    },
+    {
+      "id": "r23-delete-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "delete_recipe"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s19",
+      "probability": 0.97,
+      "description": "search results no longer list the deleted recipe -> goal reached"
+    }
+  ]
+}

@@ -64,8 +64,12 @@ object ScreenMatcher {
             "none_desc_prefix" -> nodes.none { n -> values.any { n.description.startsWith(it) } }
             "has_id" -> nodes.any { n -> values.any { n.id.endsWith(it) } }
             "none_id" -> nodes.none { n -> values.any { n.id.endsWith(it) } }
+            "enabled_id" -> nodes.any { n -> n.enabled && values.any { n.id.endsWith(it) } }
+            "disabled_id" -> nodes.any { n -> !n.enabled && values.any { n.id.endsWith(it) } }
             "checked_id" -> nodes.any { n -> n.checked && values.any { n.id.endsWith(it) } }
             "unchecked_id" -> nodes.any { n -> !n.checked && values.any { n.id.endsWith(it) } }
+            "checked_text" -> nodes.any { n -> n.checked && values.any { normalize(n.text) == normalize(it) } }
+            "unchecked_text" -> nodes.any { n -> !n.checked && values.any { normalize(n.text) == normalize(it) } }
             "focused_id" -> nodes.any { n -> n.focused && values.any { n.id.endsWith(it) } }
             "none_focused_id" -> nodes.none { n -> n.focused && values.any { n.id.endsWith(it) } }
             else -> false

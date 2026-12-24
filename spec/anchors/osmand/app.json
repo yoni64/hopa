@@ -1,0 +1,136 @@
+{
+  "name": "OsmAnd",
+  "package": "net.osmand",
+  "home_state": "s1",
+  "home_states": [
+    "s1"
+  ],
+  "strip_app_prefix": [
+    "open osmand and",
+    "open osmand to",
+    "open the osmand app and",
+    "open the osmand app to",
+    "launch osmand and",
+    "launch osmand to",
+    "launch the osmand app and",
+    "launch the osmand app to"
+  ],
+  "strip_app_suffix": [
+    "on osmand",
+    "in osmand",
+    "on the osmand app",
+    "in the osmand app",
+    "using osmand"
+  ],
+  "missions": [
+    {
+      "kind": "add_favorite",
+      "pattern": "^(?:please\\s+)?add\\s+(?:a\\s+)?favorite\\s+(?:location\\s+)?marker\\s+for\\s*(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add favorite"
+    },
+    {
+      "kind": "add_favorite",
+      "pattern": "^(?:please\\s+)?add\\s+(?:a\\s+)?favorite\\s+(?:for|at)\\s*(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add favorite"
+    },
+    {
+      "kind": "add_favorite",
+      "pattern": "^(?:please\\s+)?save\\s+(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s+as\\s+(?:a\\s+)?favorite\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add favorite"
+    },
+    {
+      "kind": "add_favorite",
+      "pattern": "^(?:please\\s+)?add\\s+(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s+to\\s+(?:my\\s+)?favorites?\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add favorite"
+    },
+    {
+      "kind": "add_favorite",
+      "pattern": "^(?:please\\s+)?(?:mark|star)\\s+(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s+as\\s+(?:a\\s+)?favorite\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add favorite"
+    },
+    {
+      "kind": "add_marker",
+      "pattern": "^(?:please\\s+)?add\\s+(?:a\\s+)?(?:(?:location|map)\\s+)?marker\\s+(?:for|at)\\s*(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add marker"
+    },
+    {
+      "kind": "add_marker",
+      "pattern": "^(?:please\\s+)?(?:put|place|drop)\\s+(?:a\\s+)?(?:(?:location|map)\\s+)?(?:marker|pin)\\s+(?:at|for|on)\\s*(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add marker"
+    },
+    {
+      "kind": "add_marker",
+      "pattern": "^(?:please\\s+)?mark\\s+(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s+on\\s+the\\s+map\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add marker"
+    },
+    {
+      "kind": "add_marker",
+      "pattern": "^(?:please\\s+)?add\\s+(?:a\\s+)?pin\\s+(?:at|for)\\s*(?P<location>(?:(?P<house>\\d+)[^A-Za-z\\n]*)?[^A-Za-z\\n]*(?P<keyword>[A-Za-z][A-Za-z'-]*)(?:[^\\n]*?(?P<number>\\d+))?[^\\n]*?)\\s*[.!]?\\s*$",
+      "fields": {
+        "location": "text"
+      },
+      "engine_task": "add marker"
+    }
+  ],
+  "task_mask": true,
+  "mask_vars": [
+    "location",
+    "keyword",
+    "house",
+    "number",
+    "query_text"
+  ],
+  "label_cues": {
+    "add_favorite": [
+      "favorite"
+    ],
+    "add_marker": [
+      "marker",
+      "map",
+      "pin"
+    ]
+  },
+  "kind_terminals": {
+    "add_favorite": [
+      "s7"
+    ],
+    "add_marker": [
+      "s5"
+    ]
+  },
+  "requires_typed": {
+    "add_favorite": "s3",
+    "add_marker": "s3"
+  },
+  "finish_states": [
+    "s5",
+    "s7"
+  ],
+  "out_of_scope_vars": {},
+  "error_texts": [],
+  "evidence_prefix": "osmand"
+}

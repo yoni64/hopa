@@ -1,0 +1,224 @@
+{
+  "name": "Contacts - next-state rules",
+  "provenance": "Hand-written from the live Google Contacts 4.94.17.1045479007 state graph on device class Xiaomi M2102J20SG (Android 12, 1080x2179). Rules key on the parsed mission kind and the current screen state, never on free-form prompt text or personal values. add_contact: home -> account chooser (or direct editor when the save location is remembered) -> collapsed Name -> BACK -> phone -> BACK -> Save approval (then done). new_contact_draft: home -> (chooser or direct editor) -> Show more -> First name -> Last name -> BACK -> phone -> BACK -> phone label dropdown -> requested label -> finish without tapping Save. The Save transition is approval-gated because creating a contact changes account data. Probabilities are ILLUSTRATIVE: assigned by hand from the graph transition structure, not estimated from a held-out evaluation. 'finish' is the synthetic 'goal reached, stay' state.",
+  "rules": [
+    {
+      "id": "r01-home-open-create",
+      "decision": "s2",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact",
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.95,
+      "description": "Contacts list: contact mission -> tap Create contact to open the save-location chooser"
+    },
+    {
+      "id": "r02-chooser-default-account",
+      "decision": "s3",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact",
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.95,
+      "description": "Save-location chooser -> pick the first option (Device & Google) to open the new-contact form"
+    },
+    {
+      "id": "r03-add-type-name",
+      "decision": "s4a",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3",
+      "probability": 0.96,
+      "description": "Blank collapsed form, add-contact mission -> type the full name into the Name field"
+    },
+    {
+      "id": "r03a-add-close-keyboard",
+      "decision": "s4b",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4a",
+      "probability": 0.95,
+      "description": "Name entered with keyboard open and phone off-screen -> press BACK to reveal the phone field"
+    },
+    {
+      "id": "r04-add-focus-phone",
+      "decision": "s8",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4b",
+      "probability": 0.95,
+      "description": "Name entered and phone visible with +972 -> tap the phone field"
+    },
+    {
+      "id": "r05-add-type-phone",
+      "decision": "s9",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.96,
+      "description": "Phone field focused with +972 -> replace it with the requested phone number"
+    },
+    {
+      "id": "r06-add-close-keyboard",
+      "decision": "s10",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s9",
+      "probability": 0.95,
+      "description": "Phone entered with keyboard open -> press BACK to reveal the filled form before asking approval"
+    },
+    {
+      "id": "r07-add-ask-save",
+      "decision": "s10",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_contact"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s10",
+      "probability": 0.97,
+      "description": "Filled new-contact form -> request approval to tap Save (the Save transition is approval-gated)"
+    },
+    {
+      "id": "r08-draft-show-more",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3",
+      "probability": 0.96,
+      "description": "Blank collapsed form, draft mission -> tap Show more to split First name and Last name"
+    },
+    {
+      "id": "r09-draft-type-first",
+      "decision": "s6",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s5",
+      "probability": 0.96,
+      "description": "Expanded blank form -> type the first name"
+    },
+    {
+      "id": "r10-draft-type-last",
+      "decision": "s7a",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s6",
+      "probability": 0.96,
+      "description": "First name entered -> type the last name"
+    },
+    {
+      "id": "r11a-draft-close-keyboard",
+      "decision": "s7b",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7a",
+      "probability": 0.95,
+      "description": "Names entered with keyboard open and phone off-screen -> press BACK to reveal the phone field"
+    },
+    {
+      "id": "r11-draft-focus-phone",
+      "decision": "s8",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7b",
+      "probability": 0.95,
+      "description": "Names entered, phone still +972 -> tap the phone field"
+    },
+    {
+      "id": "r12-draft-type-phone",
+      "decision": "s9",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.96,
+      "description": "Phone field focused with +972 -> replace it with the requested phone number"
+    },
+    {
+      "id": "r13-draft-close-keyboard",
+      "decision": "s10",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s9",
+      "probability": 0.95,
+      "description": "Phone entered with keyboard open -> press BACK to reveal the phone label row"
+    },
+    {
+      "id": "r14-draft-open-label",
+      "decision": "s11",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s10",
+      "probability": 0.96,
+      "description": "Phone entered and label row visible -> tap the Mobile label to open the label dropdown"
+    },
+    {
+      "id": "r15-draft-pick-label",
+      "decision": "s12",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s11",
+      "probability": 0.96,
+      "description": "Phone label dropdown open -> choose the requested phone label"
+    },
+    {
+      "id": "r16-draft-done-no-save",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_contact_draft"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s12",
+      "probability": 0.97,
+      "description": "Draft shows the requested first name, last name, phone and phone label and Save was never tapped -> goal reached"
+    }
+  ]
+}

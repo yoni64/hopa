@@ -1,0 +1,108 @@
+{
+  "name": "Contacts - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. The mission scenarios are add_contact ('Create a new contact for {name}. Their number is {number}.') and new_contact_draft ('Go to the new contact screen and enter the following details: First Name: {first}, Last Name: {last}, Phone: {phone}, Phone Label: {phone_label}. Do NOT hit save.'). status: OK (kind + vars must match), NEEDS_USER (ambiguous or invalid: ask the person), NEEDS_MODEL (no pattern covers it).",
+  "prompts": [
+    {
+      "prompt": "Create a new contact for Alice Johnson. Their number is +14155550123.",
+      "status": "OK",
+      "kind": "add_contact",
+      "vars": {
+        "name": "Alice Johnson",
+        "number": "+14155550123",
+        "phone": "+14155550123",
+        "phoneTail": "0123"
+      }
+    },
+    {
+      "prompt": "Open Contacts and create a new contact for Dana Lee. Their number is 555-123-4567.",
+      "status": "OK",
+      "kind": "add_contact",
+      "vars": {
+        "name": "Dana Lee",
+        "number": "555-123-4567",
+        "phone": "555-123-4567",
+        "phoneTail": "4567"
+      }
+    },
+    {
+      "prompt": "Create a new contact for Bob Smith. Their number is +972 50-123-4567 on Contacts",
+      "status": "OK",
+      "kind": "add_contact",
+      "vars": {
+        "name": "Bob Smith",
+        "number": "+972 50-123-4567",
+        "phone": "+972 50-123-4567",
+        "phoneTail": "4567"
+      }
+    },
+    {
+      "prompt": "Go to the new contact screen and enter the following details: First Name: Alice, Last Name: Johnson, Phone: 555-123-4567, Phone Label: Home. Do NOT hit save.",
+      "status": "OK",
+      "kind": "new_contact_draft",
+      "vars": {
+        "first": "Alice",
+        "last": "Johnson",
+        "phone": "555-123-4567",
+        "phoneTail": "4567",
+        "phone_label": "Home",
+        "phoneLabel": "Home"
+      }
+    },
+    {
+      "prompt": "Open Contacts and go to the new contact screen and enter the following details: First Name: Dana, Last Name: Lee, Phone: +14155550123, Phone Label: Work. Do NOT hit save.",
+      "status": "OK",
+      "kind": "new_contact_draft",
+      "vars": {
+        "first": "Dana",
+        "last": "Lee",
+        "phone": "+14155550123",
+        "phoneTail": "0123",
+        "phone_label": "Work",
+        "phoneLabel": "Work"
+      }
+    },
+    {
+      "prompt": "Go to the new contact screen and enter the following details: First Name: Alice, Last Name: Johnson, Phone: 555-123-4567, Phone Label: Mobile. Don't hit save.",
+      "status": "OK",
+      "kind": "new_contact_draft",
+      "vars": {
+        "first": "Alice",
+        "last": "Johnson",
+        "phone": "555-123-4567",
+        "phoneTail": "4567",
+        "phone_label": "Mobile",
+        "phoneLabel": "Mobile"
+      }
+    },
+    {
+      "prompt": "Go to the new contact screen and enter the following details: First Name: Alice, Last Name: Johnson, Phone: 555-123-4567, Phone Label: Custom. Do NOT hit save.",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Create a new contact for Alice Johnson.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the contact Alice Johnson.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Open Contacts and search for Alice Johnson.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Send a message to Alice Johnson.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

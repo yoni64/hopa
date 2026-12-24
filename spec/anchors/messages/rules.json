@@ -1,0 +1,263 @@
+{
+  "name": "Google Messages - next-state rules",
+  "provenance": "Hand-written from the live Google Messages state graph on device class Xiaomi M2102J20SG (Android 12 / API 31, 1080x2179). Rules key on the parsed mission kind and the current screen state, never on free-form prompt text or personal values. send_message: Home -> Start chat -> type recipient -> select suggestion -> Next -> conversation -> focus compose -> type message -> Send (outward, approval-gated by ActionExecutor, proven on s8). draft_message: the same path stops on s7 without tapping Send. read_last_message/open_conversation: Home -> Search messages -> type contact -> tap matching conversation row -> s5/s6; search results with no conversation match abstain. search_messages: Home -> Search messages -> type query -> results state; no results finishes NOT_FOUND. unread_messages: Home -> Search messages -> Unread category -> s13. new_chat: Home -> Start chat -> s2. Probabilities are ILLUSTRATIVE: assigned by hand from the graph transition structure, not estimated from a held-out evaluation. 'finish' is the synthetic 'goal reached, stay' state.",
+  "rules": [
+    {
+      "id": "r01-home-new-chat",
+      "decision": "s2",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message",
+        "draft_message",
+        "new_chat"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.96,
+      "description": "Home -> tap Start chat for send/draft missions and the new-chat mission"
+    },
+    {
+      "id": "r02-home-search",
+      "decision": "s9",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "read_last_message",
+        "open_conversation",
+        "search_messages",
+        "unread_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s1",
+      "probability": 0.96,
+      "description": "Home -> tap Search messages for read, open, search and unread missions"
+    },
+    {
+      "id": "r03-new-chat-type-recipient",
+      "decision": "s3",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message",
+        "draft_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.96,
+      "description": "New chat empty recipient field -> type the contact name or phone number"
+    },
+    {
+      "id": "r04-typed-select-recipient",
+      "decision": "s4",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message",
+        "draft_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s3",
+      "probability": 0.96,
+      "description": "Recipient suggestion row shown -> tap the suggestion to add the recipient chip"
+    },
+    {
+      "id": "r05-selected-next",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message",
+        "draft_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s4",
+      "probability": 0.96,
+      "description": "Recipient chip selected, Next shown -> tap Next to open the conversation composer"
+    },
+    {
+      "id": "r06-thread-focus-compose",
+      "decision": "s6",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message",
+        "draft_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s5",
+      "probability": 0.95,
+      "description": "Conversation with empty composer -> tap the message compose field"
+    },
+    {
+      "id": "r07-focused-type-message",
+      "decision": "s7",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message",
+        "draft_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s6",
+      "probability": 0.96,
+      "description": "Focused empty composer -> type the message as a draft"
+    },
+    {
+      "id": "r08-draft-send",
+      "decision": "s8",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7",
+      "probability": 0.97,
+      "description": "Draft typed in composer for send_message -> tap Send (outward; ActionExecutor approval card and s8 proof)"
+    },
+    {
+      "id": "r09-draft-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "draft_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s7",
+      "probability": 0.97,
+      "description": "Draft typed in composer for draft_message -> goal reached without tapping Send"
+    },
+    {
+      "id": "r10-thread-read-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "read_last_message",
+        "open_conversation"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s5",
+      "probability": 0.97,
+      "description": "Conversation open for read/open mission -> goal reached; collect_value reads the newest message bubble for read_last_message"
+    },
+    {
+      "id": "r10b-thread-focused-read-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "read_last_message",
+        "open_conversation"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s6",
+      "probability": 0.96,
+      "description": "Focused conversation composer for read/open mission -> goal reached without typing"
+    },
+    {
+      "id": "r11-sent-proof-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "send_message"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s8",
+      "probability": 0.98,
+      "description": "Sent bubble proof state on screen -> goal reached (policy also returns the state proof result)"
+    },
+    {
+      "id": "r12-search-empty-type-query",
+      "decision": "s10",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "read_last_message",
+        "open_conversation",
+        "search_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s9",
+      "probability": 0.96,
+      "description": "Search messages empty query -> type the contact/query into the focused search box"
+    },
+    {
+      "id": "r13-search-open-conversation",
+      "decision": "s5",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "read_last_message",
+        "open_conversation"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s10",
+      "probability": 0.96,
+      "description": "Search results have the matching conversation row -> tap it to open the thread"
+    },
+    {
+      "id": "r14-search-results-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "search_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s10",
+      "probability": 0.96,
+      "description": "Search results shown for search_messages -> goal reached"
+    },
+    {
+      "id": "r15-search-generic-results-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "search_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s11",
+      "probability": 0.95,
+      "description": "Generic search results shown for search_messages -> goal reached"
+    },
+    {
+      "id": "r16-search-no-results-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "read_last_message",
+        "open_conversation",
+        "search_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s12",
+      "probability": 0.98,
+      "description": "No results found -> finish with NOT_FOUND outcome"
+    },
+    {
+      "id": "r17-search-empty-unread",
+      "decision": "s13",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "unread_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s9",
+      "probability": 0.96,
+      "description": "Search messages empty query -> tap the Unread category"
+    },
+    {
+      "id": "r18-unread-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "unread_messages"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s13",
+      "probability": 0.97,
+      "description": "Unread filtered conversation list shown -> goal reached"
+    },
+    {
+      "id": "r19-new-chat-done",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "new_chat"
+      ],
+      "progress_kind": "last_call",
+      "progress_value": "s2",
+      "probability": 0.97,
+      "description": "New chat screen open with focused recipient field -> goal reached"
+    }
+  ]
+}

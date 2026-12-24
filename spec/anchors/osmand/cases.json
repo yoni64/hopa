@@ -1,0 +1,307 @@
+{
+  "name": "OsmAnd - next-state cases",
+  "provenance": "Case inputs follow the OsmAnd mission templates in app.json: 'Add a favorite location marker for Haharash 4 Hod Hasharon' (add_favorite) and 'Add a location marker for Haharash 4 Hod Hasharon' (add_marker). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress state, never on concrete location values. The refined street-search path (s3 -> s3b -> s4) and the stale-results path (s3b -> s3) are both covered. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-add-favorite-home-open-search",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "finish"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c02-add-favorite-search-type-location",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "s3",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c03-add-favorite-results-open-place",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "s4",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c04-add-favorite-place-add-star",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "s6",
+        "finish"
+      ],
+      "expected": "s6"
+    },
+    {
+      "id": "c05-add-favorite-editor-save",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "options": [
+        "s7",
+        "finish"
+      ],
+      "expected": "s7"
+    },
+    {
+      "id": "c06-add-favorite-saved-finish",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c07-add-favorite-refined-street-open-place",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s3b"
+      ],
+      "options": [
+        "s3",
+        "s4",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c08-add-favorite-stale-results-retype",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3b"
+      ],
+      "options": [
+        "s3",
+        "s4",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c09-add-marker-home-open-search",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "finish"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c10-add-marker-search-type-location",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "s3",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c11-add-marker-results-open-place",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "s4",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c12-add-marker-place-tap-marker",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "s6",
+        "finish"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c13-add-marker-active-finish",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c14-add-marker-refined-street-open-place",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s3b"
+      ],
+      "options": [
+        "s3",
+        "s4",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c15-unknown-mission-abstains",
+      "task": "Navigate to Tel Aviv",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c16-add-favorite-does-not-finish-on-marker",
+      "task": "Add a favorite location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_favorite",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c17-add-marker-does-not-finish-on-favorite",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c18-add-marker-in-favorite-editor-abstains",
+      "task": "Add a location marker for Haharash 4 Hod Hasharon",
+      "kind": "add_marker",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "options": [
+        "s7",
+        "finish"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}

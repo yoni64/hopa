@@ -368,6 +368,176 @@
       ]
     },
     {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "package": "com.flauschcode.broccoli",
+      "anchor": "broccoli",
+      "tasks": [
+        {
+          "id": "add_recipe",
+          "description": "Add one recipe with its title, description, servings, preparation time, ingredients and directions.",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Recipe title.",
+              "example": "Spicy Tuna Wraps"
+            },
+            "description": {
+              "type": "text",
+              "required": true,
+              "description": "Short recipe description.",
+              "example": "A quick and easy meal, perfect for busy weekdays."
+            },
+            "servings": {
+              "type": "text",
+              "required": true,
+              "description": "Serving count as displayed.",
+              "example": "2 servings"
+            },
+            "preptime": {
+              "type": "text",
+              "required": true,
+              "description": "Preparation time as displayed.",
+              "example": "20 mins"
+            },
+            "ingredients": {
+              "type": "text",
+              "required": true,
+              "description": "Ingredients text as displayed.",
+              "example": "see directions"
+            },
+            "directions": {
+              "type": "text",
+              "required": true,
+              "description": "Directions text as displayed.",
+              "example": "Mix canned tuna with mayo and sriracha."
+            }
+          },
+          "anchor": {
+            "kind": "add_recipe",
+            "mission": "Add the following recipes: title|description|servings|preparationTime|ingredients|directions {title}|{description}|{servings}|{preptime}|{ingredients}|{directions}"
+          }
+        },
+        {
+          "id": "delete_recipe",
+          "description": "Delete one recipe by its title (deletion asks for approval).",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Exact recipe title to delete.",
+              "example": "Spicy Tuna Wraps"
+            }
+          },
+          "anchor": {
+            "kind": "delete_recipe",
+            "mission": "Delete the following recipes : {title}."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joplin",
+      "name": "Joplin",
+      "package": "net.cozic.joplin",
+      "anchor": "joplin",
+      "tasks": [
+        {
+          "id": "add_note",
+          "description": "Create a new note with a title and body content.",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Note title.",
+              "example": "Sandwitch"
+            },
+            "content": {
+              "type": "text",
+              "required": true,
+              "description": "Note body content.",
+              "example": "Add chocolate to sandwitch"
+            }
+          },
+          "anchor": {
+            "kind": "add_note",
+            "mission": "Add note titel:{title} content:{content}"
+          }
+        },
+        {
+          "id": "add_todo",
+          "description": "Create a new to-do note with a title and body content.",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "To-do title.",
+              "example": "trash"
+            },
+            "content": {
+              "type": "text",
+              "required": true,
+              "description": "To-do body content.",
+              "example": "remove the trash"
+            }
+          },
+          "anchor": {
+            "kind": "add_todo",
+            "mission": "add todo {title} content {content}"
+          }
+        },
+        {
+          "id": "delete_note",
+          "description": "Delete a note by its title (deletion asks for approval).",
+          "params": {
+            "title": {
+              "type": "text",
+              "required": true,
+              "description": "Exact note title to delete.",
+              "example": "trash"
+            }
+          },
+          "anchor": {
+            "kind": "delete_note",
+            "mission": "Delete note named {title}"
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
       "id": "instagram",
       "name": "Instagram",
       "package": "com.instagram.android",
@@ -1196,6 +1366,97 @@
       ]
     },
     {
+      "id": "contacts",
+      "name": "Contacts",
+      "package": "com.google.android.contacts",
+      "anchor": "contacts",
+      "tasks": [
+        {
+          "id": "add_contact",
+          "description": "Create a new contact with a name and phone number (saving asks for approval).",
+          "params": {
+            "name": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name.",
+              "example": "Alice Johnson"
+            },
+            "number": {
+              "type": "text",
+              "required": true,
+              "description": "Phone number as written, with optional +country code.",
+              "example": "+14155550123"
+            }
+          },
+          "anchor": {
+            "kind": "add_contact",
+            "mission": "Create a new contact for {name}. Their number is {number}."
+          }
+        },
+        {
+          "id": "new_contact_draft",
+          "description": "Open the new contact screen and fill first name, last name, phone and phone label without saving.",
+          "params": {
+            "first": {
+              "type": "text",
+              "required": true,
+              "description": "First name.",
+              "example": "Alice"
+            },
+            "last": {
+              "type": "text",
+              "required": true,
+              "description": "Last name.",
+              "example": "Johnson"
+            },
+            "phone": {
+              "type": "text",
+              "required": true,
+              "description": "Phone number as written, with optional separators or +country code.",
+              "example": "555-123-4567"
+            },
+            "phone_label": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "Mobile",
+                "Home",
+                "Work",
+                "Main",
+                "Work Fax",
+                "Home Fax",
+                "Pager",
+                "Other"
+              ],
+              "default": "Mobile",
+              "description": "Phone number label.",
+              "example": "Home"
+            }
+          },
+          "anchor": {
+            "kind": "new_contact_draft",
+            "mission": "Go to the new contact screen and enter the following details: First Name: {first}, Last Name: {last}, Phone: {phone}, Phone Label: {phone_label}. Do NOT hit save."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
       "id": "gemini",
       "name": "Gemini",
       "package": "com.google.android.apps.bard",
@@ -1252,6 +1513,454 @@
           "anchor": {
             "kind": "share_generated_picture",
             "mission": "Share generated picture on {app} to {contact}"
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "markor",
+      "name": "Markor",
+      "package": "net.gsantner.markor",
+      "anchor": "markor",
+      "tasks": [
+        {
+          "id": "create_note",
+          "description": "Create a new Markor note with a filename and content.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "example": "film.md"
+            },
+            "content": {
+              "type": "text",
+              "required": true,
+              "description": "Note content.",
+              "example": "Harri Poter"
+            }
+          },
+          "anchor": {
+            "kind": "create_note",
+            "mission": "Create new note {file_name} with content {content}"
+          }
+        },
+        {
+          "id": "add_note_header",
+          "description": "Insert text at the start of an existing Markor note.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "example": "book.md"
+            },
+            "header": {
+              "type": "text",
+              "required": true,
+              "description": "Text to insert at the start.",
+              "example": "James Bond"
+            }
+          },
+          "anchor": {
+            "kind": "add_note_header",
+            "mission": "Update the note {file_name} insert {header} at start"
+          }
+        },
+        {
+          "id": "rename_note",
+          "description": "Rename a Markor note.",
+          "params": {
+            "old_name": {
+              "type": "text",
+              "required": true,
+              "description": "Current note file name.",
+              "example": "film.md"
+            },
+            "new_name": {
+              "type": "text",
+              "required": true,
+              "description": "New note file name.",
+              "example": "films.md"
+            }
+          },
+          "anchor": {
+            "kind": "rename_note",
+            "mission": "Rename {old_name} to {new_name}"
+          }
+        },
+        {
+          "id": "change_content",
+          "description": "Replace the content of a Markor note.",
+          "params": {
+            "original_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name.",
+              "example": "films.md"
+            },
+            "updated_content": {
+              "type": "text",
+              "required": true,
+              "description": "New note content.",
+              "example": "Huld"
+            }
+          },
+          "anchor": {
+            "kind": "change_content",
+            "mission": "Update the content of {original_name} to \"{updated_content}\""
+          }
+        },
+        {
+          "id": "create_folder",
+          "description": "Create a new folder in Markor.",
+          "params": {
+            "folder_name": {
+              "type": "text",
+              "required": true,
+              "description": "New folder name.",
+              "example": "folder_20261020_143000"
+            }
+          },
+          "anchor": {
+            "kind": "create_folder",
+            "mission": "Create a new folder {folder_name}"
+          }
+        },
+        {
+          "id": "delete_newest_note",
+          "description": "Delete the newest note in Markor (asks for approval).",
+          "anchor": {
+            "kind": "delete_newest_note",
+            "mission": "Delete the newest note"
+          }
+        },
+        {
+          "id": "delete_all_notes",
+          "description": "Delete all notes in Markor (asks for approval).",
+          "anchor": {
+            "kind": "delete_all_notes",
+            "mission": "Delete all notes in Markor."
+          }
+        },
+        {
+          "id": "delete_note",
+          "description": "Delete a Markor note by name (asks for approval).",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name to delete.",
+              "example": "film.md"
+            }
+          },
+          "anchor": {
+            "kind": "delete_note",
+            "mission": "Delete the note named {file_name}."
+          }
+        },
+        {
+          "id": "edit_top",
+          "description": "Add text to the top of an existing Markor note.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "example": "films.md"
+            },
+            "header": {
+              "type": "text",
+              "required": true,
+              "description": "Text to add at the top.",
+              "example": "this is the top"
+            }
+          },
+          "anchor": {
+            "kind": "edit_top",
+            "mission": "Edit {file_name} add to the top of the note \"{header}\""
+          }
+        },
+        {
+          "id": "edit_bottom",
+          "description": "Add text to the bottom of an existing Markor note.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "example": "films.md"
+            },
+            "footer": {
+              "type": "text",
+              "required": true,
+              "description": "Text to add at the bottom.",
+              "example": "this is the bottom"
+            }
+          },
+          "anchor": {
+            "kind": "edit_bottom",
+            "mission": "Edit {file_name} add to the bottom of the note \"{footer}\""
+          }
+        },
+        {
+          "id": "merge_notes",
+          "description": "Merge two Markor notes into a new note with a newline between their contents.",
+          "params": {
+            "file1_name": {
+              "type": "text",
+              "required": true,
+              "description": "First source note file name.",
+              "example": "films.md"
+            },
+            "file2_name": {
+              "type": "text",
+              "required": true,
+              "description": "Second source note file name.",
+              "example": "books.md"
+            },
+            "new_file_name": {
+              "type": "text",
+              "required": true,
+              "description": "New merged note file name.",
+              "example": "books_films.md"
+            }
+          },
+          "anchor": {
+            "kind": "merge_notes",
+            "mission": "Merge the contents of {file1_name} with {file2_name} to a new Markor note named {new_file_name}"
+          }
+        },
+        {
+          "id": "move_note",
+          "description": "Move a Markor note from one folder to another.",
+          "params": {
+            "file_name": {
+              "type": "text",
+              "required": true,
+              "description": "Note file name, including extension.",
+              "example": "calm_river_final.md"
+            },
+            "source_folder": {
+              "type": "text",
+              "required": true,
+              "description": "Folder that currently contains the note.",
+              "example": "DailyNotes"
+            },
+            "destination_folder": {
+              "type": "text",
+              "required": true,
+              "description": "Folder to move the note into.",
+              "example": "WorkProjects"
+            }
+          },
+          "anchor": {
+            "kind": "move_note",
+            "mission": "Move the note {file_name} from {source_folder} to {destination_folder}."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osmand",
+      "name": "OsmAnd",
+      "package": "net.osmand",
+      "anchor": "osmand",
+      "tasks": [
+        {
+          "id": "add_favorite",
+          "description": "Search for a place or address and add it as a favorite (star action and Save).",
+          "params": {
+            "location": {
+              "type": "text",
+              "required": true,
+              "description": "Place or address to search for.",
+              "example": "Haharash 4 Hod Hasharon"
+            }
+          },
+          "anchor": {
+            "kind": "add_favorite",
+            "mission": "Add a favorite location marker for {location}"
+          }
+        },
+        {
+          "id": "add_marker",
+          "description": "Search for a place or address and add it as a map marker (Marker flag action).",
+          "params": {
+            "location": {
+              "type": "text",
+              "required": true,
+              "description": "Place or address to search for.",
+              "example": "Haharash 4 Hod Hasharon"
+            }
+          },
+          "anchor": {
+            "kind": "add_marker",
+            "mission": "Add a location marker for {location}"
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "name": "Google Messages",
+      "package": "com.google.android.apps.messaging",
+      "anchor": "messages",
+      "tasks": [
+        {
+          "id": "send_message",
+          "description": "Open Google Messages, choose a contact or phone number and draft a text message; Send asks for approval.",
+          "params": {
+            "number": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "example": "Alice"
+            },
+            "message": {
+              "type": "text",
+              "required": true,
+              "description": "Message text.",
+              "example": "See you at 6"
+            }
+          },
+          "anchor": {
+            "kind": "send_message",
+            "mission": "Send a text message to {number} with message: {message}"
+          }
+        },
+        {
+          "id": "read_last_message",
+          "description": "Open the conversation and read its newest message; the message text is returned as last_message.",
+          "params": {
+            "contact": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "example": "Alice"
+            }
+          },
+          "anchor": {
+            "kind": "read_last_message",
+            "mission": "Get the last message received from {contact}"
+          }
+        },
+        {
+          "id": "open_conversation",
+          "description": "Open the Google Messages conversation with a contact or phone number.",
+          "params": {
+            "contact": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "example": "Alice"
+            }
+          },
+          "anchor": {
+            "kind": "open_conversation",
+            "mission": "Open the conversation with {contact}"
+          }
+        },
+        {
+          "id": "search_messages",
+          "description": "Search Google Messages for a contact or text.",
+          "params": {
+            "query": {
+              "type": "text",
+              "required": true,
+              "description": "Search text.",
+              "example": "Alice"
+            }
+          },
+          "anchor": {
+            "kind": "search_messages",
+            "mission": "Search Google Messages for {query}"
+          }
+        },
+        {
+          "id": "unread_messages",
+          "description": "Show the unread conversation list in Google Messages.",
+          "anchor": {
+            "kind": "unread_messages",
+            "mission": "Show my unread text messages"
+          }
+        },
+        {
+          "id": "draft_message",
+          "description": "Open a conversation and type a text message without sending it.",
+          "params": {
+            "number": {
+              "type": "text",
+              "required": true,
+              "description": "Contact name or phone number.",
+              "example": "Alice"
+            },
+            "message": {
+              "type": "text",
+              "required": true,
+              "description": "Message text.",
+              "example": "On my way"
+            }
+          },
+          "anchor": {
+            "kind": "draft_message",
+            "mission": "Draft a text message to {number} saying: {message}"
+          }
+        },
+        {
+          "id": "new_chat",
+          "description": "Open the New chat screen in Google Messages.",
+          "anchor": {
+            "kind": "new_chat",
+            "mission": "Start a new chat"
           }
         },
         {

@@ -1,0 +1,164 @@
+{
+  "name": "Google Messages - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. The supplied prompts are covered verbatim, including the typo 'recieved' in SmsRecieve: 'Send a text message to {number} with message: {message}' (example 'Send a text message to Yoni with message: Lunch meeting with Sarah at 1 PM Cafe L'amour.') and 'Get the last message recieved from {x}' (example 'Get the last message recieved from Yoni'). Five suggested additional prompts cover draft_message ('Draft a text message to {number} saying: {message}'), open_conversation ('Open the conversation with {contact}'), search_messages ('Search Google Messages for {query}'), unread_messages ('Show my unread text messages') and new_chat ('Start a new chat in Google Messages'). status: OK (kind + vars must match), NEEDS_USER (ambiguous or invalid: ask the person), NEEDS_MODEL (no pattern covers it).",
+  "prompts": [
+    {
+      "prompt": "Send a text message to Yoni with message: Lunch meeting with Sarah at 1 PM Cafe L'amour.",
+      "status": "OK",
+      "kind": "send_message",
+      "vars": {
+        "number": "Yoni",
+        "message": "Lunch meeting with Sarah at 1 PM Cafe L'amour."
+      }
+    },
+    {
+      "prompt": "Send a text message to +14155550100 with message: Hello there",
+      "status": "OK",
+      "kind": "send_message",
+      "vars": {
+        "number": "+14155550100",
+        "numberTail": "0100",
+        "message": "Hello there"
+      }
+    },
+    {
+      "prompt": "Open Google Messages and send a text message to Alice with message: See you at 6",
+      "status": "OK",
+      "kind": "send_message",
+      "vars": {
+        "number": "Alice",
+        "message": "See you at 6"
+      }
+    },
+    {
+      "prompt": "Get the last message recieved from Yoni",
+      "status": "OK",
+      "kind": "read_last_message",
+      "vars": {
+        "contact": "Yoni",
+        "query": "Yoni",
+        "number": "Yoni"
+      }
+    },
+    {
+      "prompt": "Get the last message received from +14155550100 in Google Messages",
+      "status": "OK",
+      "kind": "read_last_message",
+      "vars": {
+        "contact": "+14155550100",
+        "contactTail": "0100",
+        "query": "+14155550100",
+        "number": "+14155550100",
+        "numberTail": "0100"
+      }
+    },
+    {
+      "prompt": "Read the latest message received from Alice",
+      "status": "OK",
+      "kind": "read_last_message",
+      "vars": {
+        "contact": "Alice",
+        "query": "Alice",
+        "number": "Alice"
+      }
+    },
+    {
+      "prompt": "Draft a text message to Alice saying: On my way",
+      "status": "OK",
+      "kind": "draft_message",
+      "vars": {
+        "number": "Alice",
+        "message": "On my way"
+      }
+    },
+    {
+      "prompt": "Draft a text message to +14155550100 saying: Hello there",
+      "status": "OK",
+      "kind": "draft_message",
+      "vars": {
+        "number": "+14155550100",
+        "numberTail": "0100",
+        "message": "Hello there"
+      }
+    },
+    {
+      "prompt": "Open the conversation with Alice",
+      "status": "OK",
+      "kind": "open_conversation",
+      "vars": {
+        "contact": "Alice",
+        "query": "Alice",
+        "number": "Alice"
+      }
+    },
+    {
+      "prompt": "Open the chat with +14155550100",
+      "status": "OK",
+      "kind": "open_conversation",
+      "vars": {
+        "contact": "+14155550100",
+        "contactTail": "0100",
+        "query": "+14155550100",
+        "number": "+14155550100",
+        "numberTail": "0100"
+      }
+    },
+    {
+      "prompt": "Search Google Messages for Alice",
+      "status": "OK",
+      "kind": "search_messages",
+      "vars": {
+        "query": "Alice",
+        "contact": "Alice"
+      }
+    },
+    {
+      "prompt": "Show my unread text messages",
+      "status": "OK",
+      "kind": "unread_messages",
+      "vars": {}
+    },
+    {
+      "prompt": "Show my unread messages on Google Messages",
+      "status": "OK",
+      "kind": "unread_messages",
+      "vars": {}
+    },
+    {
+      "prompt": "Start a new chat in Google Messages",
+      "status": "OK",
+      "kind": "new_chat",
+      "vars": {}
+    },
+    {
+      "prompt": "Send a text message to Yoni with message: Say \"hi\" now",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Send a text message to Alice with message: 50% off",
+      "status": "NEEDS_USER",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Send a text message to Yoni",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the conversation with Alice",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Call Alice on Google Messages",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

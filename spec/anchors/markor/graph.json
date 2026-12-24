@@ -1,0 +1,1636 @@
+{
+  "meta": {
+    "app": "Markor",
+    "package": "net.gsantner.markor",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2179",
+    "sdk": "31",
+    "app_version": "2.14.1",
+    "states": "32",
+    "transitions": "41",
+    "task": "Create, rename, edit, merge, move, and delete Markor notes/folders; deleting is approval-gated",
+    "note": "Captured from live uiautomator dumps of net.gsantner.markor 2.14.1 on the connected test device (1080x2179). The root file list has toolbar title 'Markor'; subfolders show '> <folder>'. Rows expose opoc_filesystem_item__title and clickable opoc_filesystem_item__root. The new-file dialog has new_file_dialog__name (hint 'Title') and new_file_dialog__ext; OK opens the editor, FOLDER creates a folder. The editor's highlighting_editor holds the full note text and action_save is enabled only while there are unsaved changes. Selection mode long-press exposes Rename, Delete, and More options (Move, Select all). Delete opens a Confirm Delete dialog whose OK is approval-gated. Move opens a folder picker with '..', folder rows, and SELECT THIS FOLDER. Markor's one-time rating prompt was dismissed while capturing and is not represented. No personal data was captured.",
+    "generated_from": "live uiautomator dumps of net.gsantner.markor",
+    "templating": "${filename} is the full file name; ${stem}/${ext} its base name and extension; ${header}/${footer} are inserted at the top/bottom; ${content1}/${content2} are captured from the merge source editors; ${source}/${destination} are folder names; ${folder} is a new folder name.",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s1",
+      "label": "Markor root file list (home)",
+      "final": false,
+      "identify": {
+        "priority": 45,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Markor"
+          },
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__list"
+          },
+          {
+            "kind": "has_id",
+            "value": "fab_add_new_item"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_delete_selected_items"
+          },
+          {
+            "kind": "none_id",
+            "value": "new_file_dialog__name"
+          },
+          {
+            "kind": "none_id",
+            "value": "ui__filesystem_dialog__button_ok"
+          },
+          {
+            "kind": "none_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "android:id/content",
+          "net.gsantner.markor:id/toolbar",
+          "net.gsantner.markor:id/ui__filesystem_dialog__list",
+          "net.gsantner.markor:id/fab_add_new_item",
+          "net.gsantner.markor:id/bottom_navigation_bar"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2",
+          "op": "click",
+          "action": "ui.click(resource-id='net.gsantner.markor:id/fab_add_new_item')",
+          "target": "net.gsantner.markor:id/fab_add_new_item",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/fab_add_new_item",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_editor_clean",
+          "op": "click",
+          "action": "ui.click(text='${filename}')",
+          "target": "${filename}",
+          "find": {
+            "by": "text",
+            "value": "${filename}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_editor_file1",
+          "op": "click",
+          "action": "ui.click(text='${file1}')",
+          "target": "${file1}",
+          "find": {
+            "by": "text",
+            "value": "${file1}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_editor_file2",
+          "op": "click",
+          "action": "ui.click(text='${file2}')",
+          "target": "${file2}",
+          "find": {
+            "by": "text",
+            "value": "${file2}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_folder_source",
+          "op": "click",
+          "action": "ui.click(text='${source}')",
+          "target": "${source}",
+          "find": {
+            "by": "text",
+            "value": "${source}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_selection",
+          "op": "long_press",
+          "action": "ui.longPress(text='${filename}')",
+          "target": "${filename}",
+          "find": {
+            "by": "text",
+            "value": "${filename}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_selection",
+          "op": "long_press",
+          "action": "ui.longPress(text='${oldname}')",
+          "target": "${oldname}",
+          "find": {
+            "by": "text",
+            "value": "${oldname}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_selection",
+          "op": "long_press",
+          "action": "ui.longPress(desc='File ')",
+          "target": "File ",
+          "find": {
+            "by": "desc",
+            "value": "File ",
+            "match": "prefix",
+            "tap": "clickable_ancestor",
+            "child_index": 0
+          }
+        },
+        {
+          "to": "s_sort_u_notdate",
+          "op": "click",
+          "action": "ui.click(resource-id='net.gsantner.markor:id/action_sort')",
+          "target": "net.gsantner.markor:id/action_sort",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/action_sort",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Cold launch opens the root Markor folder (title 'Markor'); a subfolder shows '> <folder>' as the toolbar title.",
+        "Rows use opoc_filesystem_item__root; titles are opoc_filesystem_item__title and descriptions start with 'File ' or 'Folder '."
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Create new file or folder dialog (blank hint 'Title', ext '.md')",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__name"
+          },
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__ext"
+          },
+          {
+            "kind": "text",
+            "value": "FOLDER"
+          },
+          {
+            "kind": "text",
+            "value": "OK",
+            "id": "android:id/button1"
+          },
+          {
+            "kind": "text",
+            "value": "CANCEL",
+            "id": "android:id/button2"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.gsantner.markor:id/new_file_dialog__root",
+          "net.gsantner.markor:id/new_file_dialog__name",
+          "net.gsantner.markor:id/new_file_dialog__ext",
+          "net.gsantner.markor:id/button3",
+          "net.gsantner.markor:id/button1"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s2_ready",
+          "op": "set_text",
+          "action": "ui.type('${stem}')",
+          "target": "net.gsantner.markor:id/new_file_dialog__name",
+          "text": "${stem}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/new_file_dialog__name",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s2_folder_name_set",
+          "op": "set_text",
+          "action": "ui.type('${folder}')",
+          "target": "net.gsantner.markor:id/new_file_dialog__name",
+          "text": "${folder}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/new_file_dialog__name",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Name field is focused with hint 'Title'; ext defaults to '.md'; name format is '{{title}}'.",
+        "OK creates a Markdown note and opens it in the editor; FOLDER creates a folder without an extension."
+      ]
+    },
+    {
+      "id": "s2_name_set",
+      "label": "New-file dialog with the requested base name and a non-matching extension",
+      "final": false,
+      "identify": {
+        "priority": 94,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__name"
+          },
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__ext"
+          },
+          {
+            "kind": "text",
+            "value": "${stem}",
+            "id": "new_file_dialog__name"
+          },
+          {
+            "kind": "none_text",
+            "value": ".${ext}",
+            "id": "new_file_dialog__ext"
+          },
+          {
+            "kind": "text",
+            "value": "FOLDER"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s2_ready",
+          "op": "set_text",
+          "action": "ui.type('.${ext}')",
+          "target": "net.gsantner.markor:id/new_file_dialog__ext",
+          "text": ".${ext}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/new_file_dialog__ext",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Markor does not append a duplicate extension when the extension field matches the chosen type."
+      ]
+    },
+    {
+      "id": "s2_ready",
+      "label": "New-file dialog ready: base name '${stem}' and extension '.${ext}'",
+      "final": false,
+      "identify": {
+        "priority": 96,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__name"
+          },
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__ext"
+          },
+          {
+            "kind": "text",
+            "value": "${stem}",
+            "id": "new_file_dialog__name"
+          },
+          {
+            "kind": "text",
+            "value": ".${ext}",
+            "id": "new_file_dialog__ext"
+          },
+          {
+            "kind": "text",
+            "value": "FOLDER"
+          },
+          {
+            "kind": "text",
+            "value": "OK",
+            "id": "android:id/button1"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_editor_clean",
+          "op": "click",
+          "action": "ui.click(resource-id='android:id/button1')",
+          "target": "android:id/button1",
+          "find": {
+            "by": "resource-id",
+            "value": "android:id/button1",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Tapping OK creates the note and opens the blank editor."
+      ]
+    },
+    {
+      "id": "s2_folder_name_set",
+      "label": "New-folder dialog with the requested folder name typed",
+      "final": false,
+      "identify": {
+        "priority": 94,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__name"
+          },
+          {
+            "kind": "has_id",
+            "value": "new_file_dialog__ext"
+          },
+          {
+            "kind": "text",
+            "value": "${folder}",
+            "id": "new_file_dialog__name"
+          },
+          {
+            "kind": "text",
+            "value": "FOLDER"
+          },
+          {
+            "kind": "text",
+            "value": "OK",
+            "id": "android:id/button1"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_folder_created",
+          "op": "click",
+          "action": "ui.click(text='FOLDER')",
+          "target": "FOLDER",
+          "find": {
+            "by": "text",
+            "value": "FOLDER",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "FOLDER ignores the extension field and creates a folder in the current directory."
+      ]
+    },
+    {
+      "id": "s_folder_created",
+      "label": "Root list after creating folder '${folder}'",
+      "final": true,
+      "identify": {
+        "priority": 85,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Markor"
+          },
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__list"
+          },
+          {
+            "kind": "text",
+            "value": "${folder}",
+            "id": "opoc_filesystem_item__title"
+          },
+          {
+            "kind": "has_id",
+            "value": "fab_add_new_item"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_delete_selected_items"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_editor_clean",
+      "label": "Note editor, clean (Save disabled; blank new note or opened existing note)",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "has_id",
+            "value": "action_preview"
+          },
+          {
+            "kind": "none_id",
+            "value": "new_file_dialog__name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "net.gsantner.markor:id/toolbar",
+          "net.gsantner.markor:id/action_save",
+          "net.gsantner.markor:id/action_preview",
+          "net.gsantner.markor:id/document__fragment__edit__highlighting_editor"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_editor_dirty_content",
+          "op": "set_text",
+          "action": "ui.type('${content}')",
+          "target": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": "${content}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_editor_dirty_header",
+          "op": "set_text",
+          "action": "ui.type('${header}\\n')",
+          "target": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": "${header}\n",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "match": "exact"
+          },
+          "mode": "prepend"
+        },
+        {
+          "to": "s_editor_dirty_footer",
+          "op": "set_text",
+          "action": "ui.type('\\n${footer}')",
+          "target": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": "\n${footer}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "match": "exact"
+          },
+          "mode": "append"
+        },
+        {
+          "to": "s_editor_dirty_merge",
+          "op": "set_text",
+          "action": "ui.type('${content1}\\n${content2}')",
+          "target": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+          "text": "${content1}\n${content2}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "The editor is document__fragment__edit__highlighting_editor; action_save is enabled only while the note has unsaved changes.",
+        "The title bar shows the filename without its last extension; the body is a single EditText with the entire note content."
+      ]
+    },
+    {
+      "id": "s_editor_dirty_content",
+      "label": "Note editor dirty with the requested replacement content",
+      "final": false,
+      "identify": {
+        "priority": 64,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "enabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text",
+            "value": "${content}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_editor_saved_content",
+          "op": "click",
+          "action": "ui.click(desc='Save')",
+          "target": "Save",
+          "find": {
+            "by": "desc",
+            "value": "Save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_editor_dirty_header",
+      "label": "Note editor dirty after prepending the requested header",
+      "final": false,
+      "identify": {
+        "priority": 65,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "enabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${header}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_editor_saved_header",
+          "op": "click",
+          "action": "ui.click(desc='Save')",
+          "target": "Save",
+          "find": {
+            "by": "desc",
+            "value": "Save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_editor_dirty_footer",
+      "label": "Note editor dirty after appending the requested footer",
+      "final": false,
+      "identify": {
+        "priority": 65,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "enabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${footer}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_editor_saved_footer",
+          "op": "click",
+          "action": "ui.click(desc='Save')",
+          "target": "Save",
+          "find": {
+            "by": "desc",
+            "value": "Save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_editor_dirty_merge",
+      "label": "Note editor dirty with both source notes' contents",
+      "final": false,
+      "identify": {
+        "priority": 66,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "enabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${content1}",
+            "id": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${content2}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_editor_saved_merge",
+          "op": "click",
+          "action": "ui.click(desc='Save')",
+          "target": "Save",
+          "find": {
+            "by": "desc",
+            "value": "Save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_editor_saved_content",
+      "label": "Note editor saved with the requested content",
+      "final": true,
+      "identify": {
+        "priority": 100,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text",
+            "value": "${content}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_editor_saved_header",
+      "label": "Note editor saved with the requested header at the top",
+      "final": true,
+      "identify": {
+        "priority": 100,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${header}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_editor_saved_footer",
+      "label": "Note editor saved with the requested footer at the bottom",
+      "final": true,
+      "identify": {
+        "priority": 100,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${footer}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_editor_saved_merge",
+      "label": "Note editor saved with the merged contents of both notes",
+      "final": true,
+      "identify": {
+        "priority": 101,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${content1}",
+            "id": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "text_contains",
+            "value": "${content2}",
+            "id": "document__fragment__edit__highlighting_editor"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_editor_file1",
+      "label": "Existing note '${file1stem}' open in the clean editor (merge source 1)",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text",
+            "value": "${file1stem}"
+          },
+          {
+            "kind": "none_id",
+            "value": "new_file_dialog__name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "press",
+          "action": "ui.back()",
+          "target": "device Back",
+          "key": "BACK",
+          "capture": {
+            "content1": {
+              "by": "resource-id",
+              "value": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "match": "exact"
+            }
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_editor_file2",
+      "label": "Existing note '${file2stem}' open in the clean editor (merge source 2)",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "document__fragment__edit__highlighting_editor"
+          },
+          {
+            "kind": "disabled_id",
+            "value": "action_save"
+          },
+          {
+            "kind": "text",
+            "value": "${file2stem}"
+          },
+          {
+            "kind": "none_id",
+            "value": "new_file_dialog__name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "press",
+          "action": "ui.back()",
+          "target": "device Back",
+          "key": "BACK",
+          "capture": {
+            "content2": {
+              "by": "resource-id",
+              "value": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+              "match": "exact"
+            }
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_selection",
+      "label": "File list selection mode with one item selected",
+      "final": false,
+      "identify": {
+        "priority": 80,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "action_delete_selected_items"
+          },
+          {
+            "kind": "has_id",
+            "value": "action_rename_selected_item"
+          },
+          {
+            "kind": "has_id",
+            "value": "action_info_selected_item"
+          },
+          {
+            "kind": "has_id",
+            "value": "action_favourite"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_rename_dialog",
+          "op": "click",
+          "action": "ui.click(desc='Rename')",
+          "target": "Rename",
+          "find": {
+            "by": "desc",
+            "value": "Rename",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_delete_confirm",
+          "op": "click",
+          "action": "ui.click(desc='Delete')",
+          "target": "Delete",
+          "find": {
+            "by": "desc",
+            "value": "Delete",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_selection_more",
+          "op": "click",
+          "action": "ui.click(desc='More options')",
+          "target": "More options",
+          "find": {
+            "by": "desc",
+            "value": "More options",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_selection_all",
+      "label": "File list selection mode with all items selected",
+      "final": false,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "action_delete_selected_items"
+          },
+          {
+            "kind": "has_id",
+            "value": "action_favourite"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_rename_selected_item"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_info_selected_item"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_delete_confirm",
+          "op": "click",
+          "action": "ui.click(desc='Delete')",
+          "target": "Delete",
+          "find": {
+            "by": "desc",
+            "value": "Delete",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_selection_more",
+      "label": "Selection mode More options menu (Clipboard, Move, Copy, Share, Clear selection; Select all in the root list)",
+      "final": false,
+      "identify": {
+        "priority": 95,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Clipboard"
+          },
+          {
+            "kind": "text",
+            "value": "Move"
+          },
+          {
+            "kind": "text",
+            "value": "Copy"
+          },
+          {
+            "kind": "text",
+            "value": "Share"
+          },
+          {
+            "kind": "text",
+            "value": "Clear selection"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_move_picker",
+          "op": "click",
+          "action": "ui.click(text='Move')",
+          "target": "Move",
+          "find": {
+            "by": "text",
+            "value": "Move",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_selection_all",
+          "op": "click",
+          "action": "ui.click(text='Select all')",
+          "target": "Select all",
+          "find": {
+            "by": "text",
+            "value": "Select all",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_rename_dialog",
+      "label": "Rename dialog before the new name is entered",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Rename"
+          },
+          {
+            "kind": "has_id",
+            "value": "new_name"
+          },
+          {
+            "kind": "has_id",
+            "value": "android:id/button1"
+          },
+          {
+            "kind": "has_id",
+            "value": "android:id/button2"
+          },
+          {
+            "kind": "none_text",
+            "value": "${newname}",
+            "id": "new_name"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_rename_typed",
+          "op": "set_text",
+          "action": "ui.type('${newname}')",
+          "target": "net.gsantner.markor:id/new_name",
+          "text": "${newname}",
+          "find": {
+            "by": "resource-id",
+            "value": "net.gsantner.markor:id/new_name",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_rename_typed",
+      "label": "Rename dialog with the requested new name '${newname}' typed",
+      "final": false,
+      "identify": {
+        "priority": 94,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Rename"
+          },
+          {
+            "kind": "has_id",
+            "value": "new_name"
+          },
+          {
+            "kind": "text",
+            "value": "${newname}",
+            "id": "new_name"
+          },
+          {
+            "kind": "has_id",
+            "value": "android:id/button1"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_renamed",
+          "op": "click",
+          "action": "ui.click(resource-id='android:id/button1')",
+          "target": "android:id/button1",
+          "find": {
+            "by": "resource-id",
+            "value": "android:id/button1",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_renamed",
+      "label": "Root list after renaming '${oldname}' to '${newname}'",
+      "final": true,
+      "identify": {
+        "priority": 85,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Markor"
+          },
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__list"
+          },
+          {
+            "kind": "text",
+            "value": "${newname}",
+            "id": "opoc_filesystem_item__title"
+          },
+          {
+            "kind": "none_text",
+            "value": "${oldname}",
+            "id": "opoc_filesystem_item__title"
+          },
+          {
+            "kind": "has_id",
+            "value": "fab_add_new_item"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_delete_selected_items"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_delete_confirm",
+      "label": "Confirm Delete dialog listing the selected item(s)",
+      "final": false,
+      "identify": {
+        "priority": 95,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Confirm Delete"
+          },
+          {
+            "kind": "has_id",
+            "value": "message"
+          },
+          {
+            "kind": "has_id",
+            "value": "android:id/button1"
+          },
+          {
+            "kind": "has_id",
+            "value": "android:id/button2"
+          },
+          {
+            "kind": "text",
+            "value": "CANCEL"
+          },
+          {
+            "kind": "text",
+            "value": "OK"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(OK on 'Confirm Delete')",
+          "target": "OK button of the Confirm Delete dialog",
+          "find": {
+            "by": "resource-id",
+            "value": "android:id/button1",
+            "match": "exact"
+          },
+          "approval": true,
+          "then": "Done: deleted."
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_sort_u_notdate",
+      "label": "Sort by dialog: Date not selected, Reverse order unchecked",
+      "final": false,
+      "identify": {
+        "priority": 88,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Sort by"
+          },
+          {
+            "kind": "unchecked_text",
+            "value": "Date"
+          },
+          {
+            "kind": "unchecked_text",
+            "value": "Reverse order"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_sort_u_date",
+          "op": "click",
+          "action": "ui.click(text='Date')",
+          "target": "Date",
+          "find": {
+            "by": "text",
+            "value": "Date",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_sort_r_notdate",
+      "label": "Sort by dialog: Date not selected, Reverse order checked",
+      "final": false,
+      "identify": {
+        "priority": 89,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Sort by"
+          },
+          {
+            "kind": "unchecked_text",
+            "value": "Date"
+          },
+          {
+            "kind": "checked_text",
+            "value": "Reverse order"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_sort_r_date",
+          "op": "click",
+          "action": "ui.click(text='Date')",
+          "target": "Date",
+          "find": {
+            "by": "text",
+            "value": "Date",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_sort_u_date",
+      "label": "Sort by dialog: Date selected, Reverse order unchecked",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Sort by"
+          },
+          {
+            "kind": "checked_text",
+            "value": "Date"
+          },
+          {
+            "kind": "unchecked_text",
+            "value": "Reverse order"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_sort_r_date",
+          "op": "click",
+          "action": "ui.click(text='Reverse order')",
+          "target": "Reverse order",
+          "find": {
+            "by": "text",
+            "value": "Reverse order",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_sort_r_date",
+      "label": "Sort by dialog: Date selected, Reverse order checked",
+      "final": false,
+      "identify": {
+        "priority": 91,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Sort by"
+          },
+          {
+            "kind": "checked_text",
+            "value": "Date"
+          },
+          {
+            "kind": "checked_text",
+            "value": "Reverse order"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s1",
+          "op": "click",
+          "action": "ui.click(resource-id='android:id/button1')",
+          "target": "android:id/button1",
+          "find": {
+            "by": "resource-id",
+            "value": "android:id/button1",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_folder_source",
+      "label": "Source folder '${source}' list showing '${filename}'",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "> ${source}"
+          },
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__list"
+          },
+          {
+            "kind": "text",
+            "value": "${filename}",
+            "id": "opoc_filesystem_item__title"
+          },
+          {
+            "kind": "has_id",
+            "value": "fab_add_new_item"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_delete_selected_items"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_selection",
+          "op": "long_press",
+          "action": "ui.longPress(text='${filename}')",
+          "target": "${filename}",
+          "find": {
+            "by": "text",
+            "value": "${filename}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_move_done",
+      "label": "Source folder '${source}' after '${filename}' moved away",
+      "final": true,
+      "identify": {
+        "priority": 75,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "> ${source}"
+          },
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__list"
+          },
+          {
+            "kind": "none_text",
+            "value": "${filename}",
+            "id": "opoc_filesystem_item__title"
+          },
+          {
+            "kind": "has_id",
+            "value": "fab_add_new_item"
+          },
+          {
+            "kind": "none_id",
+            "value": "action_delete_selected_items"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [],
+      "explored": []
+    },
+    {
+      "id": "s_move_picker",
+      "label": "Move folder picker dialog (at the source folder or the chosen destination)",
+      "final": false,
+      "identify": {
+        "priority": 84,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__button_ok"
+          },
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__button_cancel"
+          },
+          {
+            "kind": "text",
+            "value": "Move"
+          },
+          {
+            "kind": "text",
+            "value": "SELECT THIS FOLDER"
+          },
+          {
+            "kind": "text",
+            "value": ".."
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_move_picker_parent",
+          "op": "click",
+          "action": "ui.click(text='..')",
+          "target": "..",
+          "find": {
+            "by": "text",
+            "value": "..",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        },
+        {
+          "to": "s_move_done",
+          "op": "click",
+          "action": "ui.click(text='SELECT THIS FOLDER')",
+          "target": "SELECT THIS FOLDER",
+          "find": {
+            "by": "text",
+            "value": "SELECT THIS FOLDER",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": []
+    },
+    {
+      "id": "s_move_picker_parent",
+      "label": "Move folder picker dialog at the Markor root, showing folder '${destination}'",
+      "final": false,
+      "identify": {
+        "priority": 90,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "ui__filesystem_dialog__button_ok"
+          },
+          {
+            "kind": "text",
+            "value": "Move"
+          },
+          {
+            "kind": "text",
+            "value": "SELECT THIS FOLDER"
+          },
+          {
+            "kind": "text",
+            "value": "${destination}",
+            "id": "opoc_filesystem_item__title"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": []
+      },
+      "transitions": [
+        {
+          "to": "s_move_picker",
+          "op": "click",
+          "action": "ui.click(text='${destination}')",
+          "target": "${destination}",
+          "find": {
+            "by": "text",
+            "value": "${destination}",
+            "match": "exact",
+            "tap": "clickable_ancestor",
+            "within_ids": [
+              "opoc_filesystem_item__title"
+            ]
+          }
+        }
+      ],
+      "explored": []
+    }
+  ]
+}

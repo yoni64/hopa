@@ -1,0 +1,629 @@
+{
+  "name": "Google Messages - next-state cases",
+  "provenance": "Case inputs follow the Google Messages mission templates in app.json ('Send a text message to {number} with message: {message}', 'Get the last message received from {contact}', 'Draft a text message to {number} saying: {message}', 'Open the conversation with {contact}', 'Search Google Messages for {query}', 'Show my unread text messages', 'Start a new chat'). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress state, never on concrete contact/phone/message values. Send is an outward transition gated by the executor's approval card and proven on s8; draft stops on s7 without sending; no results finishes via s12; read/open abstain on a non-matching generic results screen s11. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-send-home-start-chat",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c02-send-new-chat-type-recipient",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "s3",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c03-send-typed-select-recipient",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "s4",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c04-send-selected-next",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "finish"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c05-send-thread-focus-compose",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "s6",
+        "finish"
+      ],
+      "expected": "s6"
+    },
+    {
+      "id": "c06-send-focused-type-message",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "options": [
+        "s7",
+        "finish"
+      ],
+      "expected": "s7"
+    },
+    {
+      "id": "c07-send-draft-send-outward",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "s8",
+        "finish"
+      ],
+      "expected": "s8"
+    },
+    {
+      "id": "c08-send-sent-proof-done",
+      "task": "Send a text message to ${number} with message: ${message}",
+      "kind": "send_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c09-draft-home-start-chat",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c10-draft-new-chat-type-recipient",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "s3",
+        "finish"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c11-draft-typed-select-recipient",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "s4",
+        "finish"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c12-draft-selected-next",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "options": [
+        "s5",
+        "finish"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c13-draft-thread-focus-compose",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "s6",
+        "finish"
+      ],
+      "expected": "s6"
+    },
+    {
+      "id": "c14-draft-focused-type-message",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "options": [
+        "s7",
+        "finish"
+      ],
+      "expected": "s7"
+    },
+    {
+      "id": "c15-draft-done-without-send",
+      "task": "Draft a text message to ${number} saying: ${message}",
+      "kind": "draft_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "s8",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c16-new-chat-home-start-chat",
+      "task": "Start a new chat",
+      "kind": "new_chat",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c17-new-chat-done",
+      "task": "Start a new chat",
+      "kind": "new_chat",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "s3",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c18-read-home-open-search",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c19-read-search-type-contact",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9"
+      ],
+      "options": [
+        "s10",
+        "s13",
+        "finish"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c20-read-search-open-conversation",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "options": [
+        "s5",
+        "finish"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c21-read-thread-done",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10",
+        "s5"
+      ],
+      "options": [
+        "s6",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c22-read-thread-focused-done",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10",
+        "s5",
+        "s6"
+      ],
+      "options": [
+        "s7",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c23-read-no-results-done",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s12"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c24-read-generic-results-abstain",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s11"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c25-open-home-open-search",
+      "task": "Open the conversation with ${contact}",
+      "kind": "open_conversation",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c26-open-search-type-contact",
+      "task": "Open the conversation with ${contact}",
+      "kind": "open_conversation",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9"
+      ],
+      "options": [
+        "s10",
+        "s13",
+        "finish"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c27-open-search-open-conversation",
+      "task": "Open the conversation with ${contact}",
+      "kind": "open_conversation",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "options": [
+        "s5",
+        "finish"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c28-open-thread-done",
+      "task": "Open the conversation with ${contact}",
+      "kind": "open_conversation",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10",
+        "s5"
+      ],
+      "options": [
+        "s6",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c29-open-no-results-done",
+      "task": "Open the conversation with ${contact}",
+      "kind": "open_conversation",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s12"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c30-search-home-open-search",
+      "task": "Search Google Messages for ${query}",
+      "kind": "search_messages",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c31-search-type-query",
+      "task": "Search Google Messages for ${query}",
+      "kind": "search_messages",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9"
+      ],
+      "options": [
+        "s10",
+        "s13",
+        "finish"
+      ],
+      "expected": "s10"
+    },
+    {
+      "id": "c32-search-results-done",
+      "task": "Search Google Messages for ${query}",
+      "kind": "search_messages",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "options": [
+        "s5",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c33-search-generic-results-done",
+      "task": "Search Google Messages for ${query}",
+      "kind": "search_messages",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s11"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c34-search-no-results-done",
+      "task": "Search Google Messages for ${query}",
+      "kind": "search_messages",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s12"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c35-unread-home-open-search",
+      "task": "Show my unread text messages",
+      "kind": "unread_messages",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "s2",
+        "s9",
+        "finish"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c36-unread-open-category",
+      "task": "Show my unread text messages",
+      "kind": "unread_messages",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9"
+      ],
+      "options": [
+        "s10",
+        "s13",
+        "finish"
+      ],
+      "expected": "s13"
+    },
+    {
+      "id": "c37-unread-done",
+      "task": "Show my unread text messages",
+      "kind": "unread_messages",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s13"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c38-read-does-not-send-from-draft",
+      "task": "Get the last message received from ${contact}",
+      "kind": "read_last_message",
+      "question": "",
+      "calls": [
+        "s1",
+        "s9",
+        "s10",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "s8",
+        "finish"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "name": "Joplin - next-state cases",
+  "provenance": "Case inputs follow the Joplin mission templates in app.json: 'Add note titel:Sandwitch content:Add chocolate to sandwitch' (add_note), 'add todo trash content remove the trash' (add_todo) and 'Delete note named trash' (delete_note). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress state, never on concrete note values. The Delete action in the Actions menu is approval-gated and ends with a 'then' answer. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-add-note-home-open-sheet",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s8"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c02-add-note-sheet-new-note",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s3",
+        "s4"
+      ],
+      "expected": "s3"
+    },
+    {
+      "id": "c03-add-note-type-title",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "finish",
+        "s5"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c04-add-note-focus-body",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "options": [
+        "finish",
+        "s6"
+      ],
+      "expected": "s6"
+    },
+    {
+      "id": "c05-add-note-type-content",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "options": [
+        "finish",
+        "s7"
+      ],
+      "expected": "s7"
+    },
+    {
+      "id": "c06-add-note-stop-editing",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "finish",
+        "s8"
+      ],
+      "expected": "s8"
+    },
+    {
+      "id": "c07-add-note-saved-finish",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "options": [
+        "finish",
+        "s9"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c08-add-todo-home-open-sheet",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s8"
+      ],
+      "expected": "s2"
+    },
+    {
+      "id": "c09-add-todo-sheet-new-todo",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s3",
+        "s4"
+      ],
+      "expected": "s4"
+    },
+    {
+      "id": "c10-add-todo-type-title",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "options": [
+        "finish",
+        "s5"
+      ],
+      "expected": "s5"
+    },
+    {
+      "id": "c11-add-todo-focus-body",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "options": [
+        "finish",
+        "s6"
+      ],
+      "expected": "s6"
+    },
+    {
+      "id": "c12-add-todo-type-content",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "options": [
+        "finish",
+        "s7"
+      ],
+      "expected": "s7"
+    },
+    {
+      "id": "c13-add-todo-stop-editing",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "options": [
+        "finish",
+        "s8"
+      ],
+      "expected": "s8"
+    },
+    {
+      "id": "c14-add-todo-saved-finish",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "options": [
+        "finish",
+        "s9"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c15-delete-open-note",
+      "task": "Delete note named trash",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s8"
+      ],
+      "expected": "s8"
+    },
+    {
+      "id": "c16-delete-open-actions",
+      "task": "Delete note named trash",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s8"
+      ],
+      "options": [
+        "finish",
+        "s9"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c17-delete-tap-delete",
+      "task": "Delete note named trash",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s8",
+        "s9"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "s1"
+    },
+    {
+      "id": "c18-unsupported-mission-abstains",
+      "task": "Play some music on Joplin",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s1"
+      ],
+      "options": [
+        "finish",
+        "s2",
+        "s8"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c19-delete-on-add-sheet-abstains",
+      "task": "Delete note named trash",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2"
+      ],
+      "options": [
+        "finish",
+        "s3",
+        "s4"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c20-add-todo-in-note-editor-abstains",
+      "task": "add todo trash content remove the trash",
+      "kind": "add_todo",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "options": [
+        "finish",
+        "s5"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c21-add-note-in-actions-menu-abstains",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s8",
+        "s9"
+      ],
+      "options": [
+        "finish",
+        "s1"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c22-delete-in-editor-abstains",
+      "task": "Delete note named trash",
+      "kind": "delete_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s8",
+        "s9",
+        "s1",
+        "s8"
+      ],
+      "options": [
+        "finish",
+        "s9"
+      ],
+      "expected": "s9"
+    },
+    {
+      "id": "c23-add-note-does-not-finish-at-untyped-editor-title",
+      "task": "Add note titel:Sandwitch content:Add chocolate to sandwitch",
+      "kind": "add_note",
+      "question": "",
+      "calls": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "options": [
+        "finish",
+        "s6"
+      ],
+      "expected": "s6"
+    }
+  ]
+}
