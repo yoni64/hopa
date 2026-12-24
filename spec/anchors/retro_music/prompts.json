@@ -1,0 +1,173 @@
+{
+  "name": "Retro Music - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by AnchorFixturesTest and test_anchor_replay.py. Supplied mission shapes: create_playlist/create_playlist_one ('Create a playlist titled \"{playlist_name}\" with the following songs, in order: {names}', also with 'in Retro Music' and/or a trailing period), add_to_queue/add_to_queue_one ('Add the following songs, in order, {names} to my playing queue.'), playlist_duration ('Create a playlist in Retro Music titled \"{playlist_name}\" with a duration between {duration_min} and {duration_max} minutes using the provided songs.'). status: OK (kind + vars must match), NEEDS_MODEL (no pattern covers it). The create and queue shapes support one or three comma-separated songs; two songs and other counts are out of scope. The duration pattern captures durationmin/durationmax and supports ranges containing the fixed 12-song subset total 47:56 (bounds with lower <= 47 and upper >= 48 minutes); other ranges fall through to the model.",
+  "prompts": [
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours, Endless Summer, Whispering Wind",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "song1": "My Heart is Yours",
+        "song2": "Endless Summer",
+        "song3": "Whispering Wind"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours, Endless Summer, Whispering Wind.",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "song1": "My Heart is Yours",
+        "song2": "Endless Summer",
+        "song3": "Whispering Wind"
+      }
+    },
+    {
+      "prompt": "Create a playlist  titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours, Endless Summer, Whispering Wind",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "song1": "My Heart is Yours",
+        "song2": "Endless Summer",
+        "song3": "Whispering Wind"
+      }
+    },
+    {
+      "prompt": "Open Retro Music and create a playlist titled \"Road Trip\" with the following songs, in order: Bright Lights, City of Stars, Golden Days.",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "song1": "Bright Lights",
+        "song2": "City of Stars",
+        "song3": "Golden Days"
+      }
+    },
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours",
+      "status": "OK",
+      "kind": "create_playlist_one",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "song1": "My Heart is Yours"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours.",
+      "status": "OK",
+      "kind": "create_playlist_one",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "song1": "My Heart is Yours"
+      }
+    },
+    {
+      "prompt": "Open Retro Music and create a playlist titled \"Road Trip\" with the following songs, in order: Bright Lights.",
+      "status": "OK",
+      "kind": "create_playlist_one",
+      "vars": {
+        "playlist": "Road Trip",
+        "song1": "Bright Lights"
+      }
+    },
+    {
+      "prompt": "Add the following songs, in order, My Heart is Yours, Endless Summer, Whispering Wind to my playing queue",
+      "status": "OK",
+      "kind": "add_to_queue",
+      "vars": {
+        "song1": "My Heart is Yours",
+        "song2": "Endless Summer",
+        "song3": "Whispering Wind"
+      }
+    },
+    {
+      "prompt": "Add the following songs, in order, My Heart is Yours, Endless Summer, Whispering Wind to my playing queue.",
+      "status": "OK",
+      "kind": "add_to_queue",
+      "vars": {
+        "song1": "My Heart is Yours",
+        "song2": "Endless Summer",
+        "song3": "Whispering Wind"
+      }
+    },
+    {
+      "prompt": "Add the following songs, in order, My Heart is Yours to my playing queue",
+      "status": "OK",
+      "kind": "add_to_queue_one",
+      "vars": {
+        "song1": "My Heart is Yours"
+      }
+    },
+    {
+      "prompt": "Add the following songs, in order, My Heart is Yours to my playing queue.",
+      "status": "OK",
+      "kind": "add_to_queue_one",
+      "vars": {
+        "song1": "My Heart is Yours"
+      }
+    },
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with a duration between 45 and 50 minutes using the provided songs",
+      "status": "OK",
+      "kind": "playlist_duration",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "durationmin": "45",
+        "durationmax": "50"
+      }
+    },
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with a duration between 45 and 50 minutes using the provided songs.",
+      "status": "OK",
+      "kind": "playlist_duration",
+      "vars": {
+        "playlist": "Morning Vibes Playlist",
+        "durationmin": "45",
+        "durationmax": "50"
+      }
+    },
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Road Trip\" with a duration between 40 and 55 minutes using the provided songs.",
+      "status": "OK",
+      "kind": "playlist_duration",
+      "vars": {
+        "playlist": "Road Trip",
+        "durationmin": "40",
+        "durationmax": "55"
+      }
+    },
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with a duration between 20 and 25 minutes using the provided songs.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with a duration between 48 and 55 minutes using the provided songs.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Create a playlist titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours, Endless Summer.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add the following songs to my playing queue.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Play some music on Retro Music.",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

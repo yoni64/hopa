@@ -2773,6 +2773,253 @@
       ]
     },
     {
+      "id": "retro_music",
+      "name": "Retro Music",
+      "package": "code.name.monkey.retromusic",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_to_queue",
+          "description": "Add three songs in order to the playing queue.",
+          "fields": {
+            "song1": "text",
+            "song2": "text",
+            "song3": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add the following songs, in order, {names} to my playing queue."
+          ],
+          "examples": [
+            "Add the following songs, in order, My Heart is Yours, Endless Summer, Whispering Wind to my playing queue",
+            "Add the following songs, in order, My Heart is Yours, Endless Summer, Whispering Wind to my playing queue."
+          ]
+        },
+        {
+          "kind": "add_to_queue_one",
+          "description": "Add one song to the playing queue.",
+          "fields": {
+            "song1": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add the following songs, in order, {song} to my playing queue."
+          ],
+          "examples": [
+            "Add the following songs, in order, My Heart is Yours to my playing queue",
+            "Add the following songs, in order, My Heart is Yours to my playing queue."
+          ]
+        },
+        {
+          "kind": "create_playlist",
+          "description": "Create a playlist with three songs in order.",
+          "fields": {
+            "playlist": "text",
+            "song1": "text",
+            "song2": "text",
+            "song3": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a playlist in Retro Music titled \"{playlist_name}\" with the following songs, in order: {names}",
+            "Create a playlist titled \"{playlist_name}\" with the following songs, in order: {names}."
+          ],
+          "examples": [
+            "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours, Endless Summer, Whispering Wind",
+            "Create a playlist titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours, Endless Summer, Whispering Wind."
+          ]
+        },
+        {
+          "kind": "create_playlist_one",
+          "description": "Create a playlist with one song.",
+          "fields": {
+            "playlist": "text",
+            "song1": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a playlist in Retro Music titled \"{playlist_name}\" with the following songs, in order: {song}",
+            "Create a playlist titled \"{playlist_name}\" with the following songs, in order: {song}."
+          ],
+          "examples": [
+            "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours",
+            "Create a playlist titled \"Morning Vibes Playlist\" with the following songs, in order: My Heart is Yours."
+          ]
+        },
+        {
+          "kind": "playlist_duration",
+          "description": "Create a playlist whose total duration is between the requested minute bounds (the fixed 12-song subset is 47:56, so supported bounds include it).",
+          "fields": {
+            "playlist": "text",
+            "durationmin": "text",
+            "durationmax": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a playlist in Retro Music titled \"{playlist_name}\" with a duration between {duration_min} and {duration_max} minutes using the provided songs."
+          ],
+          "examples": [
+            "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with a duration between 45 and 50 minutes using the provided songs",
+            "Create a playlist in Retro Music titled \"Morning Vibes Playlist\" with a duration between 45 and 50 minutes using the provided songs."
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "create_playlist",
+          "description": "Create a playlist with three songs in order.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "values": [],
+              "default": "",
+              "example": "Morning Vibes Playlist"
+            },
+            "names": {
+              "type": "text",
+              "required": true,
+              "description": "Three comma-separated song titles, in playlist order.",
+              "values": [],
+              "default": "",
+              "example": "My Heart is Yours, Endless Summer, Whispering Wind"
+            }
+          }
+        },
+        {
+          "id": "create_playlist_one",
+          "description": "Create a playlist with one song.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "values": [],
+              "default": "",
+              "example": "Morning Vibes Playlist"
+            },
+            "song": {
+              "type": "text",
+              "required": true,
+              "description": "Song title to add.",
+              "values": [],
+              "default": "",
+              "example": "My Heart is Yours"
+            }
+          }
+        },
+        {
+          "id": "save_playlist",
+          "description": "Create a playlist with three songs in order (RetroSavePlaylist wording).",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "values": [],
+              "default": "",
+              "example": "Morning Vibes Playlist"
+            },
+            "names": {
+              "type": "text",
+              "required": true,
+              "description": "Three comma-separated song titles, in playlist order.",
+              "values": [],
+              "default": "",
+              "example": "My Heart is Yours, Endless Summer, Whispering Wind"
+            }
+          }
+        },
+        {
+          "id": "save_playlist_one",
+          "description": "Create a playlist with one song (RetroSavePlaylist wording).",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "values": [],
+              "default": "",
+              "example": "Morning Vibes Playlist"
+            },
+            "song": {
+              "type": "text",
+              "required": true,
+              "description": "Song title to add.",
+              "values": [],
+              "default": "",
+              "example": "My Heart is Yours"
+            }
+          }
+        },
+        {
+          "id": "playing_queue",
+          "description": "Add three songs in order to the playing queue.",
+          "params": {
+            "names": {
+              "type": "text",
+              "required": true,
+              "description": "Three comma-separated song titles, in queue order.",
+              "values": [],
+              "default": "",
+              "example": "My Heart is Yours, Endless Summer, Whispering Wind"
+            }
+          }
+        },
+        {
+          "id": "playing_queue_one",
+          "description": "Add one song to the playing queue.",
+          "params": {
+            "song": {
+              "type": "text",
+              "required": true,
+              "description": "Song title to add.",
+              "values": [],
+              "default": "",
+              "example": "My Heart is Yours"
+            }
+          }
+        },
+        {
+          "id": "playlist_duration",
+          "description": "Create a playlist whose total duration is between the requested minute bounds (the fixed 12-song subset is 47:56, so supported bounds include it).",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "values": [],
+              "default": "",
+              "example": "Morning Vibes Playlist"
+            },
+            "duration_min": {
+              "type": "text",
+              "required": true,
+              "description": "Lower bound of the playlist duration in minutes (0-47 for the fixed 12-song subset).",
+              "values": [],
+              "default": "",
+              "example": "45"
+            },
+            "duration_max": {
+              "type": "text",
+              "required": true,
+              "description": "Upper bound of the playlist duration in minutes (at least 48 for the fixed 12-song subset).",
+              "values": [],
+              "default": "",
+              "example": "50"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "whatsapp",
       "name": "WhatsApp",
       "package": "com.whatsapp",

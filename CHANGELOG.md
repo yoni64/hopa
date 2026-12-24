@@ -2,6 +2,29 @@
 
 ## Unreleased - app
 
+- The Retro Music anchor (`code.name.monkey.retromusic`, Retro Music 7.0.3)
+  creates a playlist with one or three songs in order (searching each song,
+  using the song overflow menu's Add to playlist and New playlist dialog, then
+  adding further songs to the created playlist), adds one or three songs in
+  order to the playing queue (search, overflow Add to playing queue, then the
+  Now Playing queue), and creates a playlist for requested minute bounds by
+  selecting the fixed 12-song library subset Bright Lights through Heartbeat
+  Away (47:56) in multi-select order. The duration pattern captures
+  `durationmin`/`durationmax` as parameters, the `retro_music.playlist_duration`
+  task takes `duration_min`/`duration_max`, and bounds whose range contains
+  47:56 are accepted while other ranges fall through to the model. The Songs
+  list scroll bands recover the top of the library, stale restored search
+  screens are closed before a mission starts (including the duration flow), the
+  multi-select action bar and dialogs drive playlist creation, and the playlist
+  detail, playing queue and playlist grid tile are the declared final proof
+  states. The single-app task catalog exposes `retro_music.create_playlist`,
+  `retro_music.create_playlist_one`, `retro_music.save_playlist`,
+  `retro_music.save_playlist_one`, `retro_music.playing_queue`,
+  `retro_music.playing_queue_one` and `retro_music.playlist_duration`, and the
+  capability manifest is regenerated. Verified with the three- and one-song
+  RetroCreatePlaylist, RetroPlayingQueue, RetroSavePlaylist and the
+  RetroPlaylistDuration prompt with 45-50 and 40-55 minute bounds on the
+  connected device.
 - The Pro Expense anchor (`com.arduia.expense`, Pro Expense 1.0.0-beta08) adds
   an expense from a pipe- or comma-delimited payload (name, dollars, category,
   note; the category strip scrolls when the chip is off-screen), shows or

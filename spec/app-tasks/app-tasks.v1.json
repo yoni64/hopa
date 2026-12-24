@@ -2137,6 +2137,178 @@
           }
         }
       ]
+    },
+    {
+      "id": "retro_music",
+      "name": "Retro Music",
+      "package": "code.name.monkey.retromusic",
+      "anchor": "retro_music",
+      "tasks": [
+        {
+          "id": "create_playlist",
+          "description": "Create a playlist with three songs in order.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "example": "Morning Vibes Playlist"
+            },
+            "names": {
+              "type": "text",
+              "required": true,
+              "description": "Three comma-separated song titles, in playlist order.",
+              "example": "My Heart is Yours, Endless Summer, Whispering Wind"
+            }
+          },
+          "anchor": {
+            "kind": "create_playlist",
+            "mission": "Create a playlist in Retro Music titled \"{playlist_name}\" with the following songs, in order: {names}"
+          }
+        },
+        {
+          "id": "create_playlist_one",
+          "description": "Create a playlist with one song.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "example": "Morning Vibes Playlist"
+            },
+            "song": {
+              "type": "text",
+              "required": true,
+              "description": "Song title to add.",
+              "example": "My Heart is Yours"
+            }
+          },
+          "anchor": {
+            "kind": "create_playlist_one",
+            "mission": "Create a playlist in Retro Music titled \"{playlist_name}\" with the following songs, in order: {song}"
+          }
+        },
+        {
+          "id": "save_playlist",
+          "description": "Create a playlist with three songs in order (RetroSavePlaylist wording).",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "example": "Morning Vibes Playlist"
+            },
+            "names": {
+              "type": "text",
+              "required": true,
+              "description": "Three comma-separated song titles, in playlist order.",
+              "example": "My Heart is Yours, Endless Summer, Whispering Wind"
+            }
+          },
+          "anchor": {
+            "kind": "create_playlist",
+            "mission": "Create a playlist titled \"{playlist_name}\" with the following songs, in order: {names}."
+          }
+        },
+        {
+          "id": "save_playlist_one",
+          "description": "Create a playlist with one song (RetroSavePlaylist wording).",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "example": "Morning Vibes Playlist"
+            },
+            "song": {
+              "type": "text",
+              "required": true,
+              "description": "Song title to add.",
+              "example": "My Heart is Yours"
+            }
+          },
+          "anchor": {
+            "kind": "create_playlist_one",
+            "mission": "Create a playlist titled \"{playlist_name}\" with the following songs, in order: {song}."
+          }
+        },
+        {
+          "id": "playing_queue",
+          "description": "Add three songs in order to the playing queue.",
+          "params": {
+            "names": {
+              "type": "text",
+              "required": true,
+              "description": "Three comma-separated song titles, in queue order.",
+              "example": "My Heart is Yours, Endless Summer, Whispering Wind"
+            }
+          },
+          "anchor": {
+            "kind": "add_to_queue",
+            "mission": "Add the following songs, in order, {names} to my playing queue."
+          }
+        },
+        {
+          "id": "playing_queue_one",
+          "description": "Add one song to the playing queue.",
+          "params": {
+            "song": {
+              "type": "text",
+              "required": true,
+              "description": "Song title to add.",
+              "example": "My Heart is Yours"
+            }
+          },
+          "anchor": {
+            "kind": "add_to_queue_one",
+            "mission": "Add the following songs, in order, {song} to my playing queue."
+          }
+        },
+        {
+          "id": "playlist_duration",
+          "description": "Create a playlist whose total duration is between the requested minute bounds (the fixed 12-song subset is 47:56, so supported bounds include it).",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "example": "Morning Vibes Playlist"
+            },
+            "duration_min": {
+              "type": "text",
+              "required": true,
+              "description": "Lower bound of the playlist duration in minutes (0-47 for the fixed 12-song subset).",
+              "example": "45"
+            },
+            "duration_max": {
+              "type": "text",
+              "required": true,
+              "description": "Upper bound of the playlist duration in minutes (at least 48 for the fixed 12-song subset).",
+              "example": "50"
+            }
+          },
+          "anchor": {
+            "kind": "playlist_duration",
+            "mission": "Create a playlist in Retro Music titled \"{playlist_name}\" with a duration between {duration_min} and {duration_max} minutes using the provided songs."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
     }
   ]
 }
