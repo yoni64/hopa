@@ -49,6 +49,7 @@ class DataStoreSettingsRepository(
             prefs[REPLAY_SKILLS] = next.replaySkills
             prefs[INSTANT_COMMANDS] = next.instantCommands
             prefs[STEP_SOURCE] = next.stepSource
+            prefs[STEP_SOURCE_BEFORE_OFFLINE] = next.stepSourceBeforeOffline
             prefs[TREE_RANKER] = next.treeRanker
             prefs[OCR] = next.ocr
             prefs[CLOUD_FALLBACK] = next.cloudFallback
@@ -163,6 +164,7 @@ class DataStoreSettingsRepository(
             replaySkills = prefs[REPLAY_SKILLS] ?: true,
             instantCommands = prefs[INSTANT_COMMANDS] ?: true,
             stepSource = prefs[STEP_SOURCE] ?: if (prefs[KNOWN_GRAPHS] == false) "model" else "auto",
+            stepSourceBeforeOffline = prefs[STEP_SOURCE_BEFORE_OFFLINE] ?: "",
             treeRanker = prefs[TREE_RANKER] ?: false,
             ocr = prefs[OCR] ?: false,
             cloudFallback = prefs[CLOUD_FALLBACK] ?: false,
@@ -204,6 +206,7 @@ class DataStoreSettingsRepository(
         val INSTANT_COMMANDS = booleanPreferencesKey("instant_commands")
         val KNOWN_GRAPHS = booleanPreferencesKey("known_graphs")
         val STEP_SOURCE = stringPreferencesKey("step_source")
+        val STEP_SOURCE_BEFORE_OFFLINE = stringPreferencesKey("step_source_before_offline")
         val TREE_RANKER = booleanPreferencesKey("tree_ranker")
         val OCR = booleanPreferencesKey("ocr")
         val CLOUD_FALLBACK = booleanPreferencesKey("cloud_fallback")

@@ -249,6 +249,10 @@ address in one tap.
   manifest (`spec/anchors/capabilities.v1.json`); external models can look up
   one app's shapes with a skill request instead of relying on hard-coded
   prompt hints.
+- Android System settings have their own anchor (Wi-Fi on/off, Bluetooth
+  on/off, brightness max/min). When Wi-Fi is turned off, HOPA switches Steps to
+  graph-only (no model calls) and restores the configured model mode when
+  Wi-Fi is on again.
 - The bridge is for a trusted network, and pairing one device means it may act
   on the others in the pool.
 - The mascot shows thinking, waiting, success and failure — and celebrates only

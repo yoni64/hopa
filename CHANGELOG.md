@@ -2,6 +2,18 @@
 
 ## Unreleased - app
 
+- The System anchor (`com.android.settings`) drives Android's internal Settings
+  screens for six system tasks: turn Wi-Fi off/on, turn Bluetooth on/off and
+  turn brightness to the max/min value. Wi-Fi and Bluetooth split on the live
+  checked switch state, brightness turns automatic brightness off before
+  dragging the Screen brightness SeekBar to either end, and the single-app task
+  catalog exposes `system.wifi_turn_off`, `system.wifi_turn_on`,
+  `system.bluetooth_turn_on`, `system.bluetooth_turn_off`,
+  `system.brightness_max` and `system.brightness_min`. The capability manifest
+  is regenerated. When Wi-Fi is turned off Hopa switches Steps to graph-only
+  (no model calls) and restores the saved model-capable mode when Wi-Fi is on
+  again, so turning Wi-Fi back on still works through the anchor. Verified live
+  on the connected device with all six prompts.
 - The VLC anchor (`org.videolan.vlc`, VLC 3.7.2) creates a playlist titled
   `{playlist_name}` with one file named `{file}` (from any main tab: Browse
   -> Download -> long-press the file row -> Add to playlist -> type the name

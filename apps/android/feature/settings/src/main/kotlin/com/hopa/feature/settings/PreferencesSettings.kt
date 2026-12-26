@@ -47,7 +47,14 @@ internal class PreferencesSettings(
     }
 
     suspend fun setStepSource(value: String) {
-        settings.update { it.copy(stepSource = value) }
+        settings.update {
+            it.copy(
+                stepSource = value,
+                // A manual choice replaces any offline fallback that was waiting
+                // to restore the previous mode when the network returns.
+                stepSourceBeforeOffline = "",
+            )
+        }
     }
 
     suspend fun setTreeRanker(value: Boolean) {

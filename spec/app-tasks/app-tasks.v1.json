@@ -2377,6 +2377,78 @@
           }
         }
       ]
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "package": "com.android.settings",
+      "anchor": "system",
+      "tasks": [
+        {
+          "id": "wifi_turn_off",
+          "description": "Turn Wi-Fi off in Android Settings.",
+          "anchor": {
+            "kind": "wifi_turn_off",
+            "mission": "Turn wifi off."
+          }
+        },
+        {
+          "id": "wifi_turn_on",
+          "description": "Turn Wi-Fi on in Android Settings.",
+          "anchor": {
+            "kind": "wifi_turn_on",
+            "mission": "Turn wifi on."
+          }
+        },
+        {
+          "id": "bluetooth_turn_on",
+          "description": "Turn Bluetooth on in Android Settings.",
+          "anchor": {
+            "kind": "bluetooth_turn_on",
+            "mission": "Turn bluetooth on."
+          }
+        },
+        {
+          "id": "bluetooth_turn_off",
+          "description": "Turn Bluetooth off in Android Settings.",
+          "anchor": {
+            "kind": "bluetooth_turn_off",
+            "mission": "Turn bluetooth off."
+          }
+        },
+        {
+          "id": "brightness_max",
+          "description": "Turn screen brightness to the maximum value.",
+          "anchor": {
+            "kind": "brightness_max",
+            "mission": "Turn brightness to the max value."
+          }
+        },
+        {
+          "id": "brightness_min",
+          "description": "Turn screen brightness to the minimum value.",
+          "anchor": {
+            "kind": "brightness_min",
+            "mission": "Turn brightness to the min value."
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for Android System from the user's request text using the system UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for Android System, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
     }
   ]
 }

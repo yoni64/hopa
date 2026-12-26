@@ -13,6 +13,7 @@ object AnchorCatalog {
     val APPS = listOf(
         "maps", "gmail", "calendar", "agoda", "broccoli", "joplin", "markor", "instagram", "whatsapp", "files",
         "camera", "clock", "contacts", "gemini", "osmand", "messages", "pro_expense", "retro_music", "vlc",
+        "system",
     )
 
     fun load(names: List<String> = APPS): List<AnchorApp> = names.mapNotNull { name ->

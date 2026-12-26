@@ -3020,6 +3020,131 @@
       ]
     },
     {
+      "id": "system",
+      "name": "System",
+      "package": "com.android.settings",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "bluetooth_turn_off",
+          "description": "Turn Bluetooth off in Android Settings.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Turn bluetooth off."
+          ],
+          "examples": [
+            "Turn bluetooth off.",
+            "Turn bluetooth off"
+          ]
+        },
+        {
+          "kind": "bluetooth_turn_on",
+          "description": "Turn Bluetooth on in Android Settings.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Turn bluetooth on."
+          ],
+          "examples": [
+            "Turn bluetooth on.",
+            "Turn bluetooth on"
+          ]
+        },
+        {
+          "kind": "brightness_max",
+          "description": "Turn screen brightness to the maximum value.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Turn brightness to the max value."
+          ],
+          "examples": [
+            "Turn brightness to the max value.",
+            "Turn brightness to the max value"
+          ]
+        },
+        {
+          "kind": "brightness_min",
+          "description": "Turn screen brightness to the minimum value.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Turn brightness to the min value."
+          ],
+          "examples": [
+            "Turn brightness to the min value.",
+            "Turn brightness to the min value"
+          ]
+        },
+        {
+          "kind": "wifi_turn_off",
+          "description": "Turn Wi-Fi off in Android Settings.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Turn wifi off."
+          ],
+          "examples": [
+            "Turn wifi off",
+            "Turn wifi off."
+          ]
+        },
+        {
+          "kind": "wifi_turn_on",
+          "description": "Turn Wi-Fi on in Android Settings.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Turn wifi on."
+          ],
+          "examples": [
+            "Turn wifi on.",
+            "Turn wifi on"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "wifi_turn_off",
+          "description": "Turn Wi-Fi off in Android Settings.",
+          "params": {}
+        },
+        {
+          "id": "wifi_turn_on",
+          "description": "Turn Wi-Fi on in Android Settings.",
+          "params": {}
+        },
+        {
+          "id": "bluetooth_turn_on",
+          "description": "Turn Bluetooth on in Android Settings.",
+          "params": {}
+        },
+        {
+          "id": "bluetooth_turn_off",
+          "description": "Turn Bluetooth off in Android Settings.",
+          "params": {}
+        },
+        {
+          "id": "brightness_max",
+          "description": "Turn screen brightness to the maximum value.",
+          "params": {}
+        },
+        {
+          "id": "brightness_min",
+          "description": "Turn screen brightness to the minimum value.",
+          "params": {}
+        }
+      ]
+    },
+    {
       "id": "vlc",
       "name": "VLC",
       "package": "org.videolan.vlc",

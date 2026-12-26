@@ -34,6 +34,12 @@ data class AppSettings(
      */
     val stepSource: String = "auto",
     /**
+     * The Steps mode saved while the phone has no network. Offline Hopa runs
+     * `graph` only (no model call) and remembers the model-capable mode here;
+     * when a network returns it is restored and this becomes empty again.
+     */
+    val stepSourceBeforeOffline: String = "",
+    /**
      * Let the on-device tree ranker choose a step before the model does.
      * Off by default: it needs a downloaded 140M-parameter model and it is an
      * experimental path, not a validated controller.

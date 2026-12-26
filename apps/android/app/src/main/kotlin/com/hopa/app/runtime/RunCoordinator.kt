@@ -107,6 +107,13 @@ class RunCoordinator(
         appPlan: com.hopa.agent.plan.AppPlan? = null,
         budgetMillis: Long? = null,
     ): TurnRequest = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        // Wi-Fi off must not wait for a model call: reconcile Steps to graph-only
+        // before the turn picks its flags, and restore the configured mode once
+        // Wi-Fi is back.
+        container.reconcileModelMode()
+        val active = settings.copy(
+            stepSource = container.settings.settings.first().stepSource,
+        )
         val facts = runCatching { container.memory.promptText() }.getOrDefault("")
             .let { text ->
                 // A watch that just answered a question can say how hard the
@@ -127,7 +134,7 @@ class RunCoordinator(
         // An explicit "call the app function" request must reach the model with
         // the typed catalogue; a graph that opens the app cannot return a value.
         val typed = com.hopa.catalog.routing.AppFunctionIntent.asks(goal)
-        val character = "Character: ${settings.tone} tone, ${settings.chattiness} length."
+        val character = "Character: ${active.tone} tone, ${active.chattiness} length."
         val memory = listOf(extraMemory, "Current time: $clock", choices, facts, character)
             .filter { it.isNotBlank() }
             .joinToString("\n\n")
@@ -140,7 +147,7 @@ class RunCoordinator(
         ).copy(
             memory = memory,
             skills = runCatching { container.skills.promptText() }.getOrDefault(""),
-            vision = settings.vision,
+            vision = active.vision,
             appFunctions = appFunctions ?: typedFunctions(device, goal),
             providers = runCatching { container.providerPrompt() }.getOrDefault(""),
             phoneAccess = phoneAccess ?: (device.sourceName != "fallback"),
@@ -153,14 +160,14 @@ class RunCoordinator(
             // a chained goal by definition.
             timeoutMillis = RunBudget.timeoutMillis(typed, chained(goal), budgetMillis),
             checkpoints = checkpoints,
-            replay = settings.replaySkills,
-            instantCommands = !typed && settings.instantCommands,
-            useGraphs = !typed && settings.stepSource != "model",
-            graphFallback = !typed && settings.stepSource != "graph",
+            replay = active.replaySkills,
+            instantCommands = !typed && active.instantCommands,
+            useGraphs = !typed && active.stepSource != "model",
+            graphFallback = !typed && active.stepSource != "graph",
             // Planner-routed anchor chains (ADR-0037) ride the same Steps
             // setting as the anchors: off in Model-only steps.
-            scenarioPlans = !typed && settings.stepSource != "model",
-            cloudFallback = settings.cloudFallback,
+            scenarioPlans = !typed && active.stepSource != "model",
+            cloudFallback = active.cloudFallback,
             surfaceName = device.sourceName,
             surfaceAvailable = device.sourceName != "fallback",
             surfaceError = device.lastError,

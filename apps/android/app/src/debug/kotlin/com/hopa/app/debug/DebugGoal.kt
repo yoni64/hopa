@@ -68,6 +68,7 @@ class DebugGoal : BroadcastReceiver() {
             model = text("model", intent.getStringExtra("model").orEmpty()) ?: current.model,
             screenPath = text("screenPath", intent.getStringExtra("screenPath").orEmpty()) ?: current.screenPath,
             stepSource = text("stepSource", intent.getStringExtra("stepSource").orEmpty()) ?: current.stepSource,
+            stepSourceBeforeOffline = if (intent.hasExtra("stepSource")) "" else current.stepSourceBeforeOffline,
             decisionMode = text("decisionMode", intent.getStringExtra("decisionMode").orEmpty())
                 ?: current.decisionMode,
             useBridge = flag("useBridge", false) ?: false,

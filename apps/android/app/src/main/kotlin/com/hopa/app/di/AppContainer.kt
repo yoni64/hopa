@@ -1,6 +1,9 @@
 package com.hopa.app.di
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -274,6 +277,48 @@ class AppContainer @Inject constructor(@ApplicationContext context: Context) : C
         context = context,
         secrets = KeystoreSecretStore(context),
     )
+
+    /** Wi-Fi off switches Steps to graph-only and Wi-Fi on restores the configured mode. */
+    private val modelMode = com.hopa.app.runtime.ModelModeSwitch(
+        settings = settings,
+        online = { internetAvailable() },
+    )
+
+    /** Apply the phone's current connectivity to the stored Steps mode. */
+    suspend fun reconcileModelMode() {
+        runCatching { modelMode.reconcile() }
+    }
+
+    private fun internetAvailable(): Boolean {
+        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return true
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        // The model paths are tied to Wi-Fi being available: turning Wi-Fi off
+        // switches Steps to graph-only even if mobile data is still up, and
+        // turning Wi-Fi back on restores the configured mode.
+        return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }
+
+    /** Watch the default network so Wi-Fi off/on flips the Steps mode at once. */
+    private fun watchNetworkForModelMode() {
+        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                appScope.launch { reconcileModelMode() }
+            }
+
+            override fun onLost(network: Network) {
+                appScope.launch { reconcileModelMode() }
+            }
+
+            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+                appScope.launch { reconcileModelMode() }
+            }
+        }
+        runCatching { manager.registerDefaultNetworkCallback(callback) }
+        appScope.launch { reconcileModelMode() }
+    }
 
     /** The catalogue id of the model that answers on-device turns; empty = newest. */
     @Volatile
@@ -708,6 +753,7 @@ class AppContainer @Inject constructor(@ApplicationContext context: Context) : C
         appScope.launch {
             backend.state.collect { liveSync.onState(it) }
         }
+        watchNetworkForModelMode()
     }
 
     private fun startRunServiceInternal() {

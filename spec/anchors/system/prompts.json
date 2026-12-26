@@ -1,0 +1,176 @@
+{
+  "name": "System - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. Mission shapes: SystemWifiTurnOff ('Turn wifi off.' -> wifi_turn_off), SystemWifiTurnOn ('Turn wifi on.' -> wifi_turn_on), SystemBluetoothTurnOn ('Turn bluetooth on.' -> bluetooth_turn_on), SystemBluetoothTurnOff ('Turn bluetooth off.' -> bluetooth_turn_off), SystemBrightnessMax ('Turn brightness to the max value.' -> brightness_max) and SystemBrightnessMin ('Turn brightness to the min value.' -> brightness_min), with common launch prefixes, app suffixes, Wi-Fi/WLAN spelling and trailing-period variants. status: OK (kind + vars must match), NEEDS_MODEL (no pattern covers it or it asks to open settings or set an unsupported level).",
+  "prompts": [
+    {
+      "prompt": "Turn wifi off",
+      "status": "OK",
+      "kind": "wifi_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn wifi off.",
+      "status": "OK",
+      "kind": "wifi_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn Wi-Fi off",
+      "status": "OK",
+      "kind": "wifi_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn off wifi",
+      "status": "OK",
+      "kind": "wifi_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Open Settings and turn wifi off.",
+      "status": "OK",
+      "kind": "wifi_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn wifi on.",
+      "status": "OK",
+      "kind": "wifi_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn wifi on",
+      "status": "OK",
+      "kind": "wifi_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn Wi-Fi on.",
+      "status": "OK",
+      "kind": "wifi_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Switch WLAN on",
+      "status": "OK",
+      "kind": "wifi_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn on wifi in Settings",
+      "status": "OK",
+      "kind": "wifi_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn bluetooth on.",
+      "status": "OK",
+      "kind": "bluetooth_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn bluetooth on",
+      "status": "OK",
+      "kind": "bluetooth_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn on Bluetooth",
+      "status": "OK",
+      "kind": "bluetooth_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Open the Settings app and turn bluetooth on.",
+      "status": "OK",
+      "kind": "bluetooth_turn_on",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn bluetooth off.",
+      "status": "OK",
+      "kind": "bluetooth_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn bluetooth off",
+      "status": "OK",
+      "kind": "bluetooth_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn off Bluetooth in settings",
+      "status": "OK",
+      "kind": "bluetooth_turn_off",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn brightness to the max value.",
+      "status": "OK",
+      "kind": "brightness_max",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn brightness to the max value",
+      "status": "OK",
+      "kind": "brightness_max",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn brightness to maximum",
+      "status": "OK",
+      "kind": "brightness_max",
+      "vars": {}
+    },
+    {
+      "prompt": "Set the screen brightness to the highest value.",
+      "status": "OK",
+      "kind": "brightness_max",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn brightness to the min value.",
+      "status": "OK",
+      "kind": "brightness_min",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn brightness to the min value",
+      "status": "OK",
+      "kind": "brightness_min",
+      "vars": {}
+    },
+    {
+      "prompt": "Turn brightness to the minimum value",
+      "status": "OK",
+      "kind": "brightness_min",
+      "vars": {}
+    },
+    {
+      "prompt": "Set the screen brightness to the lowest value.",
+      "status": "OK",
+      "kind": "brightness_min",
+      "vars": {}
+    },
+    {
+      "prompt": "Open Wi-Fi settings",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Find my Bluetooth settings",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Turn the volume up",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Turn brightness to 50%",
+      "status": "NEEDS_MODEL"
+    },
+    {
+      "prompt": "Set an alarm for 7am",
+      "status": "NEEDS_MODEL"
+    }
+  ]
+}

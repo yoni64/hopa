@@ -1,0 +1,80 @@
+package com.hopa.app.runtime
+
+import com.hopa.stores.AppSettings
+import com.hopa.stores.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+class ModelModeSwitchTest {
+    private class FakeSettings(initial: AppSettings) : SettingsRepository {
+        private val state = MutableStateFlow(initial)
+        override val settings: Flow<AppSettings> = state
+        val current: AppSettings get() = state.value
+
+        override suspend fun update(transform: (AppSettings) -> AppSettings) {
+            state.value = transform(state.value)
+        }
+
+        override suspend fun modelKey(): String = ""
+        override suspend fun hasModelKey(): Boolean = false
+        override suspend fun setModelKey(value: String) = Unit
+        override suspend fun bridgeToken(): String = ""
+        override suspend fun setBridgeToken(value: String) = Unit
+        override suspend fun bridgeRefresh(): String = ""
+        override suspend fun setBridgeRefresh(value: String) = Unit
+        override suspend fun backendAccessToken(): String = ""
+        override suspend fun setBackendAccessToken(value: String) = Unit
+        override suspend fun backendRefreshToken(): String = ""
+        override suspend fun setBackendRefreshToken(value: String) = Unit
+        override suspend fun backendPrivateKey(): String = ""
+        override suspend fun setBackendPrivateKey(value: String) = Unit
+        override suspend fun backendContentKey(): String = ""
+        override suspend fun setBackendContentKey(value: String) = Unit
+        override suspend fun clearBackend() = Unit
+    }
+
+    @Test
+    fun `offline switches Steps to graph and remembers the configured mode`() = runBlocking {
+        val settings = FakeSettings(AppSettings(stepSource = "auto"))
+        var online = false
+        val switch = ModelModeSwitch(settings) { online }
+
+        switch.reconcile()
+
+        assertEquals("graph", settings.current.stepSource)
+        assertEquals("auto", settings.current.stepSourceBeforeOffline)
+
+        online = true
+        switch.reconcile()
+
+        assertEquals("auto", settings.current.stepSource)
+        assertEquals("", settings.current.stepSourceBeforeOffline)
+    }
+
+    @Test
+    fun `a second offline reconcile keeps the saved mode`() = runBlocking {
+        val settings = FakeSettings(AppSettings(stepSource = "model"))
+        val switch = ModelModeSwitch(settings) { false }
+
+        switch.reconcile()
+        settings.update { it.copy(stepSource = "auto") }
+        switch.reconcile()
+
+        assertEquals("graph", settings.current.stepSource)
+        assertEquals("model", settings.current.stepSourceBeforeOffline)
+    }
+
+    @Test
+    fun `explicit graph mode stays graph when online`() = runBlocking {
+        val settings = FakeSettings(AppSettings(stepSource = "graph"))
+        val switch = ModelModeSwitch(settings) { true }
+
+        switch.reconcile()
+
+        assertEquals("graph", settings.current.stepSource)
+        assertEquals("", settings.current.stepSourceBeforeOffline)
+    }
+}

@@ -1,0 +1,439 @@
+{
+  "name": "System - next-state cases",
+  "provenance": "Case inputs follow the System mission templates in app.json ('Turn wifi off.' -> wifi_turn_off, 'Turn wifi on.' -> wifi_turn_on, 'Turn bluetooth on.' -> bluetooth_turn_on, 'Turn bluetooth off.' -> bluetooth_turn_off, 'Turn brightness to the max value.' -> brightness_max, 'Turn brightness to the min value.' -> brightness_min). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress state, never on free-form prompt text. Wi-Fi and Bluetooth pages split on the checked/unchecked switch; brightness turns automatic brightness off before dragging the SeekBar, and the tracked plan selects the shared-landmark max/min terminal after the drag. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-wifi-off-home-open-wifi",
+      "task": "Turn wifi off",
+      "kind": "wifi_turn_off",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_wifi_page",
+        "s_bluetooth_page",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_wifi_page"
+    },
+    {
+      "id": "c02-wifi-off-toggle",
+      "task": "Turn wifi off",
+      "kind": "wifi_turn_off",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_wifi_on"
+      ],
+      "options": [
+        "s_wifi_off",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_wifi_off"
+    },
+    {
+      "id": "c03-wifi-off-already-off",
+      "task": "Turn wifi off",
+      "kind": "wifi_turn_off",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_wifi_off"
+      ],
+      "options": [
+        "s_wifi_on",
+        "s_home",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c04-wifi-off-from-display",
+      "task": "Turn wifi off",
+      "kind": "wifi_turn_off",
+      "question": "",
+      "calls": [
+        "s_display"
+      ],
+      "options": [
+        "s_brightness_page",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_home"
+    },
+    {
+      "id": "c05-wifi-off-from-brightness-auto",
+      "task": "Turn wifi off",
+      "kind": "wifi_turn_off",
+      "question": "",
+      "calls": [
+        "s_brightness_auto"
+      ],
+      "options": [
+        "s_brightness_manual",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_display"
+    },
+    {
+      "id": "c06-wifi-on-home-open-wifi",
+      "task": "Turn wifi on.",
+      "kind": "wifi_turn_on",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_wifi_page",
+        "s_bluetooth_page",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_wifi_page"
+    },
+    {
+      "id": "c07-wifi-on-toggle",
+      "task": "Turn wifi on.",
+      "kind": "wifi_turn_on",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_wifi_off"
+      ],
+      "options": [
+        "s_wifi_on",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_wifi_on"
+    },
+    {
+      "id": "c08-wifi-on-already-on",
+      "task": "Turn wifi on.",
+      "kind": "wifi_turn_on",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_wifi_on"
+      ],
+      "options": [
+        "s_wifi_off",
+        "s_home",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c09-wifi-on-from-bluetooth",
+      "task": "Turn wifi on.",
+      "kind": "wifi_turn_on",
+      "question": "",
+      "calls": [
+        "s_bluetooth_on"
+      ],
+      "options": [
+        "s_bluetooth_off",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_home"
+    },
+    {
+      "id": "c10-bt-on-home-open-bluetooth",
+      "task": "Turn bluetooth on.",
+      "kind": "bluetooth_turn_on",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_wifi_page",
+        "s_bluetooth_page",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_bluetooth_page"
+    },
+    {
+      "id": "c11-bt-on-toggle",
+      "task": "Turn bluetooth on.",
+      "kind": "bluetooth_turn_on",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_bluetooth_off"
+      ],
+      "options": [
+        "s_bluetooth_on",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_bluetooth_on"
+    },
+    {
+      "id": "c12-bt-on-already-on",
+      "task": "Turn bluetooth on.",
+      "kind": "bluetooth_turn_on",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_bluetooth_on"
+      ],
+      "options": [
+        "s_bluetooth_off",
+        "s_home",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c13-bt-on-from-wifi-off",
+      "task": "Turn bluetooth on.",
+      "kind": "bluetooth_turn_on",
+      "question": "",
+      "calls": [
+        "s_wifi_off"
+      ],
+      "options": [
+        "s_wifi_on",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_home"
+    },
+    {
+      "id": "c14-bt-off-home-open-bluetooth",
+      "task": "Turn bluetooth off.",
+      "kind": "bluetooth_turn_off",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_wifi_page",
+        "s_bluetooth_page",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_bluetooth_page"
+    },
+    {
+      "id": "c15-bt-off-toggle",
+      "task": "Turn bluetooth off.",
+      "kind": "bluetooth_turn_off",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_bluetooth_on"
+      ],
+      "options": [
+        "s_bluetooth_off",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_bluetooth_off"
+    },
+    {
+      "id": "c16-bt-off-already-off",
+      "task": "Turn bluetooth off.",
+      "kind": "bluetooth_turn_off",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_bluetooth_off"
+      ],
+      "options": [
+        "s_bluetooth_on",
+        "s_home",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c17-bt-off-from-brightness-manual",
+      "task": "Turn bluetooth off.",
+      "kind": "bluetooth_turn_off",
+      "question": "",
+      "calls": [
+        "s_brightness_manual"
+      ],
+      "options": [
+        "s_brightness_max",
+        "s_brightness_min",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_display"
+    },
+    {
+      "id": "c18-brightness-max-home-open-display",
+      "task": "Turn brightness to the max value.",
+      "kind": "brightness_max",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_wifi_page",
+        "s_bluetooth_page",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_display"
+    },
+    {
+      "id": "c19-brightness-max-open-brightness",
+      "task": "Turn brightness to the max value.",
+      "kind": "brightness_max",
+      "question": "",
+      "calls": [
+        "s_display"
+      ],
+      "options": [
+        "s_brightness_page",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_brightness_page"
+    },
+    {
+      "id": "c20-brightness-max-auto-to-manual",
+      "task": "Turn brightness to the max value.",
+      "kind": "brightness_max",
+      "question": "",
+      "calls": [
+        "s_brightness_auto"
+      ],
+      "options": [
+        "s_brightness_manual",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_brightness_manual"
+    },
+    {
+      "id": "c21-brightness-max-swipe",
+      "task": "Turn brightness to the max value.",
+      "kind": "brightness_max",
+      "question": "",
+      "calls": [
+        "s_brightness_manual"
+      ],
+      "options": [
+        "s_brightness_max",
+        "s_brightness_min",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_brightness_max"
+    },
+    {
+      "id": "c22-brightness-max-done",
+      "task": "Turn brightness to the max value.",
+      "kind": "brightness_max",
+      "question": "",
+      "calls": [
+        "s_brightness_max"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c23-brightness-max-from-wifi-on",
+      "task": "Turn brightness to the max value.",
+      "kind": "brightness_max",
+      "question": "",
+      "calls": [
+        "s_wifi_on"
+      ],
+      "options": [
+        "s_wifi_off",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_home"
+    },
+    {
+      "id": "c24-brightness-min-swipe",
+      "task": "Turn brightness to the min value.",
+      "kind": "brightness_min",
+      "question": "",
+      "calls": [
+        "s_brightness_manual"
+      ],
+      "options": [
+        "s_brightness_max",
+        "s_brightness_min",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_brightness_min"
+    },
+    {
+      "id": "c25-brightness-min-done",
+      "task": "Turn brightness to the min value.",
+      "kind": "brightness_min",
+      "question": "",
+      "calls": [
+        "s_brightness_min"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c26-brightness-min-from-bluetooth-off",
+      "task": "Turn brightness to the min value.",
+      "kind": "brightness_min",
+      "question": "",
+      "calls": [
+        "s_bluetooth_off"
+      ],
+      "options": [
+        "s_bluetooth_on",
+        "s_home",
+        "finish"
+      ],
+      "expected": "s_home"
+    },
+    {
+      "id": "c27-brightness-min-auto-to-manual",
+      "task": "Turn brightness to the min value.",
+      "kind": "brightness_min",
+      "question": "",
+      "calls": [
+        "s_brightness_auto"
+      ],
+      "options": [
+        "s_brightness_manual",
+        "s_display",
+        "finish"
+      ],
+      "expected": "s_brightness_manual"
+    },
+    {
+      "id": "c28-uncovered-prompt-abstains",
+      "task": "Open Wi-Fi settings",
+      "kind": "opens_settings",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_wifi_page",
+        "s_bluetooth_page",
+        "s_display",
+        "finish"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}
