@@ -3145,6 +3145,156 @@
       ]
     },
     {
+      "id": "tasks",
+      "name": "Tasks",
+      "package": "org.tasks",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "completed_tasks_for_date",
+          "description": "Show completed tasks in Tasks.",
+          "fields": {
+            "date": "date"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Show completed tasks for {date}"
+          ],
+          "examples": [
+            "Show completed tasks for December 30 2026",
+            "Show completed tasks on December 30 2026"
+          ]
+        },
+        {
+          "kind": "high_priority_tasks",
+          "description": "Show high priority tasks in Tasks.",
+          "fields": {},
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Show high priority tasks"
+          ],
+          "examples": [
+            "Show high priority tasks",
+            "Show my high priority tasks"
+          ]
+        },
+        {
+          "kind": "high_priority_tasks_due_on_date",
+          "description": "Show high priority tasks in Tasks by due date.",
+          "fields": {
+            "date": "date"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Show tasks with high priority that due to {date}"
+          ],
+          "examples": [
+            "Show tasks with high priority that due to January 18 2027",
+            "Show tasks with high priority that are due to January 18 2027"
+          ]
+        },
+        {
+          "kind": "incomplete_tasks_by_date",
+          "description": "Show incomplete tasks in Tasks by due date.",
+          "fields": {
+            "date": "date"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Show incomplete tasks by {date}"
+          ],
+          "examples": [
+            "Show incomplete tasks by December 30 2026",
+            "Show incomplete tasks for December 30 2026"
+          ]
+        },
+        {
+          "kind": "tasks_due_on_date",
+          "description": "Show tasks in Tasks, grouped by due date.",
+          "fields": {
+            "date": "date"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Show tasks due to {date}"
+          ],
+          "examples": [
+            "Show tasks due to December 30 2026",
+            "Show tasks do I have due December 30 2026"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "tasks_due_on_date",
+          "description": "Show tasks in Tasks, grouped by due date.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Due date to show, e.g. December 30 2026.",
+              "values": [],
+              "default": "",
+              "example": "December 30 2026"
+            }
+          }
+        },
+        {
+          "id": "high_priority_tasks",
+          "description": "Show high priority tasks in Tasks.",
+          "params": {}
+        },
+        {
+          "id": "high_priority_tasks_due_on_date",
+          "description": "Show high priority tasks in Tasks by due date.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Due date to show, e.g. January 18 2027.",
+              "values": [],
+              "default": "",
+              "example": "January 18 2027"
+            }
+          }
+        },
+        {
+          "id": "completed_tasks_for_date",
+          "description": "Show completed tasks in Tasks.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Date to show completed tasks for, e.g. December 30 2026.",
+              "values": [],
+              "default": "",
+              "example": "December 30 2026"
+            }
+          }
+        },
+        {
+          "id": "incomplete_tasks_by_date",
+          "description": "Show incomplete tasks in Tasks by due date.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Date to show incomplete tasks by, e.g. December 30 2026.",
+              "values": [],
+              "default": "",
+              "example": "December 30 2026"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "vlc",
       "name": "VLC",
       "package": "org.videolan.vlc",

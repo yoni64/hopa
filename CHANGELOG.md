@@ -2,6 +2,21 @@
 
 ## Unreleased - app
 
+- The Tasks anchor (`org.tasks`, Tasks.org 15.15) covers the five supplied
+  prompts: show tasks due on a date, show high priority tasks, show high
+  priority tasks due on a date, show completed tasks for a date, and show
+  incomplete tasks by a date. It reads the legacy task list through the
+  accessibility tree (the Compose wrapper's not-important views are included),
+  opens My Tasks for the due-date and incomplete missions (tasks are grouped
+  under Due day headers), creates the High priority filter (`Priority at least
+  !!!`) for both priority missions, and creates the Complete filter with the
+  Completed section expanded for the completed mission. Tasks.org 15.15 offers
+  only relative due-date filter buckets and no exact calendar-date criterion, so
+  the date is parsed and validated but does not narrow the list to one day; the
+  limitation is declared in `out_of_scope_vars`. The single-app task catalog
+  exposes the five `tasks.*` tasks, the capability manifest is regenerated, and
+  the anchor was verified live on the connected device with all five concrete
+  prompts.
 - The System anchor (`com.android.settings`) drives Android's internal Settings
   screens for six system tasks: turn Wi-Fi off/on, turn Bluetooth on/off and
   turn brightness to the max/min value. Wi-Fi and Bluetooth split on the live

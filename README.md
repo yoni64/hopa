@@ -253,6 +253,11 @@ address in one tap.
   on/off, brightness max/min). When Wi-Fi is turned off, HOPA switches Steps to
   graph-only (no model calls) and restores the configured model mode when
   Wi-Fi is on again.
+- Tasks.org has an anchor for showing tasks: My Tasks grouped by due date,
+  high-priority tasks through the built-in High priority filter, and completed
+  tasks through the Complete filter. The app has no exact calendar-date filter,
+  so date prompts validate the date and open the matching due-date-grouped
+  lists.
 - The bridge is for a trusted network, and pairing one device means it may act
   on the others in the pool.
 - The mascot shows thinking, waiting, success and failure — and celebrates only

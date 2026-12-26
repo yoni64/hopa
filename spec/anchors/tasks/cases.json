@@ -1,0 +1,537 @@
+{
+  "name": "Tasks - next-state cases",
+  "provenance": "Case inputs follow the mission templates in app.json: 'Show tasks due to December 30 2026' / 'Show tasks do I have due December 30 2026' (tasks_due_on_date), 'Show high priority tasks' (high_priority_tasks), 'Show tasks with high priority that are due to January 18 2027' (high_priority_tasks_due_on_date), 'Show completed tasks for December 30 2026' (completed_tasks_for_date) and 'Show incomplete tasks by December 30 2026' (incomplete_tasks_by_date). 'calls' is the UI history (last element = current state in graph.json); 'options' are the graph transitions of that state plus 'finish'; 'expected' is the next state the rules must choose, or 'ask_model' when the engine falls back to the model. The rules key on parsed mission kind and progress state only. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-due-from-my-tasks-01",
+      "task": "Show tasks due to December 30 2026",
+      "kind": "tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c02-due-example-from-list-01",
+      "task": "Show tasks do I have due December 30 2026",
+      "kind": "tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "s_drawer"
+    },
+    {
+      "id": "c03-due-example-from-list-02",
+      "task": "Show tasks do I have due December 30 2026",
+      "kind": "tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_list",
+        "s_drawer"
+      ],
+      "options": [
+        "finish",
+        "s_my_tasks",
+        "s_new_filter"
+      ],
+      "expected": "s_my_tasks"
+    },
+    {
+      "id": "c04-due-example-from-list-03",
+      "task": "Show tasks do I have due December 30 2026",
+      "kind": "tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_list",
+        "s_drawer",
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c05-incomplete-from-high-01",
+      "task": "Show incomplete tasks by December 30 2026",
+      "kind": "incomplete_tasks_by_date",
+      "question": "",
+      "calls": [
+        "s_high_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "s_drawer"
+    },
+    {
+      "id": "c06-incomplete-from-high-02",
+      "task": "Show incomplete tasks by December 30 2026",
+      "kind": "incomplete_tasks_by_date",
+      "question": "",
+      "calls": [
+        "s_high_list",
+        "s_drawer"
+      ],
+      "options": [
+        "finish",
+        "s_my_tasks",
+        "s_new_filter"
+      ],
+      "expected": "s_my_tasks"
+    },
+    {
+      "id": "c07-incomplete-from-high-03",
+      "task": "Show incomplete tasks by December 30 2026",
+      "kind": "incomplete_tasks_by_date",
+      "question": "",
+      "calls": [
+        "s_high_list",
+        "s_drawer",
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c08-high-priority-fresh-01",
+      "task": "Show high priority tasks",
+      "kind": "high_priority_tasks",
+      "question": "",
+      "calls": [
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "s_drawer"
+    },
+    {
+      "id": "c09-high-priority-fresh-02",
+      "task": "Show high priority tasks",
+      "kind": "high_priority_tasks",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer"
+      ],
+      "options": [
+        "finish",
+        "s_my_tasks",
+        "s_new_filter"
+      ],
+      "expected": "s_new_filter"
+    },
+    {
+      "id": "c10-high-priority-fresh-03",
+      "task": "Show high priority tasks",
+      "kind": "high_priority_tasks",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter"
+      ],
+      "options": [
+        "finish",
+        "s_editor_custom",
+        "s_editor_high"
+      ],
+      "expected": "s_editor_high"
+    },
+    {
+      "id": "c11-high-priority-fresh-04",
+      "task": "Show high priority tasks",
+      "kind": "high_priority_tasks",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_high"
+      ],
+      "options": [
+        "finish",
+        "s_filter_named_high"
+      ],
+      "expected": "s_filter_named_high"
+    },
+    {
+      "id": "c12-high-priority-fresh-05",
+      "task": "Show high priority tasks",
+      "kind": "high_priority_tasks",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_high",
+        "s_filter_named_high"
+      ],
+      "options": [
+        "finish",
+        "s_high_list"
+      ],
+      "expected": "s_high_list"
+    },
+    {
+      "id": "c13-high-priority-fresh-06",
+      "task": "Show high priority tasks",
+      "kind": "high_priority_tasks",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_high",
+        "s_filter_named_high",
+        "s_high_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c14-high-priority-due-fresh-01",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "s_drawer"
+    },
+    {
+      "id": "c15-high-priority-due-fresh-02",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer"
+      ],
+      "options": [
+        "finish",
+        "s_my_tasks",
+        "s_new_filter"
+      ],
+      "expected": "s_new_filter"
+    },
+    {
+      "id": "c16-high-priority-due-fresh-03",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter"
+      ],
+      "options": [
+        "finish",
+        "s_editor_custom",
+        "s_editor_high"
+      ],
+      "expected": "s_editor_high"
+    },
+    {
+      "id": "c17-high-priority-due-fresh-04",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_high"
+      ],
+      "options": [
+        "finish",
+        "s_filter_named_high"
+      ],
+      "expected": "s_filter_named_high"
+    },
+    {
+      "id": "c18-high-priority-due-fresh-05",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_high",
+        "s_filter_named_high"
+      ],
+      "options": [
+        "finish",
+        "s_high_list"
+      ],
+      "expected": "s_high_list"
+    },
+    {
+      "id": "c19-high-priority-due-fresh-06",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_high",
+        "s_filter_named_high",
+        "s_high_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c20-high-priority-due-reuses-list-01",
+      "task": "Show tasks with high priority that are due to January 18 2027",
+      "kind": "high_priority_tasks_due_on_date",
+      "question": "",
+      "calls": [
+        "s_high_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c21-completed-fresh-01",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "s_drawer"
+    },
+    {
+      "id": "c22-completed-fresh-02",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer"
+      ],
+      "options": [
+        "finish",
+        "s_my_tasks",
+        "s_new_filter"
+      ],
+      "expected": "s_new_filter"
+    },
+    {
+      "id": "c23-completed-fresh-03",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter"
+      ],
+      "options": [
+        "finish",
+        "s_editor_custom",
+        "s_editor_high"
+      ],
+      "expected": "s_editor_custom"
+    },
+    {
+      "id": "c24-completed-fresh-04",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_custom"
+      ],
+      "options": [
+        "finish",
+        "s_criteria_menu"
+      ],
+      "expected": "s_criteria_menu"
+    },
+    {
+      "id": "c25-completed-fresh-05",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_custom",
+        "s_criteria_menu"
+      ],
+      "options": [
+        "finish",
+        "s_editor_complete"
+      ],
+      "expected": "s_editor_complete"
+    },
+    {
+      "id": "c26-completed-fresh-06",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_custom",
+        "s_criteria_menu",
+        "s_editor_complete"
+      ],
+      "options": [
+        "finish",
+        "s_filter_named_completed"
+      ],
+      "expected": "s_filter_named_completed"
+    },
+    {
+      "id": "c27-completed-fresh-07",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_custom",
+        "s_criteria_menu",
+        "s_editor_complete",
+        "s_filter_named_completed"
+      ],
+      "options": [
+        "finish",
+        "s_completed_collapsed"
+      ],
+      "expected": "s_completed_collapsed"
+    },
+    {
+      "id": "c28-completed-fresh-08",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_custom",
+        "s_criteria_menu",
+        "s_editor_complete",
+        "s_filter_named_completed",
+        "s_completed_collapsed"
+      ],
+      "options": [
+        "finish",
+        "s_completed_list",
+        "s_drawer"
+      ],
+      "expected": "s_completed_list"
+    },
+    {
+      "id": "c29-completed-fresh-09",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_my_tasks",
+        "s_drawer",
+        "s_new_filter",
+        "s_editor_custom",
+        "s_criteria_menu",
+        "s_editor_complete",
+        "s_filter_named_completed",
+        "s_completed_collapsed",
+        "s_completed_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c30-completed-from-high-list-01",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_high_list"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "s_drawer"
+    },
+    {
+      "id": "c31-completed-from-high-list-02",
+      "task": "Show completed tasks for December 30 2026",
+      "kind": "completed_tasks_for_date",
+      "question": "",
+      "calls": [
+        "s_high_list",
+        "s_drawer"
+      ],
+      "options": [
+        "finish",
+        "s_my_tasks",
+        "s_new_filter"
+      ],
+      "expected": "s_new_filter"
+    },
+    {
+      "id": "c99-unknown-prompt-asks-model",
+      "task": "Play some music",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s_my_tasks"
+      ],
+      "options": [
+        "finish",
+        "s_drawer"
+      ],
+      "expected": "ask_model"
+    }
+  ]
+}

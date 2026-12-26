@@ -2449,6 +2449,102 @@
           }
         }
       ]
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks",
+      "package": "org.tasks",
+      "anchor": "tasks",
+      "tasks": [
+        {
+          "id": "tasks_due_on_date",
+          "description": "Show tasks in Tasks, grouped by due date.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Due date to show, e.g. December 30 2026.",
+              "example": "December 30 2026"
+            }
+          },
+          "anchor": {
+            "kind": "tasks_due_on_date",
+            "mission": "Show tasks due to {date}"
+          }
+        },
+        {
+          "id": "high_priority_tasks",
+          "description": "Show high priority tasks in Tasks.",
+          "anchor": {
+            "kind": "high_priority_tasks",
+            "mission": "Show high priority tasks"
+          }
+        },
+        {
+          "id": "high_priority_tasks_due_on_date",
+          "description": "Show high priority tasks in Tasks by due date.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Due date to show, e.g. January 18 2027.",
+              "example": "January 18 2027"
+            }
+          },
+          "anchor": {
+            "kind": "high_priority_tasks_due_on_date",
+            "mission": "Show tasks with high priority that due to {date}"
+          }
+        },
+        {
+          "id": "completed_tasks_for_date",
+          "description": "Show completed tasks in Tasks.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Date to show completed tasks for, e.g. December 30 2026.",
+              "example": "December 30 2026"
+            }
+          },
+          "anchor": {
+            "kind": "completed_tasks_for_date",
+            "mission": "Show completed tasks for {date}"
+          }
+        },
+        {
+          "id": "incomplete_tasks_by_date",
+          "description": "Show incomplete tasks in Tasks by due date.",
+          "params": {
+            "date": {
+              "type": "date",
+              "required": true,
+              "description": "Date to show incomplete tasks by, e.g. December 30 2026.",
+              "example": "December 30 2026"
+            }
+          },
+          "anchor": {
+            "kind": "incomplete_tasks_by_date",
+            "mission": "Show incomplete tasks by {date}"
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
     }
   ]
 }
