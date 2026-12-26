@@ -235,48 +235,120 @@ class AnchorPlanSource(
         installed: List<InstalledApp>,
         available: List<AnchorCapability>,
     ): PlanDecision {
-        val request = ModelRequest(
-            messages = listOf(
-                ModelMessage("system", systemLocal(available)),
-                ModelMessage("user", user(goal, results, collected, installed)),
-            ),
-            // Reasoning models can spend the completion budget before the one
-            // planning line, leaving an empty reply at a smaller budget.
-            maxTokens = 1200,
-            reasoningEffort = "low",
+        val messages = mutableListOf(
+            ModelMessage("system", systemLocal(available)),
+            ModelMessage("user", user(goal, results, collected, installed)),
         )
         var usage = ModelUsage()
-        var text = ""
-        for (attempt in 1..MAX_ATTEMPTS) {
-            val reply = try {
-                val grammar = model as? ModelWithGrammar
-                if (grammar != null) {
-                    grammar.complete(request, grammarFor(available))
-                } else {
-                    model.complete(request)
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Throwable) {
-                null
-            }
-            if (reply != null) {
-                usage = usage.plus(reply.usage)
-                text = reply.text
-            }
-            if (text.isNotBlank()) break
-        }
-        val step = firstLine(text)?.let { parse(it, apps, available, goal) }
-        // A failed or empty reply is no step, not "done": the caller must not
-        // report a goal finished when nothing planned it.
-        return if (step == null) {
-            PlanDecision(
-                step = null,
-                usage = usage,
-                error = HopaError(ErrorCodes.MODEL, "the planner returned no step"),
+        var lookups = 0
+        var corrections = 0
+        while (true) {
+            val request = ModelRequest(
+                messages = messages.toList(),
+                // Reasoning models can spend the completion budget before the one
+                // planning line, leaving an empty reply at a smaller budget.
+                maxTokens = 1200,
+                reasoningEffort = "low",
             )
-        } else {
-            PlanDecision(step = step, usage = usage)
+            var text = ""
+            for (attempt in 1..MAX_ATTEMPTS) {
+                val reply = try {
+                    val grammar = model as? ModelWithGrammar
+                    if (grammar != null) {
+                        grammar.complete(request, grammarFor(available))
+                    } else {
+                        model.complete(request)
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Throwable) {
+                    null
+                }
+                if (reply != null) {
+                    usage = usage.plus(reply.usage)
+                    text = reply.text
+                }
+                if (text.isNotBlank()) break
+            }
+            if (text.isBlank()) {
+                return PlanDecision(
+                    step = null,
+                    usage = usage,
+                    error = HopaError(ErrorCodes.MODEL, "the planner model call failed"),
+                )
+            }
+            val line = firstLine(text)
+                ?: return PlanDecision(
+                    step = null,
+                    usage = usage,
+                    error = HopaError(ErrorCodes.MODEL, "the planner returned no step"),
+                )
+            val lookup = lookupTarget(line)
+            if (lookup != null) {
+                if (lookups >= maxLookups) {
+                    return PlanDecision(
+                        step = null,
+                        usage = usage,
+                        error = HopaError(ErrorCodes.MODEL, "the planner asked for too many app lookups"),
+                    )
+                }
+                lookups += 1
+                val found = available.firstOrNull {
+                    it.id.equals(lookup, ignoreCase = true) || it.name.equals(lookup, ignoreCase = true)
+                }
+                val answer = if (found != null) {
+                    "CAPABILITY FOR ${found.id}:\n" + AnchorCapabilityCatalog.detail(found)
+                } else {
+                    "No anchor app '$lookup' is supported. Supported anchor apps: " +
+                        available.joinToString(", ") { it.id }
+                }
+                messages += ModelMessage("assistant", line)
+                messages += ModelMessage(
+                    "user",
+                    answer + "\n\nPLAN THE NEXT STEP. Reply with one line: <target>: <text>.",
+                )
+                continue
+            }
+            val target = line.substringBefore(':').trim()
+            val missionText = line.substringAfter(':', "").trim()
+            val capability = available.firstOrNull {
+                it.id.equals(target, ignoreCase = true) || it.name.equals(target, ignoreCase = true)
+            }
+            if (capability != null && corrections < MAX_CORRECTIONS) {
+                val app = apps.firstOrNull { matches(capability, it) }
+                val probe = missionText.replace(RESULT_SLOT, "a value")
+                val parsed = if (app != null && missionText.isNotBlank()) {
+                    MissionParser.parse(app, probe)
+                } else {
+                    null
+                }
+                val valid = parsed?.status == "OK" &&
+                    parsed.kind?.let { kind -> capability.missions.any { it.kind == kind } } == true
+                if (!valid) {
+                    corrections += 1
+                    messages += ModelMessage("assistant", line)
+                    messages += ModelMessage(
+                        "user",
+                        "That is not a valid ${capability.id} mission. CAPABILITY FOR ${capability.id}:\n" +
+                            AnchorCapabilityCatalog.detail(capability) +
+                            "\n\nReply with one line in the mission's own shape, or \"model: <text>\" " +
+                            "only when no anchor app covers the step.",
+                    )
+                    continue
+                }
+            }
+            val step = parse(text, apps, available, goal)
+            // A failed or empty reply is no step, not "done": the caller must not
+            // report a goal finished when nothing planned it.
+            return if (step == null) {
+                PlanDecision(
+                    step = null,
+                    usage = usage,
+                    error = HopaError(ErrorCodes.MODEL, "the planner returned no step"),
+                )
+            } else {
+                PlanDecision(step = step, usage = usage)
+            }
         }
     }
 
@@ -370,6 +442,12 @@ class AnchorPlanSource(
                 "step of the goal; the one-app tool handles that step.\n",
         )
         append(
+            "The list below is only an index. Before writing a mission for an app, request that " +
+                "app's mission shapes with a skill lookup line: \"lookup: <app id>\". You will get " +
+                "the app's fields, mission templates and examples in the next message. Use at most " +
+                "$maxLookups lookups per step.\n",
+        )
+        append(
             "When one of the ANCHOR APPS below covers the next part of the goal, write its mission " +
                 "in the app's own shape with the values filled in. The tool tries the app's deep links, " +
                 "intents and internal APIs first, then the anchor: it runs the whole app flow by itself.\n",
@@ -391,11 +469,11 @@ class AnchorPlanSource(
         )
         append("One step per reply. Use the results of the steps already done; never invent new values.\n")
         append(
-            "Reply with exactly one line: <target>: <text>, where target is one of the app ids below, " +
-                "\"model\" or \"done\".\n\n",
+            "Reply with exactly one line: either \"lookup: <app id>\" or " +
+                "\"<target>: <text>\", where target is one of the app ids below, \"model\" or \"done\".\n\n",
         )
         append("SUPPORTED ANCHOR APPS:\n")
-        append(AnchorCapabilityCatalog.inlineDigest(capabilities))
+        append(AnchorCapabilityCatalog.indexDigest(capabilities))
     }
 
     private fun user(
@@ -441,7 +519,7 @@ class AnchorPlanSource(
 
     /** The sampler constraint for on-device models that support one. */
     private fun grammarFor(capabilities: List<AnchorCapability>): String {
-        val targets = capabilities.map { it.id }.distinct() + listOf("model", "done")
+        val targets = listOf("lookup") + capabilities.map { it.id }.distinct() + listOf("model", "done")
         return """
             root ::= ws target ": " text nl? ws
             target ::= ${targets.joinToString(" | ") { "\"$it\"" }}

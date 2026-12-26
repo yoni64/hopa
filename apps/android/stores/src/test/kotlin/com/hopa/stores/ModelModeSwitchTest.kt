@@ -1,7 +1,5 @@
-package com.hopa.app.runtime
+package com.hopa.stores
 
-import com.hopa.stores.AppSettings
-import com.hopa.stores.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
@@ -13,8 +11,11 @@ class ModelModeSwitchTest {
         private val state = MutableStateFlow(initial)
         override val settings: Flow<AppSettings> = state
         val current: AppSettings get() = state.value
+        var updates: Int = 0
+            private set
 
         override suspend fun update(transform: (AppSettings) -> AppSettings) {
+            updates++
             state.value = transform(state.value)
         }
 
@@ -76,5 +77,42 @@ class ModelModeSwitchTest {
 
         assertEquals("graph", settings.current.stepSource)
         assertEquals("", settings.current.stepSourceBeforeOffline)
+    }
+
+    @Test
+    fun `an on-device model stays available without Wi-Fi`() = runBlocking {
+        val settings = FakeSettings(AppSettings(provider = "on-device", stepSource = "auto"))
+        val switch = ModelModeSwitch(settings) { false }
+
+        switch.reconcile()
+
+        assertEquals("auto", settings.current.stepSource)
+        assertEquals("", settings.current.stepSourceBeforeOffline)
+        assertEquals(0, settings.updates)
+    }
+
+    @Test
+    fun `switching to on-device offline restores the saved mode`() = runBlocking {
+        val settings = FakeSettings(AppSettings(provider = "deepseek", stepSource = "auto"))
+        val switch = ModelModeSwitch(settings) { false }
+
+        switch.reconcile()
+        assertEquals("graph", settings.current.stepSource)
+        settings.update { it.copy(provider = "on-device") }
+        switch.reconcile()
+
+        assertEquals("auto", settings.current.stepSource)
+        assertEquals("", settings.current.stepSourceBeforeOffline)
+    }
+
+    @Test
+    fun `reconcile does not write when nothing changes`() = runBlocking {
+        val settings = FakeSettings(AppSettings(stepSource = "auto"))
+        val switch = ModelModeSwitch(settings) { true }
+
+        switch.reconcile()
+        switch.reconcile()
+
+        assertEquals(0, settings.updates)
     }
 }

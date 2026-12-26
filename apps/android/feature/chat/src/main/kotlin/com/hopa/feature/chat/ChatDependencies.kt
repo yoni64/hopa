@@ -90,6 +90,9 @@ interface ChatDependencies {
     /** Copy a picked or captured file into the composer, replacing the old one. */
     suspend fun intakeAttachment(uri: android.net.Uri, hint: String?) = Unit
 
+    /** Reconcile Steps mode with connectivity before a turn reads its flags. */
+    suspend fun reconcileModelMode() = Unit
+
     fun planRequest(goal: String, runId: String, traceId: String): TurnRequest
 
     suspend fun request(

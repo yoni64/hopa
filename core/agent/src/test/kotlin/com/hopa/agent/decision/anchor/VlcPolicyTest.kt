@@ -164,38 +164,35 @@ class VlcPolicyTest {
         node("action_title", text = "1 selected", id = "action_bar_title"),
     )
 
-    private fun addDialog(
-        name: String = "Playlist name",
-        focused: Boolean = true,
-        withSelected: Boolean = false,
-    ) = screen(
-        node("create_title", text = "Create new playlist", id = "textView9"),
-        node(
-            "name_field",
-            type = "android.widget.EditText",
-            text = name,
-            clickable = true,
-            focused = focused,
-        ),
-        node(
-            "create",
-            type = "android.widget.Button",
-            text = "CREATE",
-            id = "dialog_playlist_create",
-            clickable = true,
-        ),
-        node("existing", text = "Add to existing playlist", id = "selected_playlist_count"),
-        node("media", text = "1 media", id = "medias"),
-        node("list", type = "androidx.recyclerview.widget.RecyclerView", id = "dialog_list_container"),
-        if (withSelected) {
-            node("selected", type = "android.widget.ImageView", id = "selected_check")
-        } else {
-            node("empty", text = "No playlist found.", id = "android:id/empty")
-        },
-        node("new_row", text = playlist, id = "textView16"),
-        node("new_subtitle", text = "0 media", id = "subtitle"),
-        node("save", type = "android.widget.Button", text = "SAVE", id = "dialog_playlist_save", clickable = true),
-    )
+    private fun addDialog(name: String = "Playlist name", focused: Boolean = true, withSelected: Boolean = false) =
+        screen(
+            node("create_title", text = "Create new playlist", id = "textView9"),
+            node(
+                "name_field",
+                type = "android.widget.EditText",
+                text = name,
+                clickable = true,
+                focused = focused,
+            ),
+            node(
+                "create",
+                type = "android.widget.Button",
+                text = "CREATE",
+                id = "dialog_playlist_create",
+                clickable = true,
+            ),
+            node("existing", text = "Add to existing playlist", id = "selected_playlist_count"),
+            node("media", text = "1 media", id = "medias"),
+            node("list", type = "androidx.recyclerview.widget.RecyclerView", id = "dialog_list_container"),
+            if (withSelected) {
+                node("selected", type = "android.widget.ImageView", id = "selected_check")
+            } else {
+                node("empty", text = "No playlist found.", id = "android:id/empty")
+            },
+            node("new_row", text = playlist, id = "textView16"),
+            node("new_subtitle", text = "0 media", id = "subtitle"),
+            node("save", type = "android.widget.Button", text = "SAVE", id = "dialog_playlist_save", clickable = true),
+        )
 
     private fun playlistCreated() = screen(
         node("playlists", type = "androidx.recyclerview.widget.RecyclerView", id = "playlist_list"),

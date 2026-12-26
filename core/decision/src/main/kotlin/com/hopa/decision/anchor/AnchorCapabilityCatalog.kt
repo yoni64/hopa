@@ -70,6 +70,21 @@ object AnchorCapabilityCatalog {
         }
     }
 
+    /**
+     * The short index an on-device planner reads before asking for one app's
+     * detail. Only ids, names and mission kinds fit the tiny local context.
+     */
+    fun indexDigest(capabilities: List<AnchorCapability>): String = buildString {
+        for (app in capabilities) {
+            append("- ").append(app.id).append(" — ").append(app.name)
+            if (app.packageName.isNotBlank()) append(" (").append(app.packageName).append(")")
+            if (app.sends) append(" [sends]")
+            val kinds = app.missions.joinToString(", ") { it.kind }
+            if (kinds.isNotBlank()) append(": ").append(kinds)
+            append("\n")
+        }
+    }
+
     /** The detailed capability of one app: mission shapes, slots, templates and examples. */
     fun detail(app: AnchorCapability): String = buildString {
         append(app.id).append(" — ").append(app.name)

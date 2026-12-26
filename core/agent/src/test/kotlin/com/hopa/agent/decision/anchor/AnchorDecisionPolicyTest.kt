@@ -476,13 +476,15 @@ class AnchorDecisionPolicyTest {
     }
 
     @Test
-    fun `a No consumes the question without acting`() {
+    fun `a No consumes the question and ends the turn as refused`() {
         val guarded = approvalOnly(app)
         val store = AnchorApprovalStore()
         AnchorDecisionPolicy(send, listOf(guarded), approvals = store)
             .on(send, draft("a@b.com", "Lunch", "see you at 1"))
         val resumed = AnchorDecisionPolicy("No, cancel", listOf(guarded), approvals = store)
-        assertEquals(Decision.NoPath, resumed.on("No, cancel", draft("a@b.com", "Lunch", "see you at 1")))
+        val denied = resumed.on("No, cancel", draft("a@b.com", "Lunch", "see you at 1")) as Decision.Say
+        assertEquals(com.hopa.contracts.error.ErrorCodes.REFUSED, denied.error?.code)
+        assertTrue(denied.answer.contains("You said no"), denied.answer)
         // the No is consumed: the next Yes has nothing to resume
         val yes = AnchorDecisionPolicy("Yes, go ahead", listOf(guarded), approvals = store)
         assertEquals(Decision.NoPath, yes.on("Yes, go ahead", draft("a@b.com", "Lunch", "see you at 1")))

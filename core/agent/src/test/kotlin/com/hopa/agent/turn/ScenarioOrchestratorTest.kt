@@ -596,6 +596,38 @@ class ScenarioOrchestratorTest {
     }
 
     @Test
+    fun `a denied anchor approval ends the scenario as refused`() = runBlocking {
+        val anchor = approvalApp()
+        val start = screen(TEST, button("go", "GO"), ObservationNode(text = "START"))
+        val ready = screen(TEST, button("send", "SEND"), ObservationNode(text = "READY"))
+        val done = screen(TEST, ObservationNode(text = "DONE"))
+        val firstDevice = FlowDevice(listOf(start, ready, done))
+        val approvals = AnchorApprovalStore()
+        val clock = FakeClock()
+        val plan = MissionPlan(
+            goal = "send hello",
+            steps = listOf(
+                MissionPlanStep(app = "outward", kind = "send", mission = "send hello", outward = false),
+            ),
+        )
+        val asked = orchestratorFor(firstDevice, anchor, clock, approvals).run(
+            requestFor(firstDevice),
+            plan,
+        )
+        assertNotNull(asked.pending)
+
+        val secondDevice = FlowDevice(listOf(ready, done))
+        val denied = orchestratorFor(secondDevice, anchor, clock, approvals).run(
+            requestFor(secondDevice, goal = "No, cancel"),
+            plan,
+            resume = asked.pending,
+        )
+        assertEquals(ErrorCodes.REFUSED, denied.error?.code)
+        assertEquals("FAILED", denied.steps.single().status)
+        assertTrue(secondDevice.taps.isEmpty(), "a denied step must never run")
+    }
+
+    @Test
     fun `a denied executor approval refuses the Gmail send with one question`() = runBlocking {
         val gmail = AnchorCatalog.load(listOf("gmail")).single().copy(verifySend = null)
         val device = ScriptedDevice(

@@ -603,6 +603,21 @@
             "kind": "text",
             "value": "Automatic brightness",
             "id": "android:id/title"
+          },
+          {
+            "kind": "desc_prefix",
+            "value": "Screen brightness",
+            "id": "com.android.settings:id/seekbar"
+          },
+          {
+            "kind": "none_desc_prefix",
+            "value": "Screen brightness [max]",
+            "id": "com.android.settings:id/seekbar"
+          },
+          {
+            "kind": "none_desc_prefix",
+            "value": "Screen brightness [min]",
+            "id": "com.android.settings:id/seekbar"
           }
         ]
       },
@@ -671,7 +686,7 @@
         }
       ],
       "explored": [
-        "Automatic brightness off leaves the automatic checkbox unchecked (and adds the Sunlight mode row); the SeekBar spans the screen width and dragging to the far right sets the maximum value (4095 on this MIUI build), far left the minimum (6)."
+        "Automatic brightness off leaves the automatic checkbox unchecked (and adds the Sunlight mode row); the SeekBar spans the screen width and dragging to the far right sets the maximum value (4095 on this MIUI build), far left the minimum (6). The observation carries [max]/[min] on the SeekBar description when the range reaches an endpoint, so max/min are distinguishable."
       ]
     },
     {
@@ -698,6 +713,11 @@
             "kind": "text",
             "value": "Automatic brightness",
             "id": "android:id/title"
+          },
+          {
+            "kind": "desc",
+            "value": "Screen brightness [max]",
+            "id": "com.android.settings:id/seekbar"
           }
         ]
       },
@@ -712,7 +732,7 @@
       },
       "transitions": [],
       "explored": [
-        "Manual brightness has the same accessibility tree at every level; the tracked plan selects this terminal after the right swipe toward max."
+        "Terminal only when the SeekBar description carries [max]; the unchanged manual page is not accepted as max."
       ]
     },
     {
@@ -739,6 +759,11 @@
             "kind": "text",
             "value": "Automatic brightness",
             "id": "android:id/title"
+          },
+          {
+            "kind": "desc",
+            "value": "Screen brightness [min]",
+            "id": "com.android.settings:id/seekbar"
           }
         ]
       },
@@ -753,7 +778,7 @@
       },
       "transitions": [],
       "explored": [
-        "Manual brightness has the same accessibility tree at every level; the tracked plan selects this terminal after the left swipe toward min."
+        "Terminal only when the SeekBar description carries [min]; the unchanged manual page is not accepted as min."
       ]
     }
   ]

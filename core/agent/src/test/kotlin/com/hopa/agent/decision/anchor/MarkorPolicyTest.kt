@@ -99,11 +99,7 @@ class MarkorPolicyTest {
         screen(*children.toTypedArray())
     }
 
-    private fun editor(
-        title: String,
-        body: String,
-        dirty: Boolean,
-    ) = screen(
+    private fun editor(title: String, body: String, dirty: Boolean) = screen(
         node("title", text = title),
         node(
             "editor",
@@ -117,11 +113,7 @@ class MarkorPolicyTest {
         button("save", "Save", pkg + "action_save").copy(enabled = dirty),
     )
 
-    private fun decide(
-        policy: AnchorDecisionPolicy,
-        observation: Observation,
-        step: Int,
-    ): Decision = runBlocking {
+    private fun decide(policy: AnchorDecisionPolicy, observation: Observation, step: Int): Decision = runBlocking {
         policy.decide(
             DecisionInput(context = TurnContext(goal = policyGoal(policy)), observation = observation, step = step),
         ).decision

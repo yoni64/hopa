@@ -79,11 +79,11 @@ class SystemPolicyTest {
         ObservationNode(id = "$pkg:id/recycler_view"),
     )
 
-    private fun brightness(automatic: Boolean) = screen(
+    private fun brightness(automatic: Boolean, level: String = "") = screen(
         title("Brightness level"),
         ObservationNode(
             id = "$pkg:id/seekbar",
-            description = "Screen brightness",
+            description = "Screen brightness" + if (level.isBlank()) "" else " [$level]",
             bounds = listOf(76, 570, 1004, 650),
         ),
         ObservationNode(
@@ -183,5 +183,43 @@ class SystemPolicyTest {
         assertEquals("ui.swipe", act.action.kind)
         assertEquals(800, act.action.x)
         assertEquals(20, act.action.toX)
+    }
+
+    @Test
+    fun `brightness max only finishes when the seekbar reports the max endpoint`() {
+        val goal = "Turn brightness to the max value."
+        var now = 0L
+        val policy = AnchorDecisionPolicy(goal, listOf(app), clock = { now })
+        fun decide(observation: Observation): Decision = runBlocking {
+            policy.decide(
+                DecisionInput(context = TurnContext(goal = goal), observation = observation, step = 0),
+            ).decision
+        }
+        assertTrue(decide(brightness(automatic = false)) is Decision.Act)
+        assertEquals("ui.wait", (decide(brightness(automatic = false)) as Decision.Act).action.kind)
+        now += 1_000
+        // A missed swipe leaves the manual page unchanged: it must not finish.
+        val missed = decide(brightness(automatic = false))
+        assertTrue(missed !is Decision.Say, "missed swipe must not be reported as success: $missed")
+        val done = decide(brightness(automatic = false, level = "max"))
+        assertTrue(done is Decision.Say, "decision=$done")
+    }
+
+    @Test
+    fun `brightness min only finishes when the seekbar reports the min endpoint`() {
+        val goal = "Turn brightness to the min value."
+        var now = 0L
+        val policy = AnchorDecisionPolicy(goal, listOf(app), clock = { now })
+        fun decide(observation: Observation): Decision = runBlocking {
+            policy.decide(
+                DecisionInput(context = TurnContext(goal = goal), observation = observation, step = 0),
+            ).decision
+        }
+        assertTrue(decide(brightness(automatic = false)) is Decision.Act)
+        assertEquals("ui.wait", (decide(brightness(automatic = false)) as Decision.Act).action.kind)
+        now += 1_000
+        assertTrue(decide(brightness(automatic = false)) !is Decision.Say)
+        val done = decide(brightness(automatic = false, level = "min"))
+        assertTrue(done is Decision.Say, "decision=$done")
     }
 }

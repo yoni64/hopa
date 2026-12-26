@@ -108,17 +108,9 @@ class AppTaskCatalog(
                     },
                 )
                 append(") — ").append(spec.description).append("\n")
-                for (param in spec.params.values) {
-                    if (param.description.isNotEmpty()) {
-                        append("    ").append(param.description).append("\n")
-                    }
-                }
             }
-            val generic = app.tasks.firstOrNull { it.id == ANCHOR_TASK }
-            if (generic != null) {
-                append("  ").append(ANCHOR_TASK)
-                append("(request: text) — ").append(generic.description).append("\n")
-            }
+            // The per-app generic "anchor" task is described once by the
+            // caller instead of repeating the same line for every app.
         }
     }
 

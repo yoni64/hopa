@@ -90,6 +90,17 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "none_focused_id",
+            "value": [
+              "com.flauschcode.broccoli:id/new_title",
+              "com.flauschcode.broccoli:id/new_description",
+              "com.flauschcode.broccoli:id/new_servings",
+              "com.flauschcode.broccoli:id/new_preparation_time",
+              "com.flauschcode.broccoli:id/new_ingredients",
+              "com.flauschcode.broccoli:id/new_directions"
+            ]
           }
         ]
       },
@@ -134,6 +145,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_title"
+          },
+          {
+            "kind": "none_text",
+            "value": "${title}",
+            "id": "com.flauschcode.broccoli:id/new_title"
           }
         ]
       },
@@ -147,8 +167,13 @@
           "to": "s4",
           "op": "set_text",
           "action": "ui.type(title)",
-          "target": "focused Title field",
-          "text": "${title}"
+          "target": "Title field",
+          "text": "${title}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/new_title",
+            "match": "exact"
+          }
         }
       ],
       "explored": []
@@ -167,6 +192,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_title"
+          },
+          {
+            "kind": "text",
+            "value": "${title}",
+            "id": "com.flauschcode.broccoli:id/new_title"
           }
         ]
       },
@@ -204,6 +238,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_description"
+          },
+          {
+            "kind": "none_text",
+            "value": "${description}",
+            "id": "com.flauschcode.broccoli:id/new_description"
           }
         ]
       },
@@ -217,8 +260,13 @@
           "to": "s6",
           "op": "set_text",
           "action": "ui.type(description)",
-          "target": "focused Description field",
-          "text": "${description}"
+          "target": "Description field",
+          "text": "${description}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/new_description",
+            "match": "exact"
+          }
         }
       ],
       "explored": []
@@ -237,6 +285,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_description"
+          },
+          {
+            "kind": "text",
+            "value": "${description}",
+            "id": "com.flauschcode.broccoli:id/new_description"
           }
         ]
       },
@@ -280,6 +337,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_description"
+          },
+          {
+            "kind": "text",
+            "value": "${description}",
+            "id": "com.flauschcode.broccoli:id/new_description"
           }
         ]
       },
@@ -319,6 +385,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_servings"
+          },
+          {
+            "kind": "none_text",
+            "value": "${servings}",
+            "id": "com.flauschcode.broccoli:id/new_servings"
           }
         ]
       },
@@ -332,8 +407,13 @@
           "to": "s9",
           "op": "set_text",
           "action": "ui.type(servings)",
-          "target": "focused Servings field",
-          "text": "${servings}"
+          "target": "Servings field",
+          "text": "${servings}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/new_servings",
+            "match": "exact"
+          }
         }
       ],
       "explored": []
@@ -352,6 +432,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_servings"
+          },
+          {
+            "kind": "text",
+            "value": "${servings}",
+            "id": "com.flauschcode.broccoli:id/new_servings"
           }
         ]
       },
@@ -389,6 +478,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_preparation_time"
+          },
+          {
+            "kind": "none_text",
+            "value": "${preptime}",
+            "id": "com.flauschcode.broccoli:id/new_preparation_time"
           }
         ]
       },
@@ -402,8 +500,13 @@
           "to": "s11",
           "op": "set_text",
           "action": "ui.type(preptime)",
-          "target": "focused Time field",
-          "text": "${preptime}"
+          "target": "Time field",
+          "text": "${preptime}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/new_preparation_time",
+            "match": "exact"
+          }
         }
       ],
       "explored": []
@@ -422,6 +525,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_preparation_time"
+          },
+          {
+            "kind": "text",
+            "value": "${preptime}",
+            "id": "com.flauschcode.broccoli:id/new_preparation_time"
           }
         ]
       },
@@ -459,6 +571,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_ingredients"
+          },
+          {
+            "kind": "none_text",
+            "value": "${ingredients}",
+            "id": "com.flauschcode.broccoli:id/new_ingredients"
           }
         ]
       },
@@ -472,8 +593,13 @@
           "to": "s13",
           "op": "set_text",
           "action": "ui.type(ingredients)",
-          "target": "focused Ingredients field",
-          "text": "${ingredients}"
+          "target": "Ingredients field",
+          "text": "${ingredients}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/new_ingredients",
+            "match": "exact"
+          }
         }
       ],
       "explored": []
@@ -492,6 +618,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_ingredients"
+          },
+          {
+            "kind": "text",
+            "value": "${ingredients}",
+            "id": "com.flauschcode.broccoli:id/new_ingredients"
           }
         ]
       },
@@ -529,6 +664,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_directions"
+          },
+          {
+            "kind": "none_text",
+            "value": "${directions}",
+            "id": "com.flauschcode.broccoli:id/new_directions"
           }
         ]
       },
@@ -542,8 +686,13 @@
           "to": "s15",
           "op": "set_text",
           "action": "ui.type(directions)",
-          "target": "focused Directions field",
-          "text": "${directions}"
+          "target": "Directions field",
+          "text": "${directions}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/new_directions",
+            "match": "exact"
+          }
         }
       ],
       "explored": []
@@ -562,6 +711,15 @@
           {
             "kind": "text",
             "value": "New Recipe"
+          },
+          {
+            "kind": "focused_id",
+            "value": "com.flauschcode.broccoli:id/new_directions"
+          },
+          {
+            "kind": "text",
+            "value": "${directions}",
+            "id": "com.flauschcode.broccoli:id/new_directions"
           }
         ]
       },
@@ -791,7 +949,12 @@
           "op": "set_text",
           "action": "ui.type(title)",
           "target": "focused recipe search box",
-          "text": "${title}"
+          "text": "${title}",
+          "find": {
+            "by": "resource-id",
+            "value": "com.flauschcode.broccoli:id/search_src_text",
+            "match": "exact"
+          }
         }
       ],
       "explored": [

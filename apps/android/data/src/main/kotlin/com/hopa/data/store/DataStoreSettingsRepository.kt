@@ -31,7 +31,9 @@ class DataStoreSettingsRepository(
             // write whole-map snapshots and silently revert each other (the
             // sync cursor, the title record and the credential epoch all share
             // this path with the UI and the sign-in flow).
-            val next = transform(settingsFrom(prefs))
+            val current = settingsFrom(prefs)
+            val next = transform(current)
+            if (next == current) return@edit
             prefs[PROVIDER] = next.provider
             prefs[ENDPOINT] = next.endpoint
             prefs[MODEL] = next.model

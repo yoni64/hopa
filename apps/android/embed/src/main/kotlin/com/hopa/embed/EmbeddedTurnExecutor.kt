@@ -31,7 +31,7 @@ internal class EmbeddedTurnExecutor(
             instantCommands = current.settings.instantCommands,
             useGraphs = current.settings.stepSource != "model",
             graphFallback = current.settings.stepSource != "graph",
-            cloudFallback = config.cloudFallback,
+            cloudFallback = current.settings.stepSourceBeforeOffline.isBlank() && config.cloudFallback,
             planFirst = false,
             planApproved = false,
             vision = false,

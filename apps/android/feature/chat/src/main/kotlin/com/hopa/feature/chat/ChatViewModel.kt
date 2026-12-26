@@ -464,6 +464,9 @@ class ChatViewModel @Inject constructor(
             val now = System.currentTimeMillis()
             if (appendUser) appendUserMessage(conversation.id, body, attachment, now)
             val history = conversation.messages.map { ModelMessage(it.role, it.text) }
+            // Connectivity can have changed since the settings snapshot was
+            // read: reconcile before choosing graph/plan/model flags.
+            container.reconcileModelMode()
             val current = container.settings.settings.first()
             // A graph needs no plan: asking for steps to "open Wi-Fi
             // settings" is slower than following them, and the turn has the
@@ -491,7 +494,10 @@ class ChatViewModel @Inject constructor(
 
             // Plan-first gate: show the plan before anything is tapped. A plan
             // asks for steps, so no surface is opened and nothing is observed.
-            if (current.planFirst && planApprovedFor != body && graphTarget == null) {
+            // Offline graph-only mode has no model to write a plan with, so it
+            // runs the anchor/graph path directly.
+            val offlineGraphOnly = current.stepSourceBeforeOffline.isNotBlank()
+            if (current.planFirst && planApprovedFor != body && graphTarget == null && !offlineGraphOnly) {
                 val outcome = container.runTurn(
                     container.planRequest(
                         goal = body,

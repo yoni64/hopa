@@ -278,14 +278,14 @@ class AppContainer @Inject constructor(@ApplicationContext context: Context) : C
         secrets = KeystoreSecretStore(context),
     )
 
-    /** Wi-Fi off switches Steps to graph-only and Wi-Fi on restores the configured mode. */
-    private val modelMode = com.hopa.app.runtime.ModelModeSwitch(
+    /** Wi-Fi off switches network models to graph-only; Wi-Fi on restores the configured mode. */
+    private val modelMode = com.hopa.stores.ModelModeSwitch(
         settings = settings,
         online = { internetAvailable() },
     )
 
     /** Apply the phone's current connectivity to the stored Steps mode. */
-    suspend fun reconcileModelMode() {
+    override suspend fun reconcileModelMode() {
         runCatching { modelMode.reconcile() }
     }
 

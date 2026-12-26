@@ -30,14 +30,15 @@ class AnchorPlanSourceTest {
         }
     }
 
-    private class ScriptedGrammarModel(private val reply: String) : ModelWithGrammar {
+    private class ScriptedGrammarModel(private val replies: List<String>) : ModelWithGrammar {
+        constructor(reply: String) : this(listOf(reply))
         val grammars = mutableListOf<String>()
         val requests = mutableListOf<ModelRequest>()
 
         override suspend fun complete(request: ModelRequest, grammar: String): ModelReply {
             grammars += grammar
             requests += request
-            return ModelReply(reply, ModelUsage(totalTokens = 3))
+            return ModelReply(replies[minOf(requests.size - 1, replies.lastIndex)], ModelUsage(totalTokens = 3))
         }
 
         override suspend fun complete(request: ModelRequest): ModelReply = ModelReply("", ModelUsage())
@@ -341,13 +342,32 @@ class AnchorPlanSourceTest {
     }
 
     @Test
-    fun `the inline on-device manifest carries choices defaults and task hints`() = runBlocking {
+    fun `the on-device planner looks up one app and gets its choices defaults and task hints`() = runBlocking {
+        val model = ScriptedGrammarModel(
+            listOf(
+                "lookup: maps",
+                "maps: navigate from Haifa to Tel Aviv",
+            ),
+        )
+        val step = planner(model).next("drive from Haifa to Tel Aviv", emptyList(), emptyMap()).step
+        assertTrue(step is PlannedStep.Anchor, "step=$step")
+        val first = model.requests.first().messages.first().content
+        assertTrue(first.contains("lookup: <app id>"), first)
+        assertFalse(first.contains("mode: enum? (default|car|walk|transit|bicycle)"), first)
+        val second = model.requests.last().messages
+        assertTrue(second.any { it.role == "assistant" && it.content == "lookup: maps" }, "$second")
+        val detail = second.last().content
+        assertTrue(detail.contains("navigate — Navigate between two places"), detail)
+        assertTrue(detail.contains("mode: enum? (default|car|walk|transit|bicycle) default default"), detail)
+    }
+
+    @Test
+    fun `the on-device index stays small enough for the local context`() = runBlocking {
         val model = ScriptedGrammarModel("done: ok")
         planner(model).next("anything", emptyList(), emptyMap())
         val system = model.requests.single().messages.first().content
-        assertTrue(system.contains("folder must be one of: all, draft, drafts, important"), system)
-        assertTrue(system.contains("navigate — Navigate between two places"), system)
-        assertTrue(system.contains("mode: enum? (default|car|walk|transit|bicycle) default default"), system)
+        assertTrue(system.length < 5_000, "local planner prompt is ${system.length} chars")
+        assertFalse(system.contains("folder must be one of"), system)
     }
 
     @Test
@@ -374,15 +394,18 @@ class AnchorPlanSourceTest {
     }
 
     @Test
-    fun `an on-device model gets the compact manifest inline and no lookup protocol`() = runBlocking {
+    fun `an on-device model gets the short index and the lookup protocol`() = runBlocking {
         val model = ScriptedGrammarModel("done: ok")
         val planner = planner(model)
 
         planner.next("anything", emptyList(), emptyMap())
 
         val system = model.requests.single().messages.first().content
-        assertTrue(system.contains("say like: Share generated picture on {app} to {contact}"), system)
-        assertFalse(system.contains("lookup: <app id>"), system)
+        assertTrue(system.contains("lookup: <app id>"), system)
+        assertTrue(system.contains("gemini"), system)
+        assertFalse(system.contains("say like: Share generated picture on {app} to {contact}"), system)
+        val grammar = model.grammars.single()
+        assertTrue(grammar.contains("\"lookup\""), grammar)
         assertEquals(1, model.grammars.size)
     }
 

@@ -128,8 +128,25 @@ class NodeTreeReader(
         } else {
             ""
         }
-        val description = info.contentDescription?.toString().orEmpty()
+        val type = info.className?.toString()?.substringAfterLast('.') ?: "node"
+        val baseDescription = info.contentDescription?.toString().orEmpty()
             .ifEmpty { hint.takeIf { it != text }.orEmpty() }
+        // A SeekBar's accessibility tree is otherwise identical at every
+        // level. Tag the endpoints so anchors can tell max/min apart and never
+        // report a missed swipe as success.
+        val range = if (type.endsWith("SeekBar")) info.rangeInfo else null
+        val rangeTag = range?.let {
+            when {
+                it.max > it.min && it.current >= it.max -> " [max]"
+                it.max > it.min && it.current <= it.min -> " [min]"
+                else -> ""
+            }
+        }.orEmpty()
+        val description = if (baseDescription.isNotEmpty() && rangeTag.isNotEmpty()) {
+            baseDescription + rangeTag
+        } else {
+            baseDescription
+        }
         if (text.isNotEmpty()) {
             texts += text
         }
@@ -152,7 +169,7 @@ class NodeTreeReader(
         info.getBoundsInScreen(bounds)
         return ObservationNode(
             ref = ref,
-            type = info.className?.toString()?.substringAfterLast('.') ?: "node",
+            type = type,
             text = text,
             description = description,
             id = info.viewIdResourceName.orEmpty(),

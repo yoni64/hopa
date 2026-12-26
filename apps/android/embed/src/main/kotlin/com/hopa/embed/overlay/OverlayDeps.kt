@@ -118,6 +118,7 @@ class OverlayDeps(
                 stopRunService = { EmbeddedRunService.stop(context) },
                 setApprovalTimeout = { millis -> runtime.gateway.setTimeoutMillis(millis) },
                 request = { goal, device, settings, runId, traceId, extraMemory, phoneAccess, webAvailable, visibleWeb, budgetMillis, onProgress ->
+                    val active = runtime.loadSettings()
                     runtime.container.request(
                         goal = goal,
                         device = device,
@@ -125,15 +126,15 @@ class OverlayDeps(
                         traceId = traceId,
                     ).copy(
                         memory = extraMemory,
-                        vision = settings.vision,
+                        vision = active.vision,
                         phoneAccess = phoneAccess,
                         onProgress = onProgress,
-                        replay = settings.replaySkills,
-                        instantCommands = settings.instantCommands,
-                        useGraphs = settings.stepSource != "model",
-                        graphFallback = settings.stepSource != "graph",
-                        scenarioPlans = settings.stepSource != "model",
-                        cloudFallback = runtime.config.cloudFallback,
+                        replay = active.replaySkills,
+                        instantCommands = active.instantCommands,
+                        useGraphs = active.stepSource != "model",
+                        graphFallback = active.stepSource != "graph",
+                        scenarioPlans = active.stepSource != "model",
+                        cloudFallback = active.stepSourceBeforeOffline.isBlank() && runtime.config.cloudFallback,
                         surfaceName = device.sourceName,
                         surfaceAvailable = device.sourceName != "fallback",
                         surfaceError = device.lastError,

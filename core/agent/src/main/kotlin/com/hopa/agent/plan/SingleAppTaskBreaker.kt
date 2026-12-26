@@ -5,6 +5,7 @@ import com.hopa.contracts.model.ModelPort
 import com.hopa.contracts.model.ModelRequest
 import com.hopa.decision.task.AppTask
 import com.hopa.decision.task.AppTaskTool
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -35,10 +36,13 @@ class SingleAppTaskBreaker(
             ),
             maxTokens = 300,
         )
-        val reply = runCatching { model.complete(request) }
-            .getOrElse { error ->
-                return TaskBreakResult(reason = "model failed: ${error.message ?: "unknown"}")
-            }
+        val reply = try {
+            model.complete(request)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Throwable) {
+            return TaskBreakResult(reason = "model failed: ${error.message ?: "unknown"}")
+        }
         return parse(reply.text).copy(usage = reply.usage)
     }
 
@@ -57,7 +61,8 @@ class SingleAppTaskBreaker(
         )
         append(
             "If no listed task matches but one app is clearly the target, use the app's " +
-                "\"anchor\" task with the user's request for that app in the \"request\" argument.\n",
+                "\"anchor\" task (request: text) with the user's request for that app in the " +
+                "\"request\" argument.\n",
         )
         append(
             "If the request needs actions in more than one app, reply exactly {\"multi\":true}; " +

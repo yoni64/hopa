@@ -134,6 +134,10 @@ class RunCoordinator(
         // An explicit "call the app function" request must reach the model with
         // the typed catalogue; a graph that opens the app cannot return a value.
         val typed = com.hopa.catalog.routing.AppFunctionIntent.asks(goal)
+        // Offline mode was forced to graph-only: even an explicit typed goal
+        // must not reach a network model while the phone has no Wi-Fi.
+        val offlineGraphOnly = active.stepSourceBeforeOffline.isNotBlank()
+        val allowModel = !offlineGraphOnly
         val character = "Character: ${active.tone} tone, ${active.chattiness} length."
         val memory = listOf(extraMemory, "Current time: $clock", choices, facts, character)
             .filter { it.isNotBlank() }
@@ -162,12 +166,12 @@ class RunCoordinator(
             checkpoints = checkpoints,
             replay = active.replaySkills,
             instantCommands = !typed && active.instantCommands,
-            useGraphs = !typed && active.stepSource != "model",
-            graphFallback = !typed && active.stepSource != "graph",
+            useGraphs = (offlineGraphOnly || !typed) && active.stepSource != "model",
+            graphFallback = allowModel && !typed && active.stepSource != "graph",
             // Planner-routed anchor chains (ADR-0037) ride the same Steps
             // setting as the anchors: off in Model-only steps.
-            scenarioPlans = !typed && active.stepSource != "model",
-            cloudFallback = active.cloudFallback,
+            scenarioPlans = allowModel && !typed && active.stepSource != "model",
+            cloudFallback = allowModel && active.cloudFallback,
             surfaceName = device.sourceName,
             surfaceAvailable = device.sourceName != "fallback",
             surfaceError = device.lastError,

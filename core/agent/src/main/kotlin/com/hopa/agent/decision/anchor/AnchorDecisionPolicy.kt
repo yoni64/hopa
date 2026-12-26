@@ -438,7 +438,17 @@ class AnchorDecisionPolicy(
             }
             if (goal.trim() == reviewed.no) {
                 approvals?.take(goal)
-                return pass("the person said no")
+                // A denial is terminal and recorded as E_REFUSED: it must never
+                // fall through to another rung that could retry the same step.
+                lastReason = "the person said no"
+                return DecisionOutcome(
+                    Decision.Say(
+                        "You said no, so I did not do it.",
+                        error = HopaError(ErrorCodes.REFUSED, "the person said no"),
+                    ),
+                    policy = name,
+                    handoffs = listOf("$name: the person said no"),
+                )
             }
             if (actual != reviewed.state) {
                 // The person answered from outside the reviewed screen (the
@@ -1082,90 +1092,100 @@ class AnchorDecisionPolicy(
     }
 
     private fun transition(tr: AnchorTransition, nodes: List<FlatNode>): Action? {
+        // Captures are part of the candidate transition: if this alternative
+        // cannot be taken, its captures must not leak into the next one.
+        val before = LinkedHashMap(variables)
         applyCaptures(tr, nodes)
-        return when (tr.op) {
-            "click" -> {
-                val find = tr.find ?: return null
-                if (find.point != null) {
-                    // a fixed tap point for a control the tree cannot see
-                    Action(kind = "ui.tap", x = find.point!!.first, y = find.point!!.second)
-                } else if (find.by == "recipient") {
-                    val wanted = ScreenMatcher.fill(find.value, variables)
-                    val (row, address, error) = ScreenMatcher.resolveRecipient(nodes, wanted)
-                    if (row == null) {
-                        lastReason = "recipient: $error"
-                        return null
-                    }
-                    address?.let { variables["to_address"] = it }
-                    val target = ScreenMatcher.tapTarget(row, nodes, find.tapAncestor || find.by == "recipient")
-                    if (target.node.ref.isBlank()) return null
-                    Action(kind = "ui.tap", ref = target.node.ref)
-                } else {
-                    val hit = ScreenMatcher.resolve(find, nodes, variables).first ?: return null
-                    val target = ScreenMatcher.tapTarget(hit, nodes, find.tapAncestor)
-                    val tapPoint = find.tapPoint
-                    if (tapPoint != null) {
-                        // The control's centre sits under an invisible touch
-                        // consumer (Google Maps' swap button): tap at the
-                        // declared fraction of the target's bounds instead.
-                        val bounds = target.node.bounds
-                        if (bounds == null || bounds.size < 4) return null
-                        val x = bounds[0] + ((bounds[2] - bounds[0]) * tapPoint.first).toInt()
-                        val y = bounds[1] + ((bounds[3] - bounds[1]) * tapPoint.second).toInt()
-                        Action(kind = "ui.tap", x = x, y = y)
-                    } else {
-                        if (target.node.ref.isBlank()) return null
-                        Action(kind = "ui.tap", ref = target.node.ref)
-                    }
+        val action = resolveAction(tr, nodes)
+        if (action == null) {
+            variables.clear()
+            variables.putAll(before)
+        }
+        return action
+    }
+
+    private fun resolveAction(tr: AnchorTransition, nodes: List<FlatNode>): Action? = when (tr.op) {
+        "click" -> {
+            val find = tr.find ?: return null
+            if (find.point != null) {
+                // a fixed tap point for a control the tree cannot see
+                Action(kind = "ui.tap", x = find.point!!.first, y = find.point!!.second)
+            } else if (find.by == "recipient") {
+                val wanted = ScreenMatcher.fill(find.value, variables)
+                val (row, address, error) = ScreenMatcher.resolveRecipient(nodes, wanted)
+                if (row == null) {
+                    lastReason = "recipient: $error"
+                    return null
                 }
-            }
-            "long_press" -> {
-                val find = tr.find ?: return null
+                address?.let { variables["to_address"] = it }
+                val target = ScreenMatcher.tapTarget(row, nodes, find.tapAncestor || find.by == "recipient")
+                if (target.node.ref.isBlank()) return null
+                Action(kind = "ui.tap", ref = target.node.ref)
+            } else {
                 val hit = ScreenMatcher.resolve(find, nodes, variables).first ?: return null
                 val target = ScreenMatcher.tapTarget(hit, nodes, find.tapAncestor)
-                if (target.node.ref.isBlank()) return null
-                Action(kind = "ui.longPress", ref = target.node.ref)
-            }
-            "set_text" -> {
-                val find = tr.find
-                val target = find?.let { ScreenMatcher.resolve(it, nodes, variables).first }
-                    ?: nodes.firstOrNull { it.node.focused && it.node.type.endsWith("EditText") }
-                val payload = ScreenMatcher.fill(tr.text.orEmpty(), variables)
-                val text = when {
-                    tr.mode == "prepend" && target != null -> payload + target.node.text
-                    tr.mode == "append" && target != null -> target.node.text + payload
-                    else -> payload
+                val tapPoint = find.tapPoint
+                if (tapPoint != null) {
+                    // The control's centre sits under an invisible touch
+                    // consumer (Google Maps' swap button): tap at the
+                    // declared fraction of the target's bounds instead.
+                    val bounds = target.node.bounds
+                    if (bounds == null || bounds.size < 4) return null
+                    val x = bounds[0] + ((bounds[2] - bounds[0]) * tapPoint.first).toInt()
+                    val y = bounds[1] + ((bounds[3] - bounds[1]) * tapPoint.second).toInt()
+                    Action(kind = "ui.tap", x = x, y = y)
+                } else {
+                    if (target.node.ref.isBlank()) return null
+                    Action(kind = "ui.tap", ref = target.node.ref)
                 }
-                Action(
-                    kind = "ui.type",
-                    text = text,
-                    ref = target?.node?.ref?.takeIf { it.isNotBlank() },
-                )
             }
-            "press" -> if (tr.key == "BACK") {
-                Action(kind = "ui.back")
-            } else {
-                null // HOPA has no Enter action yet: the next rung submits this step
-            }
-            "swipe", "drag" -> {
-                val move = tr.move ?: return null
-                val (x, y, toX, toY) = when {
-                    move.fromX != null && move.fromY != null && move.toX != null && move.toY != null ->
-                        listOf(move.fromX, move.fromY, move.toX, move.toY)
-                    else -> {
-                        // a delta from the resolved node's center, or the screen center
-                        val hit = tr.find?.let { ScreenMatcher.resolve(it, nodes, variables).first }
-                        val bounds = hit?.node?.bounds
-                        val cx = bounds?.let { (it[0] + it[2]) / 2 } ?: SCREEN_CENTER_X
-                        val cy = bounds?.let { (it[1] + it[3]) / 2 } ?: SCREEN_CENTER_Y
-                        listOf(cx, cy, cx + move.deltaX, cy + move.deltaY)
-                    }
-                }
-                Action(kind = "ui.swipe", x = x, y = y, toX = toX, toY = toY)
-            }
-            "set_number" -> setNumber(tr, nodes)
-            else -> null
         }
+        "long_press" -> {
+            val find = tr.find ?: return null
+            val hit = ScreenMatcher.resolve(find, nodes, variables).first ?: return null
+            val target = ScreenMatcher.tapTarget(hit, nodes, find.tapAncestor)
+            if (target.node.ref.isBlank()) return null
+            Action(kind = "ui.longPress", ref = target.node.ref)
+        }
+        "set_text" -> {
+            val find = tr.find
+            val target = find?.let { ScreenMatcher.resolve(it, nodes, variables).first }
+                ?: nodes.firstOrNull { it.node.focused && it.node.type.endsWith("EditText") }
+            val payload = ScreenMatcher.fill(tr.text.orEmpty(), variables)
+            val text = when {
+                tr.mode == "prepend" && target != null -> payload + target.node.text
+                tr.mode == "append" && target != null -> target.node.text + payload
+                else -> payload
+            }
+            Action(
+                kind = "ui.type",
+                text = text,
+                ref = target?.node?.ref?.takeIf { it.isNotBlank() },
+            )
+        }
+        "press" -> if (tr.key == "BACK") {
+            Action(kind = "ui.back")
+        } else {
+            null // HOPA has no Enter action yet: the next rung submits this step
+        }
+        "swipe", "drag" -> {
+            val move = tr.move ?: return null
+            val (x, y, toX, toY) = when {
+                move.fromX != null && move.fromY != null && move.toX != null && move.toY != null ->
+                    listOf(move.fromX, move.fromY, move.toX, move.toY)
+                else -> {
+                    // a delta from the resolved node's center, or the screen center
+                    val hit = tr.find?.let { ScreenMatcher.resolve(it, nodes, variables).first }
+                    val bounds = hit?.node?.bounds
+                    val cx = bounds?.let { (it[0] + it[2]) / 2 } ?: SCREEN_CENTER_X
+                    val cy = bounds?.let { (it[1] + it[3]) / 2 } ?: SCREEN_CENTER_Y
+                    listOf(cx, cy, cx + move.deltaX, cy + move.deltaY)
+                }
+            }
+            Action(kind = "ui.swipe", x = x, y = y, toX = toX, toY = toY)
+        }
+        "set_number" -> setNumber(tr, nodes)
+        else -> null
     }
 
     /**

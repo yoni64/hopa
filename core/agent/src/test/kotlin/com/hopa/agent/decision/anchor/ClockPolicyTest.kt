@@ -55,6 +55,19 @@ class ClockPolicyTest {
         ObservationNode(id = id + "miuix_bottom_navigation_bar", bounds = listOf(0, 2090, 1080, 2179)),
     )
 
+    private fun idleStopwatch() = screen(
+        ObservationNode(id = id + "action_bar_title_expand", text = "Stopwatch"),
+        ObservationNode(id = id + "elapsed_time", bounds = listOf(0, 988, 1080, 1180)),
+        ObservationNode(
+            ref = "start",
+            id = id + "center_btn",
+            description = "Start",
+            clickable = true,
+            bounds = listOf(356, 1799, 724, 2022),
+        ),
+        ObservationNode(id = id + "miuix_bottom_navigation_bar", bounds = listOf(0, 2090, 1080, 2179)),
+    )
+
     private fun stopwatch(paused: Boolean) = screen(
         ObservationNode(id = id + "action_bar_title_expand", text = "Stopwatch"),
         ObservationNode(id = id + "elapsed_time", bounds = listOf(0, 988, 1080, 1180)),
@@ -115,6 +128,34 @@ class ClockPolicyTest {
             timer("02H", "30M", "45S"),
         )
         assertTrue(decision is Decision.Say)
+    }
+
+    @Test
+    fun `timer hour wheel wraps cyclically from 23 toward 2`() {
+        val decision = decide(
+            "Create a timer with 2 hours, 30 minutes, and 45 seconds. Do not start the timer.",
+            timer("23H", "05M", "00S"),
+        )
+        val act = decision as Decision.Act
+        assertEquals("ui.swipe", act.action.kind)
+        assertEquals(207, act.action.x)
+        assertTrue(act.action.toY!! < act.action.y!!, "23 -> 2 moves up/forward, not down")
+    }
+
+    @Test
+    fun `stopwatch run starts an idle stopwatch with its Start button`() {
+        val decision = decide("Run the stopwatch.", idleStopwatch())
+        val act = decision as Decision.Act
+        assertEquals("ui.tap", act.action.kind)
+        assertEquals("start", act.action.ref)
+    }
+
+    @Test
+    fun `stopwatch run resumes a paused stopwatch`() {
+        val decision = decide("Run the stopwatch.", stopwatch(paused = true))
+        val act = decision as Decision.Act
+        assertEquals("ui.tap", act.action.kind)
+        assertEquals("right", act.action.ref)
     }
 
     @Test

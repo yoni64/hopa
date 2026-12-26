@@ -1,6 +1,8 @@
 package com.hopa.embed
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import com.hopa.agent.action.ApprovalPolicy
@@ -44,6 +46,7 @@ import com.hopa.runlog.record.RunRecordFactory
 import com.hopa.runtime.RunGate
 import com.hopa.stores.AppSettings
 import com.hopa.stores.ComparisonStore
+import com.hopa.stores.ModelModeSwitch
 import com.hopa.stores.SettingsRepository
 import java.io.File
 import kotlinx.coroutines.delay
@@ -62,6 +65,10 @@ internal class AndroidEngineRuntime(
     internal val settings: SettingsRepository = DataStoreSettingsRepository(
         context = context,
         secrets = KeystoreSecretStore(context),
+    )
+    private val modelMode = ModelModeSwitch(
+        settings = settings,
+        online = { internetAvailable() },
     )
     internal val database = HopaDatabase.build(context)
     private val clock = AndroidClock()
@@ -156,9 +163,20 @@ internal class AndroidEngineRuntime(
     )
 
     internal suspend fun loadSettings(): AppSettings {
+        // Every embedded/overlay entry point reads settings through here, so
+        // reconciling here keeps their graph/plan flags in step with Wi-Fi.
+        runCatching { modelMode.reconcile() }
         val current = settings.settings.first()
         currentSettings = current
         return current
+    }
+
+    private fun internetAvailable(): Boolean {
+        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return true
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     internal fun deviceFor(current: AppSettings): DevicePort =

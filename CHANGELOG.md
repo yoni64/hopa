@@ -2,6 +2,15 @@
 
 ## Unreleased - app
 
+- Review fixes across the anchors and offline mode: an anchor approval refusal
+  now ends the turn as `E_REFUSED` instead of a fallback handoff; System
+  brightness max/min only finish when the SeekBar reports the matching endpoint;
+  Broccoli's recipe form states carry focus landmarks and explicit field targets;
+  offline graph-only now covers embedded/overlay turns, typed goals and
+  plan-first, while on-device models stay available without Wi-Fi; the on-device
+  planner and single-app task breaker use compact indexes with per-app lookups
+  to fit the local context; failed transition captures no longer leak; model
+  mode reconciliation skips unchanged settings writes.
 - The Tasks anchor (`org.tasks`, Tasks.org 15.15) covers the five supplied
   prompts: show tasks due on a date, show high priority tasks, show high
   priority tasks due on a date, show completed tasks for a date, and show
