@@ -1,0 +1,565 @@
+{
+  "name": "VLC - next-state cases",
+  "provenance": "Case inputs follow the VLC mission templates in app.json: 'Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4' (create_playlist) and 'Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"' (add_to_playlist). 'calls' is the UI history (last element = current state in graph.json); 'options' are that state's graph transitions plus 'finish'; 'expected' is the next state the rules must produce, or 'ask_model' when the engine must fall back to the model. The rules key on the mission kind and progress/history state, never on concrete playlist or file values; history_has s_add_dialog_created / s_add_dialog_existing distinguishes the Download/Browse screens after SAVE from their initial visit for the verification trip to Playlists. add_to_playlist opens the playlist tile and finishes on the playlist detail showing the added video row; if the existing playlist becomes 1 track the grid state is s_playlist_created and a10 opens the detail from there. The last cases pin honest abstentions on an uncovered prompt/kind. Illustrative, NOT held-out evaluation data.",
+  "cases": [
+    {
+      "id": "c01-create-home-open-browse",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_browse_home",
+        "finish"
+      ],
+      "expected": "s_browse_home"
+    },
+    {
+      "id": "c02-create-browse-open-download",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home"
+      ],
+      "options": [
+        "s_download",
+        "s_playlist_created",
+        "s_playlist_grid",
+        "finish"
+      ],
+      "expected": "s_download"
+    },
+    {
+      "id": "c03-create-restored-browse-open-download",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_browse_home"
+      ],
+      "options": [
+        "s_download",
+        "s_playlist_created",
+        "s_playlist_grid",
+        "finish"
+      ],
+      "expected": "s_download"
+    },
+    {
+      "id": "c04-create-download-select-file",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "s_file_selected"
+    },
+    {
+      "id": "c05-create-restored-download-select-file",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "s_file_selected"
+    },
+    {
+      "id": "c06-create-selection-open-add-dialog",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected"
+      ],
+      "options": [
+        "s_add_dialog",
+        "finish"
+      ],
+      "expected": "s_add_dialog"
+    },
+    {
+      "id": "c07-create-dialog-type-name",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog"
+      ],
+      "options": [
+        "s_add_dialog_existing",
+        "s_add_dialog_named",
+        "finish"
+      ],
+      "expected": "s_add_dialog_named"
+    },
+    {
+      "id": "c08-create-named-tap-create",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_named"
+      ],
+      "options": [
+        "s_add_dialog_created",
+        "finish"
+      ],
+      "expected": "s_add_dialog_created"
+    },
+    {
+      "id": "c09-create-created-tap-save",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_named",
+        "s_add_dialog_created"
+      ],
+      "options": [
+        "s_download",
+        "finish"
+      ],
+      "expected": "s_download"
+    },
+    {
+      "id": "c10-create-after-save-navigate-up",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_named",
+        "s_add_dialog_created",
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "s_browse_home"
+    },
+    {
+      "id": "c11-create-after-save-open-playlists",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_named",
+        "s_add_dialog_created",
+        "s_download",
+        "s_browse_home"
+      ],
+      "options": [
+        "s_download",
+        "s_playlist_created",
+        "s_playlist_grid",
+        "finish"
+      ],
+      "expected": "s_playlist_created"
+    },
+    {
+      "id": "c12-create-playlist-created-finish",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_named",
+        "s_add_dialog_created",
+        "s_download",
+        "s_browse_home",
+        "s_playlist_created"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_playlist_added",
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c13-unknown-kind-home-abstain",
+      "task": "Play clip_12_HD_final.mp4 on VLC",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_browse_home",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c14-unknown-kind-download-abstain",
+      "task": "Delete the playlist in VLC",
+      "kind": "",
+      "question": "",
+      "calls": [
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c15-wrong-kind-after-save-abstain",
+      "task": "Open clip_12_HD_final.mp4 in VLC",
+      "kind": "open_file",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_named",
+        "s_add_dialog_created",
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c16-add-home-open-browse",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home"
+      ],
+      "options": [
+        "s_browse_home",
+        "finish"
+      ],
+      "expected": "s_browse_home"
+    },
+    {
+      "id": "c17-add-browse-open-download",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home"
+      ],
+      "options": [
+        "s_download",
+        "s_playlist_created",
+        "s_playlist_grid",
+        "finish"
+      ],
+      "expected": "s_download"
+    },
+    {
+      "id": "c18-add-restored-browse-open-download",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_browse_home"
+      ],
+      "options": [
+        "s_download",
+        "s_playlist_created",
+        "s_playlist_grid",
+        "finish"
+      ],
+      "expected": "s_download"
+    },
+    {
+      "id": "c19-add-download-select-file",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "s_file_selected"
+    },
+    {
+      "id": "c20-add-selection-open-add-dialog",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected"
+      ],
+      "options": [
+        "s_add_dialog",
+        "finish"
+      ],
+      "expected": "s_add_dialog"
+    },
+    {
+      "id": "c21-add-dialog-select-existing",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog"
+      ],
+      "options": [
+        "s_add_dialog_existing",
+        "s_add_dialog_named",
+        "finish"
+      ],
+      "expected": "s_add_dialog_existing"
+    },
+    {
+      "id": "c22-add-existing-tap-save",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing"
+      ],
+      "options": [
+        "s_download",
+        "finish"
+      ],
+      "expected": "s_download"
+    },
+    {
+      "id": "c23-add-after-save-navigate-up",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing",
+        "s_download"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_file_selected",
+        "finish"
+      ],
+      "expected": "s_browse_home"
+    },
+    {
+      "id": "c24-add-after-save-open-playlists",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing",
+        "s_download",
+        "s_browse_home"
+      ],
+      "options": [
+        "s_download",
+        "s_playlist_created",
+        "s_playlist_grid",
+        "finish"
+      ],
+      "expected": "s_playlist_grid"
+    },
+    {
+      "id": "c25-add-playlist-grid-open-detail",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing",
+        "s_download",
+        "s_browse_home",
+        "s_playlist_grid"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_playlist_added",
+        "finish"
+      ],
+      "expected": "s_playlist_added"
+    },
+    {
+      "id": "c26-add-playlist-added-finish",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing",
+        "s_download",
+        "s_browse_home",
+        "s_playlist_grid",
+        "s_playlist_added"
+      ],
+      "options": [
+        "finish"
+      ],
+      "expected": "finish"
+    },
+    {
+      "id": "c27-add-one-track-playlist-open-detail",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing",
+        "s_download",
+        "s_browse_home",
+        "s_playlist_created"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_playlist_added",
+        "finish"
+      ],
+      "expected": "s_playlist_added"
+    },
+    {
+      "id": "c28-create-on-playlist-grid-abstain",
+      "task": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "kind": "create_playlist",
+      "question": "",
+      "calls": [
+        "s_home",
+        "s_browse_home",
+        "s_download",
+        "s_file_selected",
+        "s_add_dialog",
+        "s_add_dialog_existing",
+        "s_download",
+        "s_browse_home",
+        "s_playlist_grid"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_playlist_added",
+        "finish"
+      ],
+      "expected": "ask_model"
+    },
+    {
+      "id": "c29-add-restored-grid-open-browse",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_playlist_grid"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_playlist_added",
+        "finish"
+      ],
+      "expected": "s_browse_home"
+    },
+    {
+      "id": "c30-add-restored-one-track-grid-open-browse",
+      "task": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "kind": "add_to_playlist",
+      "question": "",
+      "calls": [
+        "s_playlist_created"
+      ],
+      "options": [
+        "s_browse_home",
+        "s_playlist_added",
+        "finish"
+      ],
+      "expected": "s_browse_home"
+    }
+  ]
+}

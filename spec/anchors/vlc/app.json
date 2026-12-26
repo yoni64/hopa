@@ -1,0 +1,106 @@
+{
+  "name": "VLC",
+  "package": "org.videolan.vlc",
+  "home_state": "s_home",
+  "home_states": [
+    "s_home",
+    "s_browse_home",
+    "s_download",
+    "s_playlist_grid",
+    "s_playlist_created"
+  ],
+  "strip_app_prefix": [
+    "open vlc and",
+    "open vlc to",
+    "open the vlc app and",
+    "open the vlc app to",
+    "launch vlc and",
+    "launch vlc to",
+    "launch the vlc app and",
+    "launch the vlc app to",
+    "open vlc",
+    "open the vlc app",
+    "launch vlc",
+    "launch the vlc app"
+  ],
+  "strip_app_suffix": [
+    "in the vlc app",
+    "on the vlc app",
+    "in the vlc media player",
+    "using vlc",
+    "with vlc",
+    "in vlc",
+    "on vlc",
+    "in the vlc"
+  ],
+  "missions": [
+    {
+      "kind": "create_playlist",
+      "pattern": "^(?:please\\s+)?create\\s+(?:a\\s+)?playlist\\s+(?:(?:in|on|using)\\s+(?:the\\s+)?vlc(?:\\s+(?:app|media\\s+player))?\\s+)?titled\\s+\\\"(?P<playlist>[^\\\"]+)\\\"\\s+with\\s+(?:the\\s+)?file\\s+\\\"?(?P<file>[^\\\"]+?)\\\"?\\s*\\.?\\s*$",
+      "fields": {
+        "playlist": "text",
+        "file": "text"
+      },
+      "engine_task": "create playlist"
+    },
+    {
+      "kind": "create_playlist",
+      "pattern": "^(?:please\\s+)?create\\s+(?:a\\s+)?playlist\\s+(?:(?:in|on|using)\\s+(?:the\\s+)?vlc(?:\\s+(?:app|media\\s+player))?\\s+)?titled\\s+(?P<playlist>.+?)\\s+with\\s+(?:the\\s+)?file\\s+\\\"?(?P<file>[^\\\"]+?)\\\"?\\s*\\.?\\s*$",
+      "fields": {
+        "playlist": "text",
+        "file": "text"
+      },
+      "engine_task": "create playlist"
+    },
+    {
+      "kind": "add_to_playlist",
+      "pattern": "^(?:please\\s+)?add\\s+(?:the\\s+)?(?:(?:file|movie|video|clip)\\s+)?\\\"?(?P<file>(?P<filebase>[^\\\"\\s]+?)(?:\\.[A-Za-z0-9]+)?)\\\"?\\s+(?:to|into)\\s+(?:the\\s+)?playlist\\s+(?:titled\\s+|named\\s+)?\\\"(?P<playlist>[^\\\"]+)\\\"\\s*\\.?\\s*$",
+      "fields": {
+        "playlist": "text",
+        "file": "text"
+      },
+      "engine_task": "add to playlist"
+    },
+    {
+      "kind": "add_to_playlist",
+      "pattern": "^(?:please\\s+)?add\\s+(?:the\\s+)?(?:(?:file|movie|video|clip)\\s+)?\\\"?(?P<file>(?P<filebase>[^\\\"\\s]+?)(?:\\.[A-Za-z0-9]+)?)\\\"?\\s+(?:to|into)\\s+(?:the\\s+)?playlist\\s+(?:titled\\s+|named\\s+)?(?P<playlist>.+?)\\s*\\.?\\s*$",
+      "fields": {
+        "playlist": "text",
+        "file": "text"
+      },
+      "engine_task": "add to playlist"
+    }
+  ],
+  "mask_vars": [
+    "playlist",
+    "file",
+    "filebase"
+  ],
+  "label_cues": {
+    "add_to_playlist": [
+      "add"
+    ],
+    "create_playlist": [
+      "create"
+    ]
+  },
+  "kind_terminals": {
+    "create_playlist": [
+      "s_playlist_created"
+    ],
+    "add_to_playlist": [
+      "s_playlist_added"
+    ]
+  },
+  "requires_typed": {
+    "create_playlist": "s_add_dialog_created",
+    "add_to_playlist": "s_add_dialog_existing"
+  },
+  "finish_states": [
+    "s_playlist_created",
+    "s_playlist_added"
+  ],
+  "out_of_scope_vars": {},
+  "error_texts": [],
+  "evidence_prefix": "vlc"
+}

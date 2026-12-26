@@ -1,0 +1,180 @@
+{
+  "name": "VLC - prompt parsing cases",
+  "provenance": "Prompts and the result parse_mission must give, checked offline by test_anchor_replay.py and AnchorFixturesTest. Mission shapes: VlcCreatePlaylist 'Create a playlist titled \"{playlist_name}\" with file {file}' (create_playlist) and VlcAddToPlaylist 'Add file {file} to the playlist titled \"{playlist_name}\"' (add_to_playlist; also with 'the'/movie/video/clip wording, quoted file, unquoted playlist, launch prefix, trailing period or extra whitespace). add_to_playlist also captures filebase (the file name without extension) because VLC's playlist detail row shows the title without extension. status: OK (kind + vars must match), NEEDS_MODEL (no pattern covers it or unsupported shape).",
+  "prompts": [
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\" with file   clip_12_HD_final.mp4",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4.",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Open VLC and create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Create a playlist in VLC titled \"Adventure Essentials\" with the file clip_12_HD_final.mp4",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\" with file \"clip_12_HD_final.mp4\"",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled Adventure Essentials with file clip_12_HD_final.mp4",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4 on VLC",
+      "status": "OK",
+      "kind": "create_playlist",
+      "vars": {
+        "playlist": "Adventure Essentials",
+        "file": "clip_12_HD_final.mp4"
+      }
+    },
+    {
+      "prompt": "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "status": "OK",
+      "kind": "add_to_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "file": "clip_12_HD_final.mp4",
+        "filebase": "clip_12_HD_final"
+      }
+    },
+    {
+      "prompt": "Add file   clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "status": "OK",
+      "kind": "add_to_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "file": "clip_12_HD_final.mp4",
+        "filebase": "clip_12_HD_final"
+      }
+    },
+    {
+      "prompt": "Add the file \"clip_12_HD_final.mp4\" to the playlist \"Road Trip\"",
+      "status": "OK",
+      "kind": "add_to_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "file": "clip_12_HD_final.mp4",
+        "filebase": "clip_12_HD_final"
+      }
+    },
+    {
+      "prompt": "Add the movie clip_12_HD_final.mp4 to the playlist titled \"Road Trip\".",
+      "status": "OK",
+      "kind": "add_to_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "file": "clip_12_HD_final.mp4",
+        "filebase": "clip_12_HD_final"
+      }
+    },
+    {
+      "prompt": "Open VLC and add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+      "status": "OK",
+      "kind": "add_to_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "file": "clip_12_HD_final.mp4",
+        "filebase": "clip_12_HD_final"
+      }
+    },
+    {
+      "prompt": "Add clip_12_HD_final.mp4 to playlist Road Trip",
+      "status": "OK",
+      "kind": "add_to_playlist",
+      "vars": {
+        "playlist": "Road Trip",
+        "file": "clip_12_HD_final.mp4",
+        "filebase": "clip_12_HD_final"
+      }
+    },
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\"",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Create a playlist titled \"Adventure Essentials\" with files clip_12_HD_final.mp4, episode_3_raw.mp4",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add file clip_12_HD_final.mp4 to the playlist",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add files clip_12_HD_final.mp4, episode_3_raw.mp4 to the playlist titled \"Road Trip\"",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Add file clip_12_HD_final.mp4 to my favorites",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Play clip_12_HD_final.mp4 on VLC",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    },
+    {
+      "prompt": "Delete the playlist \"Adventure Essentials\" in VLC",
+      "status": "NEEDS_MODEL",
+      "kind": "",
+      "vars": {}
+    }
+  ]
+}

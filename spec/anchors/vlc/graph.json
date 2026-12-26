@@ -1,0 +1,923 @@
+{
+  "meta": {
+    "app": "VLC",
+    "package": "org.videolan.vlc",
+    "device": "Xiaomi M2102J20SG (Android 12 / API 31)",
+    "screen": "1080x2179",
+    "sdk": "31",
+    "app_version": "3.7.2 (versionCode 13070209)",
+    "states": "11",
+    "transitions": "16",
+    "task": "Create a playlist titled '{playlist_name}' with the file {file}, or add file {file} to existing playlist '{playlist_name}'",
+    "note": "Captured from live uiautomator dumps of VLC 3.7.2 (org.videolan.vlc) on the connected test device (1080x2179 app window). The app opens on its last selected bottom tab (Video/Audio/Browse/Playlists/More); s_home is the generic main-tab state and s_browse_home/s_download are alternate starting states when the last screen was restored. Shared flow: Browse tab -> Favorites Download card -> Download folder -> long-press the file row -> Add to playlist in the selection action bar -> playlist dialog. create_playlist types the playlist name -> CREATE (creates empty playlist, keeps dialog open, selects it) -> SAVE -> Navigate up -> Playlists tab -> final tile. add_to_playlist taps the existing playlist row (header shows 1 selected, row gains selected_check) -> SAVE -> Navigate up -> Playlists tab -> playlist tile -> playlist detail showing the video row for ${filebase}. The prompt file is matched by exact text in the Download file list; long-pressing its title row targets the right row without relying on sibling More Actions buttons or row order. Overlay dialogs are separate uiautomator windows in this build and replace the underlying app tree.",
+    "generated_from": "live uiautomator dumps of org.videolan.vlc",
+    "templating": "${playlist} is the parsed playlist title (dialog row/tile/detail header); ${file} is the parsed file name (Download row title); ${filebase} is the file name without its extension, used for VLC's playlist detail row title and video description.",
+    "synthetic_states": [
+      "finish"
+    ]
+  },
+  "states": [
+    {
+      "id": "s_home",
+      "label": "VLC main tab (Video, Audio, Browse, Playlists or More; bottom navigation visible)",
+      "final": false,
+      "identify": {
+        "priority": 30,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "toolbar_vlc_title"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_video"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_audio"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_directories"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_playlists"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_more"
+          },
+          {
+            "kind": "none_id",
+            "value": "design_bottom_sheet"
+          },
+          {
+            "kind": "none_id",
+            "value": "ctx_list"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "toolbar_vlc_title",
+          "nav_video",
+          "nav_audio",
+          "nav_directories",
+          "nav_playlists",
+          "nav_more",
+          "navigation"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_browse_home",
+          "op": "click",
+          "action": "ui.click(Browse tab)",
+          "target": "Browse tab in the bottom navigation",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/nav_directories",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "The app restores the last selected bottom tab; the generic main-tab state covers Video, Audio, Playlists (empty or other playlists), Browse root and More."
+      ]
+    },
+    {
+      "id": "s_browse_home",
+      "label": "Browse root (Favorites Download/Movies/Music, Storages Internal memory, Local Network)",
+      "final": false,
+      "identify": {
+        "priority": 50,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "fav_browser_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "local_browser_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "network_browser_entry"
+          },
+          {
+            "kind": "has_id",
+            "value": "browser_container"
+          },
+          {
+            "kind": "text",
+            "value": "Favorites",
+            "id": "org.videolan.vlc:id/title"
+          },
+          {
+            "kind": "text",
+            "value": "Storages",
+            "id": "org.videolan.vlc:id/title"
+          },
+          {
+            "kind": "text",
+            "value": "Download",
+            "id": "org.videolan.vlc:id/title"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_directories"
+          },
+          {
+            "kind": "none_id",
+            "value": "ariane"
+          },
+          {
+            "kind": "none_id",
+            "value": "design_bottom_sheet"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "fav_browser_entry",
+          "local_browser_entry",
+          "network_browser_entry",
+          "browser_container",
+          "title_content",
+          "title",
+          "text",
+          "item_more",
+          "nav_directories",
+          "toolbar_vlc_title"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_download",
+          "op": "click",
+          "action": "ui.click(Download favorite folder)",
+          "target": "Download favorite folder card in Browse root",
+          "find": {
+            "by": "text",
+            "value": "Download",
+            "match": "exact",
+            "within_ids": [
+              "org.videolan.vlc:id/title"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_playlist_created",
+          "op": "click",
+          "action": "ui.click(Playlists tab)",
+          "target": "Playlists tab in the bottom navigation (verify the created playlist)",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/nav_playlists",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_playlist_grid",
+          "op": "click",
+          "action": "ui.click(Playlists tab)",
+          "target": "Playlists tab in the bottom navigation (find the existing playlist after SAVE)",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/nav_playlists",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Browse root lists Favorites cards including Download, Storages Internal memory, and discovered Local Network shares (left untouched)."
+      ]
+    },
+    {
+      "id": "s_download",
+      "label": "Download folder with the file list and the '${file}' row's More Actions button",
+      "final": false,
+      "identify": {
+        "priority": 60,
+        "conditions": [
+          {
+            "kind": "text",
+            "value": "Download"
+          },
+          {
+            "kind": "has_id",
+            "value": "ariane"
+          },
+          {
+            "kind": "has_id",
+            "value": "browser_container"
+          },
+          {
+            "kind": "has_id",
+            "value": "fab"
+          },
+          {
+            "kind": "has_id",
+            "value": "ml_menu_save"
+          },
+          {
+            "kind": "none_id",
+            "value": "nav_directories"
+          },
+          {
+            "kind": "none_id",
+            "value": "design_bottom_sheet"
+          },
+          {
+            "kind": "none_id",
+            "value": "ctx_list"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "ariane",
+          "browser_container",
+          "fab",
+          "ml_menu_save",
+          "title",
+          "text",
+          "item_more",
+          "item_icon",
+          "toolbar_icon"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_file_selected",
+          "op": "long_press",
+          "action": "ui.longPress('${file}')",
+          "target": "the '${file}' row in Download (selects it and shows the selection action bar)",
+          "find": {
+            "by": "text",
+            "value": "${file}",
+            "match": "exact",
+            "within_ids": [
+              "org.videolan.vlc:id/title"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_browse_home",
+          "op": "click",
+          "action": "ui.click(Navigate up)",
+          "target": "Navigate up button in the Download folder (after saving the playlist)",
+          "find": {
+            "by": "desc",
+            "value": "Navigate up",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Download is a Browse favorite; its folder view hides the bottom navigation and shows Navigate up, breadcrumbs (Browser/Internal memory/Download), the file rows and More Actions buttons.",
+        "The target file row's title is '${file}' (the prompt value, e.g. clip_12_HD_final.mp4) and its duration is shown below. Long-pressing the file row enters selection mode with an action bar containing a Done button, 1 selected, and the Add to playlist button."
+      ]
+    },
+    {
+      "id": "s_file_selected",
+      "label": "Download folder selection mode: 1 selected with Done and Add to playlist action buttons",
+      "final": false,
+      "identify": {
+        "priority": 73,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "action_mode_file_add_playlist"
+          },
+          {
+            "kind": "has_id",
+            "value": "action_mode_close_button"
+          },
+          {
+            "kind": "text",
+            "value": "1 selected",
+            "id": "org.videolan.vlc:id/action_bar_title"
+          },
+          {
+            "kind": "desc",
+            "value": "Add to playlist",
+            "id": "org.videolan.vlc:id/action_mode_file_add_playlist"
+          },
+          {
+            "kind": "desc",
+            "value": "Done",
+            "id": "org.videolan.vlc:id/action_mode_close_button"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "action_mode_close_button",
+          "action_mode_file_add_playlist",
+          "action_mode_file_info",
+          "action_mode_file_play",
+          "action_mode_file_delete",
+          "action_bar_title",
+          "action_bar_subtitle",
+          "browser_container",
+          "title",
+          "text",
+          "item_more",
+          "ariane",
+          "fab"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_add_dialog",
+          "op": "click",
+          "action": "ui.click(Add to playlist)",
+          "target": "Add to playlist button in the selection action bar",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/action_mode_file_add_playlist",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Long-pressing the file row enters VLC's multi-select action mode: Done, Information, Play all, Delete and Add to playlist buttons appear in the top bar while the file row stays visible with its title '${file}'. Add to playlist opens the same playlist picker/create dialog with 1 media.",
+        "SAVE on the dialog exits selection mode and returns to the Download folder list."
+      ]
+    },
+    {
+      "id": "s_add_dialog",
+      "label": "Add to playlist dialog with a blank Create new playlist name field (CREATE and SAVE buttons)",
+      "final": false,
+      "identify": {
+        "priority": 70,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_create"
+          },
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_save"
+          },
+          {
+            "kind": "has_id",
+            "value": "dialog_list_container"
+          },
+          {
+            "kind": "text",
+            "value": "Create new playlist",
+            "id": "org.videolan.vlc:id/textView9"
+          },
+          {
+            "kind": "text",
+            "value": "Add to existing playlist",
+            "id": "org.videolan.vlc:id/selected_playlist_count"
+          },
+          {
+            "kind": "text",
+            "value": "Playlist name"
+          },
+          {
+            "kind": "none_id",
+            "value": "selected_check"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "design_bottom_sheet",
+          "dialog_playlist_create",
+          "dialog_playlist_save",
+          "dialog_playlist_name",
+          "dialog_list_container",
+          "form_container",
+          "textView9",
+          "selected_playlist_count",
+          "medias",
+          "replaceSwitch",
+          "touch_outside",
+          "empty"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_add_dialog_named",
+          "op": "set_text",
+          "action": "ui.type('${playlist}')",
+          "target": "Playlist name field in the Create new playlist form",
+          "text": "${playlist}",
+          "find": {
+            "by": "class",
+            "value": "android.widget.EditText",
+            "match": "exact"
+          }
+        },
+        {
+          "to": "s_add_dialog_existing",
+          "op": "click",
+          "action": "ui.click(existing playlist '${playlist}')",
+          "target": "existing playlist row titled '${playlist}' in the dialog's Add to existing playlist list",
+          "find": {
+            "by": "text",
+            "value": "${playlist}",
+            "match": "exact",
+            "within_ids": [
+              "org.videolan.vlc:id/textView16"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        }
+      ],
+      "explored": [
+        "The Add to playlist sheet shows a Create new playlist name field with the CREATE button, the selected media count (1 media), Add to existing playlist, Replace playlist and SAVE.",
+        "CREATE creates the empty playlist immediately but leaves the sheet open with the new playlist row selected; SAVE commits adding the file to the selected playlist."
+      ]
+    },
+    {
+      "id": "s_add_dialog_named",
+      "label": "Add to playlist dialog with '${playlist}' typed in the focused Playlist name field",
+      "final": false,
+      "identify": {
+        "priority": 72,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_create"
+          },
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_save"
+          },
+          {
+            "kind": "text",
+            "value": "Create new playlist",
+            "id": "org.videolan.vlc:id/textView9"
+          },
+          {
+            "kind": "text",
+            "value": "Add to existing playlist",
+            "id": "org.videolan.vlc:id/selected_playlist_count"
+          },
+          {
+            "kind": "focused_text",
+            "value": "${playlist}"
+          },
+          {
+            "kind": "text",
+            "value": "${playlist}"
+          },
+          {
+            "kind": "none_id",
+            "value": "selected_check"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "design_bottom_sheet",
+          "dialog_playlist_create",
+          "dialog_playlist_save",
+          "dialog_playlist_name",
+          "dialog_list_container",
+          "form_container",
+          "textView9",
+          "selected_playlist_count",
+          "medias",
+          "replaceSwitch",
+          "touch_outside",
+          "empty"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_add_dialog_created",
+          "op": "click",
+          "action": "ui.click(CREATE)",
+          "target": "CREATE button in the Create new playlist form",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/dialog_playlist_create",
+            "match": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_add_dialog_created",
+      "label": "Add to playlist dialog after CREATE: new playlist '${playlist}' selected with 0 media, SAVE ready",
+      "final": false,
+      "identify": {
+        "priority": 74,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_create"
+          },
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_save"
+          },
+          {
+            "kind": "has_id",
+            "value": "selected_check"
+          },
+          {
+            "kind": "text",
+            "value": "Create new playlist",
+            "id": "org.videolan.vlc:id/textView9"
+          },
+          {
+            "kind": "text",
+            "value": "Add to existing playlist",
+            "id": "org.videolan.vlc:id/selected_playlist_count"
+          },
+          {
+            "kind": "text",
+            "value": "${playlist}",
+            "id": "org.videolan.vlc:id/textView16"
+          },
+          {
+            "kind": "text_contains",
+            "value": "0 media",
+            "id": "org.videolan.vlc:id/subtitle"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "design_bottom_sheet",
+          "dialog_playlist_create",
+          "dialog_playlist_save",
+          "dialog_playlist_name",
+          "dialog_list_container",
+          "form_container",
+          "textView9",
+          "selected_playlist_count",
+          "medias",
+          "replaceSwitch",
+          "list",
+          "textView16",
+          "subtitle",
+          "selected_check",
+          "imageView8",
+          "ml_item_overlay",
+          "touch_outside"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_download",
+          "op": "click",
+          "action": "ui.click(SAVE)",
+          "target": "SAVE button to add the file to the selected new playlist",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/dialog_playlist_save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "After CREATE the playlist exists with 0 media and is selected in the dialog (selected_check); tapping SAVE adds the 1 media to it and closes the sheet back to the Download folder."
+      ]
+    },
+    {
+      "id": "s_add_dialog_existing",
+      "label": "Add to playlist dialog with existing playlist '${playlist}' selected (1 selected, selected_check, SAVE ready)",
+      "final": false,
+      "identify": {
+        "priority": 75,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_create"
+          },
+          {
+            "kind": "has_id",
+            "value": "dialog_playlist_save"
+          },
+          {
+            "kind": "has_id",
+            "value": "dialog_list_container"
+          },
+          {
+            "kind": "has_id",
+            "value": "selected_check"
+          },
+          {
+            "kind": "text",
+            "value": "Create new playlist",
+            "id": "org.videolan.vlc:id/textView9"
+          },
+          {
+            "kind": "text",
+            "value": "1 selected",
+            "id": "org.videolan.vlc:id/selected_playlist_count"
+          },
+          {
+            "kind": "text",
+            "value": "Playlist name"
+          },
+          {
+            "kind": "text",
+            "value": "${playlist}",
+            "id": "org.videolan.vlc:id/textView16"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "design_bottom_sheet",
+          "dialog_playlist_create",
+          "dialog_playlist_save",
+          "dialog_playlist_name",
+          "dialog_list_container",
+          "form_container",
+          "textView9",
+          "selected_playlist_count",
+          "medias",
+          "replaceSwitch",
+          "list",
+          "textView16",
+          "subtitle",
+          "selected_check",
+          "imageView8",
+          "ml_item_overlay",
+          "touch_outside"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_download",
+          "op": "click",
+          "action": "ui.click(SAVE)",
+          "target": "SAVE button to add the file to the selected existing playlist",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/dialog_playlist_save",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Tapping an existing playlist row in the Add to existing playlist list selects it: the row gains selected_check, the header switches to '1 selected', and SAVE adds the media to that playlist and closes the sheet back to the Download folder."
+      ]
+    },
+    {
+      "id": "s_playlist_grid",
+      "label": "Playlists grid with the '${playlist}' tile (existing playlist, any track count)",
+      "final": false,
+      "identify": {
+        "priority": 79,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "playlist_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_playlists"
+          },
+          {
+            "kind": "desc_prefix",
+            "value": "Playlist: ${playlist},",
+            "id": "org.videolan.vlc:id/container"
+          },
+          {
+            "kind": "text",
+            "value": "${playlist}",
+            "id": "org.videolan.vlc:id/title"
+          },
+          {
+            "kind": "none_id",
+            "value": "emptyTextView"
+          },
+          {
+            "kind": "none_id",
+            "value": "design_bottom_sheet"
+          },
+          {
+            "kind": "none_id",
+            "value": "ctx_list"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "playlist_list",
+          "container",
+          "title",
+          "subtitle",
+          "item_more",
+          "mainActionButton",
+          "nav_playlists",
+          "nav_video",
+          "nav_audio",
+          "nav_directories",
+          "nav_more"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_playlist_added",
+          "op": "click",
+          "action": "ui.click(playlist tile '${playlist}')",
+          "target": "playlist tile titled '${playlist}' in the Playlists grid",
+          "find": {
+            "by": "text",
+            "value": "${playlist}",
+            "match": "exact",
+            "within_ids": [
+              "org.videolan.vlc:id/title"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_browse_home",
+          "op": "click",
+          "action": "ui.click(Browse tab)",
+          "target": "Browse tab in the bottom navigation (start of add-to-playlist from a restored Playlists grid)",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/nav_directories",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Playlists grid tile for the existing playlist: content description 'Playlist: ${playlist}, N track(s)', title '${playlist}', subtitle '<N> tracks · <duration>'."
+      ]
+    },
+    {
+      "id": "s_playlist_created",
+      "label": "Playlists grid with the '${playlist}' tile showing 1 track (created playlist proof)",
+      "final": true,
+      "identify": {
+        "priority": 82,
+        "conditions": [
+          {
+            "kind": "has_id",
+            "value": "playlist_list"
+          },
+          {
+            "kind": "has_id",
+            "value": "nav_playlists"
+          },
+          {
+            "kind": "has_id",
+            "value": "item_more"
+          },
+          {
+            "kind": "desc",
+            "value": "Playlist: ${playlist}, 1 track",
+            "id": "org.videolan.vlc:id/container"
+          },
+          {
+            "kind": "text",
+            "value": "${playlist}",
+            "id": "org.videolan.vlc:id/title"
+          },
+          {
+            "kind": "text_contains",
+            "value": "1 track",
+            "id": "org.videolan.vlc:id/subtitle"
+          },
+          {
+            "kind": "none_id",
+            "value": "emptyTextView"
+          },
+          {
+            "kind": "none_id",
+            "value": "design_bottom_sheet"
+          },
+          {
+            "kind": "none_id",
+            "value": "ctx_list"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "playlist_list",
+          "container",
+          "title",
+          "subtitle",
+          "item_more",
+          "mainActionButton",
+          "nav_playlists",
+          "nav_video",
+          "nav_audio",
+          "nav_directories",
+          "nav_more"
+        ]
+      },
+      "transitions": [
+        {
+          "to": "s_playlist_added",
+          "op": "click",
+          "action": "ui.click(playlist tile '${playlist}')",
+          "target": "playlist tile titled '${playlist}' in the Playlists grid (open the playlist to verify the added file)",
+          "find": {
+            "by": "text",
+            "value": "${playlist}",
+            "match": "exact",
+            "within_ids": [
+              "org.videolan.vlc:id/title"
+            ],
+            "tap": "clickable_ancestor"
+          }
+        },
+        {
+          "to": "s_browse_home",
+          "op": "click",
+          "action": "ui.click(Browse tab)",
+          "target": "Browse tab in the bottom navigation (start of add-to-playlist from a restored Playlists grid)",
+          "find": {
+            "by": "resource-id",
+            "value": "org.videolan.vlc:id/nav_directories",
+            "match": "exact"
+          }
+        }
+      ],
+      "explored": [
+        "Playlists grid tile for the created playlist: content description 'Playlist: ${playlist}, 1 track', title '${playlist}', subtitle '1 tracks · 0:24' (the file duration)."
+      ]
+    },
+    {
+      "id": "s_playlist_added",
+      "label": "Playlist detail for '${playlist}' listing '${filebase}' (existing playlist add proof)",
+      "final": true,
+      "identify": {
+        "priority": 86,
+        "conditions": [
+          {
+            "kind": "desc",
+            "value": "Album: ${playlist}",
+            "id": "org.videolan.vlc:id/header_list_title"
+          },
+          {
+            "kind": "has_id",
+            "value": "play_btn"
+          },
+          {
+            "kind": "has_id",
+            "value": "btn_add_playlist"
+          },
+          {
+            "kind": "has_id",
+            "value": "songs"
+          },
+          {
+            "kind": "desc_prefix",
+            "value": "Video: ${filebase},"
+          },
+          {
+            "kind": "text",
+            "value": "${filebase}",
+            "id": "org.videolan.vlc:id/title"
+          },
+          {
+            "kind": "none_id",
+            "value": "nav_playlists"
+          },
+          {
+            "kind": "none_id",
+            "value": "design_bottom_sheet"
+          },
+          {
+            "kind": "none_id",
+            "value": "ctx_list"
+          }
+        ]
+      },
+      "signature": {
+        "resource_ids": [
+          "header_list_title",
+          "duration",
+          "play_btn",
+          "btn_shuffle",
+          "btn_add_playlist",
+          "btn_favorite",
+          "songs",
+          "title",
+          "subtitle",
+          "media_cover",
+          "item_more",
+          "main_toolbar",
+          "collapsing_toolbar",
+          "appbar"
+        ]
+      },
+      "transitions": [],
+      "explored": [
+        "Opening the existing playlist tile shows its detail screen: header content description 'Album: ${playlist}', title '${playlist}', duration, PLAY/Shuffle/Add to playlist/favorites buttons and the media rows. A video row has content description 'Video: <base name>, Duration: ...' and title '<base name>' (for the supplied clip_12_HD_final.mp4 the row title is clip_12_HD_final)."
+      ]
+    }
+  ]
+}

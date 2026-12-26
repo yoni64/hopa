@@ -2309,6 +2309,74 @@
           }
         }
       ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "package": "org.videolan.vlc",
+      "anchor": "vlc",
+      "tasks": [
+        {
+          "id": "create_playlist",
+          "description": "Create a playlist with one file.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "example": "Adventure Essentials"
+            },
+            "file": {
+              "type": "text",
+              "required": true,
+              "description": "File name to add to the playlist (as shown in VLC's Download folder).",
+              "example": "clip_12_HD_final.mp4"
+            }
+          },
+          "anchor": {
+            "kind": "create_playlist",
+            "mission": "Create a playlist titled \"{playlist_name}\" with file {file}"
+          }
+        },
+        {
+          "id": "add_to_playlist",
+          "description": "Add a file to an existing playlist.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the existing playlist.",
+              "example": "Road Trip"
+            },
+            "file": {
+              "type": "text",
+              "required": true,
+              "description": "File name to add to the playlist (as shown in VLC's Download folder).",
+              "example": "clip_12_HD_final.mp4"
+            }
+          },
+          "anchor": {
+            "kind": "add_to_playlist",
+            "mission": "Add file {file} to the playlist titled \"{playlist_name}\""
+          }
+        },
+        {
+          "id": "anchor",
+          "description": "Run any other task for this app from the user's request text using the app's UI anchor.",
+          "params": {
+            "request": {
+              "type": "text",
+              "required": true,
+              "description": "The user's request for this app, unchanged.",
+              "example": "Open the app"
+            }
+          },
+          "anchor": {
+            "kind": "",
+            "mission": "{request}"
+          }
+        }
+      ]
     }
   ]
 }

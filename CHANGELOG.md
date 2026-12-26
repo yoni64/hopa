@@ -2,6 +2,18 @@
 
 ## Unreleased - app
 
+- The VLC anchor (`org.videolan.vlc`, VLC 3.7.2) creates a playlist titled
+  `{playlist_name}` with one file named `{file}` (from any main tab: Browse
+  -> Download -> long-press the file row -> Add to playlist -> type the name
+  -> CREATE -> SAVE -> Playlists grid tile showing one track), and adds a file
+  to an existing playlist with `Add file {file} to the playlist titled
+  "{playlist_name}"`: it selects the existing playlist row in the Add to
+  playlist dialog (1 selected / selected_check), saves, opens the playlist
+  tile and proves the file on the playlist detail screen (video row base
+  title), including when the app restores onto that playlist's grid tile.
+  The single-app task catalog exposes `vlc.create_playlist` and
+  `vlc.add_to_playlist`, and the capability manifest is regenerated. Verified
+  live with both prompts on the connected device.
 - The Retro Music anchor (`code.name.monkey.retromusic`, Retro Music 7.0.3)
   creates a playlist with one or three songs in order (searching each song,
   using the song overflow menu's Add to playlist and New playlist dialog, then

@@ -3020,6 +3020,95 @@
       ]
     },
     {
+      "id": "vlc",
+      "name": "VLC",
+      "package": "org.videolan.vlc",
+      "sends": false,
+      "values": [],
+      "missions": [
+        {
+          "kind": "add_to_playlist",
+          "description": "Add a file to an existing playlist.",
+          "fields": {
+            "playlist": "text",
+            "file": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Add file {file} to the playlist titled \"{playlist_name}\""
+          ],
+          "examples": [
+            "Add file clip_12_HD_final.mp4 to the playlist titled \"Road Trip\"",
+            "Add file   clip_12_HD_final.mp4 to the playlist titled \"Road Trip\""
+          ]
+        },
+        {
+          "kind": "create_playlist",
+          "description": "Create a playlist with one file.",
+          "fields": {
+            "playlist": "text",
+            "file": "text"
+          },
+          "choices": {},
+          "defaults": {},
+          "templates": [
+            "Create a playlist titled \"{playlist_name}\" with file {file}"
+          ],
+          "examples": [
+            "Create a playlist titled \"Adventure Essentials\" with file   clip_12_HD_final.mp4",
+            "Create a playlist titled \"Adventure Essentials\" with file clip_12_HD_final.mp4"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "create_playlist",
+          "description": "Create a playlist with one file.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the playlist to create.",
+              "values": [],
+              "default": "",
+              "example": "Adventure Essentials"
+            },
+            "file": {
+              "type": "text",
+              "required": true,
+              "description": "File name to add to the playlist (as shown in VLC's Download folder).",
+              "values": [],
+              "default": "",
+              "example": "clip_12_HD_final.mp4"
+            }
+          }
+        },
+        {
+          "id": "add_to_playlist",
+          "description": "Add a file to an existing playlist.",
+          "params": {
+            "playlist_name": {
+              "type": "text",
+              "required": true,
+              "description": "Title of the existing playlist.",
+              "values": [],
+              "default": "",
+              "example": "Road Trip"
+            },
+            "file": {
+              "type": "text",
+              "required": true,
+              "description": "File name to add to the playlist (as shown in VLC's Download folder).",
+              "values": [],
+              "default": "",
+              "example": "clip_12_HD_final.mp4"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "whatsapp",
       "name": "WhatsApp",
       "package": "com.whatsapp",

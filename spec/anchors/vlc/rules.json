@@ -1,0 +1,282 @@
+{
+  "name": "VLC - next-state rules",
+  "provenance": "Hand-written from the live VLC 3.7.2 state graph (org.videolan.vlc, Android 12, 1080x2179). Rules key on the parsed mission kind and the current screen/history state, never on free-form prompt text or the concrete playlist/file values. create_playlist: main tab -> Browse tab -> Download favorite folder -> long-press the requested file row -> Add to playlist in the selection action bar -> type the requested playlist name -> CREATE -> SAVE -> Navigate up -> Playlists tab -> final tile. add_to_playlist shares the path through the Add to playlist dialog, then taps the existing playlist row -> SAVE -> Navigate up -> Playlists tab -> playlist tile -> playlist detail listing the video row for ${filebase}. The post-save Download/Browse rules use history_has s_add_dialog_created / s_add_dialog_existing with a higher probability than the normal open-file/open-download rules so the same restored screens branch to verification after SAVE. Probabilities are ILLUSTRATIVE: assigned by hand from the graph transition structure, not estimated from a held-out evaluation. 'finish' is the synthetic 'goal reached, stay' state.",
+  "rules": [
+    {
+      "id": "r01-home-open-browse",
+      "decision": "s_browse_home",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Main tab, create-playlist mission -> tap the Browse tab",
+      "progress_value": "s_home"
+    },
+    {
+      "id": "r02-browse-open-download",
+      "decision": "s_download",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.92,
+      "description": "Browse root -> tap the Download favorite folder",
+      "progress_value": "s_browse_home"
+    },
+    {
+      "id": "r03-download-select-file",
+      "decision": "s_file_selected",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.9,
+      "description": "Download folder -> long-press the requested file row to enter selection mode",
+      "progress_value": "s_download"
+    },
+    {
+      "id": "r04-selection-open-add-to-playlist",
+      "decision": "s_add_dialog",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Selection mode with the file selected -> tap Add to playlist in the action bar",
+      "progress_value": "s_file_selected"
+    },
+    {
+      "id": "r05-dialog-type-playlist-name",
+      "decision": "s_add_dialog_named",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Add to playlist dialog with blank name -> type the requested playlist title",
+      "progress_value": "s_add_dialog"
+    },
+    {
+      "id": "r06-dialog-named-tap-create",
+      "decision": "s_add_dialog_created",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Playlist name typed -> tap CREATE (creates the playlist and selects its empty row)",
+      "progress_value": "s_add_dialog_named"
+    },
+    {
+      "id": "r07-dialog-created-tap-save",
+      "decision": "s_download",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "New playlist row selected with 0 media -> tap SAVE to add the file and return to Download",
+      "progress_value": "s_add_dialog_created"
+    },
+    {
+      "id": "r08-download-after-save-navigate-up",
+      "decision": "s_browse_home",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "history_has",
+      "probability": 0.97,
+      "description": "Download folder after SAVE (history contains the created-playlist dialog) -> tap Navigate up to Browse root",
+      "progress_value": "s_add_dialog_created"
+    },
+    {
+      "id": "r09-browse-after-save-open-playlists",
+      "decision": "s_playlist_created",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "history_has",
+      "probability": 0.98,
+      "description": "Browse root after SAVE (history contains the created-playlist dialog) -> tap Playlists tab to verify the created playlist",
+      "progress_value": "s_add_dialog_created"
+    },
+    {
+      "id": "r10-playlist-created-finish",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "create_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.98,
+      "description": "Playlists grid shows the requested playlist tile with 1 track -> goal reached",
+      "progress_value": "s_playlist_created"
+    },
+    {
+      "id": "a01-add-home-open-browse",
+      "decision": "s_browse_home",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Main tab, add-to-playlist mission -> tap the Browse tab",
+      "progress_value": "s_home"
+    },
+    {
+      "id": "a02-add-browse-open-download",
+      "decision": "s_download",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.92,
+      "description": "Browse root -> tap the Download favorite folder",
+      "progress_value": "s_browse_home"
+    },
+    {
+      "id": "a03-add-download-select-file",
+      "decision": "s_file_selected",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.9,
+      "description": "Download folder -> long-press the requested file row to enter selection mode",
+      "progress_value": "s_download"
+    },
+    {
+      "id": "a04-add-selection-open-add-to-playlist",
+      "decision": "s_add_dialog",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Selection mode with the file selected -> tap Add to playlist in the action bar",
+      "progress_value": "s_file_selected"
+    },
+    {
+      "id": "a05-add-dialog-select-existing",
+      "decision": "s_add_dialog_existing",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Add to playlist dialog -> tap the existing playlist row titled '${playlist}'",
+      "progress_value": "s_add_dialog"
+    },
+    {
+      "id": "a06-add-existing-tap-save",
+      "decision": "s_download",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.95,
+      "description": "Existing playlist row selected (1 selected) -> tap SAVE to add the file and return to Download",
+      "progress_value": "s_add_dialog_existing"
+    },
+    {
+      "id": "a07-add-download-after-save-navigate-up",
+      "decision": "s_browse_home",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "history_has",
+      "probability": 0.93,
+      "description": "Download folder after SAVE (history contains the selected-existing-playlist dialog) -> tap Navigate up to Browse root",
+      "progress_value": "s_add_dialog_existing"
+    },
+    {
+      "id": "a08-add-browse-after-save-open-playlists",
+      "decision": "s_playlist_grid",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "history_has",
+      "probability": 0.98,
+      "description": "Browse root after SAVE (history contains the selected-existing-playlist dialog) -> tap Playlists tab to find the playlist",
+      "progress_value": "s_add_dialog_existing"
+    },
+    {
+      "id": "a08b-add-playlist-grid-open-browse",
+      "decision": "s_browse_home",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.9,
+      "description": "Restored Playlists grid before the add flow -> tap the Browse tab",
+      "progress_value": "s_playlist_grid"
+    },
+    {
+      "id": "a08c-add-playlist-created-open-browse",
+      "decision": "s_browse_home",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.9,
+      "description": "Restored Playlists grid (1-track tile) before the add flow -> tap the Browse tab",
+      "progress_value": "s_playlist_created"
+    },
+    {
+      "id": "a09-add-playlist-grid-open-detail",
+      "decision": "s_playlist_added",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "history_has",
+      "probability": 0.96,
+      "description": "Playlists grid after SAVE shows the existing playlist tile -> tap it to open the playlist detail and verify the added file",
+      "progress_value": "s_add_dialog_existing"
+    },
+    {
+      "id": "a10-add-playlist-created-open-detail",
+      "decision": "s_playlist_added",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "history_has",
+      "probability": 0.97,
+      "description": "Playlists grid after SAVE shows the existing playlist tile with 1 track -> tap it to open the playlist detail and verify the added file",
+      "progress_value": "s_add_dialog_existing"
+    },
+    {
+      "id": "a11-add-playlist-added-finish",
+      "decision": "finish",
+      "intent_kind": "mission_kind",
+      "intent_value": [
+        "add_to_playlist"
+      ],
+      "progress_kind": "last_call",
+      "probability": 0.98,
+      "description": "Playlist detail for the requested playlist lists the added video file -> goal reached",
+      "progress_value": "s_playlist_added"
+    }
+  ]
+}
